@@ -16,10 +16,10 @@ const ETAPES = [
   { n: 3, couleur: "#FF8FB5", titre: "L'association règle le fournisseur", texte: "Le matériel est livré. Les donateurs reçoivent leur reçu fiscal." },
 ];
 
-const GESTES = [
-  { photo: "Photo : une place PMR libre", fond: "bg-[#E6DDFB] text-[#47396A]", titre: "Laisser la place PMR libre, même deux minutes.", texte: "Sans les 3,30 m de largeur, impossible de sortir un fauteuil du véhicule." },
+const GESTES: { photo: string; image?: string; fond: string; titre: string; texte: string }[] = [
+  { photo: "Une place de stationnement PMR libre, peinte en bleu, devant l’entrée d’un supermarché.", image: "/gestes/place-pmr-libre.webp", fond: "bg-[#E6DDFB] text-[#47396A]", titre: "Laisser la place PMR libre, même deux minutes.", texte: "Sans les 3,30 m de largeur, impossible de sortir un fauteuil du véhicule." },
   { photo: "Photo : un trottoir dégagé", fond: "bg-[#D4F2EE] text-[#0E5A52]", titre: "Garer sa trottinette hors du passage.", texte: "Un trottoir encombré oblige un fauteuil à descendre sur la route." },
-  { photo: "Photo : une intervention en classe", fond: "bg-[#FFE3EC] text-[#A3214F]", titre: "Expliquer plutôt que fixer du regard.", texte: "Nos interventions aident les enfants à poser leurs questions sans gêne." },
+  { photo: "À la caisse d’un supermarché, un petit garçon discute avec une jeune fille en fauteuil roulant, sous le regard bienveillant de sa mère.", image: "/gestes/echange-caisse.webp", fond: "bg-[#FFE3EC] text-[#A3214F]", titre: "Expliquer plutôt que fixer du regard.", texte: "Nos interventions aident les enfants à poser leurs questions sans gêne." },
 ];
 
 const h2 = "font-titre text-[clamp(36px,4.5vw,52px)] leading-none font-extrabold tracking-[-0.03em]";
@@ -94,9 +94,15 @@ export default function Accueil() {
         <div className="grid grid-cols-[repeat(auto-fit,minmax(min(300px,100%),1fr))] gap-10">
           {GESTES.map((g) => (
             <div key={g.titre} className="flex flex-col gap-3.5">
-              <div role="img" aria-label={`Emplacement ${g.photo.toLowerCase()}`} className={`flex h-[220px] items-center justify-center rounded-[0_120px_0_0] p-6 text-center text-[15px] ${g.fond}`}>
-                {g.photo}
-              </div>
+              {g.image ? (
+                <div className="relative h-[220px] overflow-hidden rounded-[0_120px_0_0]">
+                  <Image src={g.image} alt={g.photo} fill sizes="(max-width: 700px) 100vw, 380px" className="object-cover" />
+                </div>
+              ) : (
+                <div role="img" aria-label={`Emplacement ${g.photo.toLowerCase()}`} className={`flex h-[220px] items-center justify-center rounded-[0_120px_0_0] p-6 text-center text-[15px] ${g.fond}`}>
+                  {g.photo}
+                </div>
+              )}
               <strong className="text-[22px] leading-snug">{g.titre}</strong>
               <span className="text-[17px] leading-relaxed text-[#47396A]">{g.texte}</span>
             </div>

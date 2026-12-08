@@ -45,11 +45,11 @@ const DIAPOS: Diapo[] = [
   },
   {
     sur: "Sensibiliser",
-    titre: "Expliquer plutôt que fixer du regard.",
+    titre: "Deux minutes sur une place PMR, c'est une sortie annulée.",
     texte: "Nous intervenons dans les écoles, les entreprises et les mairies pour parler handicap, polyhandicap et accessibilité.",
     cta: { label: "Demander une intervention", href: "#sensibiliser" },
-    photo: "À la caisse d’un supermarché, un petit garçon discute avec une jeune fille en fauteuil roulant, sous le regard bienveillant de sa mère.",
-    image: "/accueil/echange-caisse.webp",
+    photo: "Un père pousse sa fille en fauteuil roulant sur la rampe de leur véhicule, garé sur une place PMR.",
+    image: "/accueil/place-pmr.webp",
   },
   {
     sur: "Sans frontières",
