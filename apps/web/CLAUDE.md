@@ -16,13 +16,19 @@ Tout le contenu et l'interface sont **en français**.
 Next.js 16 (App Router, `cacheComponents`), React 19, TypeScript, Tailwind CSS 4 (`src/app/globals.css`).
 Lire `node_modules/next/dist/docs/` avant d'utiliser une API Next (voir AGENTS.md).
 
-## Où en est la trésorerie
-Maquette cliquable : données fictives dans `src/lib/tresorerie.ts`, rien n'est enregistré.
-Prochaines étapes proposées :
-1. Base de données (PostgreSQL + Prisma ou Drizzle) : comptes, écritures (partie double), justificatifs, exercices.
-2. Connexion des membres du bureau (lien e-mail + double authentification), rôles : trésorier, président, bureau, CA.
-3. Saisie réelle des écritures, validation, journal des modifications, clôture d'exercice.
-4. Reçus fiscaux (Cerfa 11580), import HelloAsso et relevés bancaires, exports FEC / Excel, rapport PDF.
+## Espace de gestion (`/espace`)
+- **Connexion** (`app/espace/connexion`) : lien e-mail ou mot de passe, puis code TOTP (configuration à la 1re connexion).
+  Le site est un client serveur de l'API (`src/lib/api.ts`, `API_URL`, défaut `http://127.0.0.1:3100/v1`) :
+  le jeton de session vit dans le cookie httpOnly `re2t_session`, le navigateur n'appelle jamais l'API.
+- Pages protégées dans le groupe `app/espace/(protege)` : le layout appelle `exigerConnexion()`, chaque page
+  `exigerPermission(...)` (`src/lib/session.ts`). L'API revérifie tout ; le site ne fait qu'adapter l'affichage.
+- Pages qui lisent la session : `export const instant = false` (rendu à chaque requête, Cache Components).
+- Formulaires : Server Actions (`src/lib/actions/`) + `useActionState` ; en cas d'erreur, renvoyer `valeurs`
+  (React vide le formulaire), jamais de mot de passe ni de code.
+- Profil (`/espace/profil`), membres et accès (`/espace/membres`, président seulement).
+- **Trésorerie : encore la maquette** (données fictives de `src/lib/tresorerie.ts`). Prochaine étape : la brancher sur l'API
+  (livre, saisie, soumission, validation, contre-passation, balance), puis justificatifs, clôture, reçus fiscaux,
+  imports HelloAsso et bancaires, exports FEC.
 
 ## Commandes
 Monorepo : ce site est `apps/web` ; l'API est `apps/api` (voir le CLAUDE.md racine).

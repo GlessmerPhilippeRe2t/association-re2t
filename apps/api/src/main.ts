@@ -8,15 +8,18 @@ import { AppModule } from './app.module.js';
 import { ENV } from './config/config.module.js';
 import type { Env } from './config/env.js';
 
+/** Clé d'exemple de .env.example : refusée en production. */
+const CLE_FACTICE = 'ZGV2LXJlMnQtY2xlLWZhY3RpY2UtMzItb2N0ZXRzISE=';
+
 // En local : charge .env (sans écraser les variables déjà définies). En production, Coolify fournit les variables.
 if (existsSync('.env')) process.loadEnvFile('.env');
 
 async function bootstrap(): Promise<void> {
   const app = await NestFactory.create(AppModule, { bufferLogs: true });
   const env = app.get<Env>(ENV);
-  if (env.NODE_ENV === 'production') {
-    // Garde-fou : aucune mise en ligne tant que la connexion des membres du bureau (D-015) n'existe pas.
-    throw new Error("Démarrage en production refusé : l'authentification n'est pas encore en place.");
+  if (env.NODE_ENV === 'production' && (env.CLE_CHIFFREMENT === CLE_FACTICE || !env.WEB_URL.startsWith('https://'))) {
+    // Garde-fou : jamais la clé d'exemple de .env.example, et des liens de connexion en HTTPS uniquement.
+    throw new Error('Démarrage en production refusé : CLE_CHIFFREMENT propre et WEB_URL en https:// obligatoires.');
   }
 
   app.useLogger(app.get(Logger));
@@ -27,12 +30,16 @@ async function bootstrap(): Promise<void> {
 
   const openApi = new DocumentBuilder()
     .setTitle('API RE2T')
-    .setDescription("API de l'association RE2T : module Association (trésorerie). Montants en centimes.")
+    .setDescription(
+      "API de l'association RE2T : module Identité (connexion, double authentification, membres) et module Association " +
+        '(trésorerie). Montants en centimes. Jeton de session dans « Authorization: Bearer … ».',
+    )
+    .addBearerAuth()
     .setVersion('0.1.0')
     .build();
   SwaggerModule.setup('docs', app, () => SwaggerModule.createDocument(app, openApi));
 
-  // Tant que la connexion n'existe pas, l'API n'écoute que sur la machine locale.
+  // L'API n'est appelée que par le serveur du site (re2t.fr/espace), sur la même machine : jamais exposée directement.
   await app.listen(env.PORT, '127.0.0.1');
 }
 

@@ -1,12 +1,17 @@
+import { exigerPermission } from "@/lib/session";
 import Link from "next/link";
 import { LivreDeComptes } from "@/components/LivreDeComptes";
 import { ECRITURES, SOLDES, euros } from "@/lib/tresorerie";
 
+export const instant = false;
+
 export const metadata = { title: "Livre de comptes" };
 
-export default function Livre() {
+export default async function Livre() {
+  await exigerPermission("tresorerie.livre");
   return (
     <>
+      <p className="text-xs text-attenue">Maquette, montants d&apos;exemple</p>
       <div className="flex flex-wrap items-end justify-between gap-4">
         <div>
           <h1 className="text-3xl font-bold tracking-tight">Livre de comptes</h1>

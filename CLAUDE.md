@@ -21,5 +21,7 @@ lire `node_modules/next/dist/docs/` avant d'utiliser une API Next.
 ## Commandes (à la racine)
 - `npm install` : dépendances des deux applications (workspaces npm, un seul `package-lock.json`).
 - `npm run infra:up` puis `npm run db:migrate` et `npm run db:seed -- --demo` : base de développement.
+  Comptes de démo : `<rôle>@re2t.test` / `re2t-demo-2026` (rôles : president, tresorier, tresorier-adjoint, bureau, ca) ;
+  e-mails dans Mailpit (http://localhost:8026).
 - `npm run dev` : site + API (turbo). Une seule : `npm run dev -w @re2t/web` ou `-w @re2t/api`.
 - `npm run typecheck`, `npm test`, `npm run lint`, `npm run build`, `npm run test:e2e` (base `re2t_test`).

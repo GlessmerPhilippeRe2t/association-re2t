@@ -102,20 +102,3 @@ export function totaux() {
     budgetEmplois: somme(emplois, "budget"),
   };
 }
-
-export const ROLES = [
-  {
-    nom: "Trésorier, trésorier adjoint",
-    droits: ["Saisir et modifier les écritures", "Joindre les justificatifs", "Valider les écritures", "Émettre les reçus fiscaux", "Faire le rapprochement bancaire", "Clôturer l'exercice"],
-  },
-  { nom: "Président", droits: ["Consulter tout le livre de comptes", "Valider les dépenses au-delà du seuil", "Signer les rapports au CA"] },
-  { nom: "Membres du bureau", droits: ["Consulter le tableau de bord", "Consulter le livre de comptes et les justificatifs", "Commenter une écriture"] },
-  { nom: "Conseil d'administration", droits: ["Consulter le tableau de bord", "Télécharger les rapports (PDF)", "Voir le budget voté et le réalisé"] },
-];
-
-export const MEMBRES = [
-  { nom: "[Prénom Nom]", role: "Trésorier", actif: true },
-  { nom: "[Prénom Nom]", role: "Président", actif: true },
-  { nom: "[Prénom Nom]", role: "Secrétaire (bureau)", actif: true },
-  { nom: "[Prénom Nom]", role: "Administrateur (CA)", actif: false },
-];

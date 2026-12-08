@@ -15,6 +15,13 @@
       "when": 1796742567841,
       "tag": "0001_ecritures_figees",
       "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1796746188378,
+      "tag": "0002_identite",
+      "breakpoints": true
     }
   ]
 }

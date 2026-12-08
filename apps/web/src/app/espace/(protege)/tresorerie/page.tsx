@@ -1,6 +1,9 @@
+import { exigerPermission } from "@/lib/session";
 import Link from "next/link";
 import { Statut } from "@/components/Statut";
 import { ECRITURES, FONDS_DEDIES, RECUS, SOLDES, dateFr, euros, eurosSignes, signe, totaux } from "@/lib/tresorerie";
+
+export const instant = false;
 
 export const metadata = { title: "Tableau de bord de la trésorerie" };
 
@@ -59,7 +62,8 @@ function TableBudget({ titre, total, lignes, couleur }: { titre: string; total: 
   );
 }
 
-export default function TableauDeBord() {
+export default async function TableauDeBord() {
+  await exigerPermission("tresorerie.consulter");
   const t = totaux();
   const dispo = SOLDES.banque + SOLDES.caisse;
   const resultat = t.totalRessources - t.totalEmplois;
@@ -68,6 +72,7 @@ export default function TableauDeBord() {
 
   return (
     <>
+      <p className="text-xs text-attenue">Maquette, montants d&apos;exemple</p>
       <div className="flex flex-wrap items-end justify-between gap-4">
         <div>
           <h1 className="text-3xl font-bold tracking-tight">Tableau de bord de la trésorerie</h1>

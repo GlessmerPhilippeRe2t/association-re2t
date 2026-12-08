@@ -2,8 +2,10 @@ import { Module } from '@nestjs/common';
 import { LoggerModule } from 'nestjs-pino';
 import { AssociationModule } from './association/association.module.js';
 import { ConfigModule } from './config/config.module.js';
+import { CourrielModule } from './courriel/courriel.module.js';
 import { DatabaseModule } from './database/database.module.js';
 import { HealthModule } from './health/health.module.js';
+import { IdentiteModule } from './identite/identite.module.js';
 
 @Module({
   imports: [
@@ -18,6 +20,8 @@ import { HealthModule } from './health/health.module.js';
     }),
     ConfigModule,
     DatabaseModule,
+    CourrielModule,
+    IdentiteModule,
     HealthModule,
     AssociationModule,
   ],

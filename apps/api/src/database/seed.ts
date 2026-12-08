@@ -3,11 +3,14 @@ import { drizzle } from 'drizzle-orm/node-postgres';
 import pg from 'pg';
 import type { Journal } from '../association/constantes.js';
 import { PLAN_COMPTABLE } from '../association/plan-comptable.js';
-import { comptes, ecritures, exercices, lignesEcriture } from './schema.js';
+import { hacherMotDePasse } from '../identite/secrets.js';
+import type { Role } from '../identite/roles.js';
+import { comptes, ecritures, exercices, lignesEcriture, membres } from './schema.js';
 
 /**
  * Données de référence idempotentes : plan comptable et exercice 2026.
- * Avec --demo, ajoute les écritures fictives de la maquette (seulement si l'exercice est vide).
+ * Avec --demo, ajoute les membres de démonstration et les écritures fictives de la maquette
+ * (seulement si l'exercice est vide).
  */
 export async function semer(url: string, options: { demo?: boolean } = {}): Promise<void> {
   const pool = new pg.Pool({ connectionString: url, max: 1 });
@@ -32,7 +35,10 @@ async function semerDans(db: ReturnType<typeof drizzle>, avecDemo: boolean): Pro
     .onConflictDoNothing();
   console.log(`Plan comptable (${PLAN_COMPTABLE.length} comptes) et exercice 2026 en place.`);
 
-  if (avecDemo) await demo(db);
+  if (avecDemo) {
+    await membresDemo(db);
+    await demo(db);
+  }
 }
 
 type Demo = [date: string, journal: Journal, debit: string, credit: string, libelle: string, euros: number, validee: boolean];
@@ -50,6 +56,32 @@ const DEMO: Demo[] = [
   ['2026-12-05', 'BQ', '657', '512', 'Aide matériel, dossier 2026-014 (fauteuil électrique)', 3200, true],
   ['2026-12-07', 'BQ', '512', '7541', 'Dons HelloAsso, versement n° 49', 1240, true],
 ];
+
+/** Mot de passe commun aux comptes de démonstration (base de développement uniquement). */
+export const MOT_DE_PASSE_DEMO = 're2t-demo-2026';
+
+const MEMBRES_DEMO: [Role, string, string][] = [
+  ['president', 'Camille', 'Président·e (démo)'],
+  ['tresorier', 'Alex', 'Trésorier·e (démo)'],
+  ['tresorier_adjoint', 'Sam', 'Trésorier·e adjoint·e (démo)'],
+  ['bureau', 'Dominique', 'Bureau (démo)'],
+  ['ca', 'Claude', 'CA (démo)'],
+];
+
+/**
+ * Un membre par rôle, adresse « <rôle>@re2t.test », mot de passe MOT_DE_PASSE_DEMO.
+ * La double authentification se configure à la première connexion, comme pour un vrai membre.
+ */
+async function membresDemo(db: ReturnType<typeof drizzle>): Promise<void> {
+  const motDePasse = await hacherMotDePasse(MOT_DE_PASSE_DEMO);
+  for (const [role, prenom, nom] of MEMBRES_DEMO) {
+    await db
+      .insert(membres)
+      .values({ email: `${role.replace('_', '-')}@re2t.test`, prenom, nom, role, motDePasse, invitationAccepteeLe: new Date() })
+      .onConflictDoNothing();
+  }
+  console.log(`Membres de démonstration : <rôle>@re2t.test, mot de passe « ${MOT_DE_PASSE_DEMO} ».`);
+}
 
 async function demo(db: ReturnType<typeof drizzle>): Promise<void> {
   const [ex] = await db.select().from(exercices).where(eq(exercices.libelle, '2026'));

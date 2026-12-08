@@ -16,7 +16,8 @@
     "test:e2e": "vitest run --config vitest.e2e.config.ts",
     "db:generate": "drizzle-kit generate",
     "db:migrate": "node --env-file-if-exists=.env dist/database/migrate.js",
-    "db:seed": "node --env-file-if-exists=.env dist/database/seed.js"
+    "db:seed": "node --env-file-if-exists=.env dist/database/seed.js",
+    "membres:president": "node --env-file-if-exists=.env dist/identite/president.js"
   },
   "dependencies": {
     "@nestjs/common": "^12.6.3",
@@ -26,6 +27,7 @@
     "drizzle-orm": "^0.45.4",
     "helmet": "^8.3.0",
     "nestjs-pino": "^5.3.2",
+    "nodemailer": "^10.6.4",
     "pg": "^8.23.1",
     "pino-http": "^11.0.0",
     "reflect-metadata": "^0.2.2",
@@ -39,6 +41,7 @@
     "@swc/core": "^1.16.22",
     "@types/express": "^5.0.6",
     "@types/node": "^22.20.7",
+    "@types/nodemailer": "^8.0.2",
     "@types/pg": "^8.23.1",
     "@types/supertest": "^7.2.1",
     "drizzle-kit": "^0.31.11",

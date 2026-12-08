@@ -1,9 +1,12 @@
-import { BadRequestException, ConflictException, Inject, Injectable, NotFoundException } from '@nestjs/common';
+import { BadRequestException, ConflictException, ForbiddenException, Inject, Injectable, NotFoundException } from '@nestjs/common';
 import { and, asc, desc, eq, exists, inArray, max, type SQL } from 'drizzle-orm';
 import { ENV } from '../config/config.module.js';
 import type { Env } from '../config/env.js';
 import { DB, type Database } from '../database/database.module.js';
-import { comptes, ecritures, exercices, journalModifications, lignesEcriture } from '../database/schema.js';
+import { tracer } from '../common/journal.js';
+import { comptes, ecritures, exercices, lignesEcriture } from '../database/schema.js';
+import type { Contexte } from '../identite/connexion.service.js';
+import { refusValidation } from '../identite/roles.js';
 import type { Journal, StatutEcriture } from './constantes.js';
 import { dansExercice, inverser, niveauValidation, totalDebit, type Ligne } from './regles.js';
 import type { EcritureSaisie, FiltresEcritures } from './schemas.js';
@@ -22,6 +25,9 @@ export type EcritureVue = {
   totalCentimes: number;
   validationRequise: 'tresorier' | 'president';
   lignes: (Ligne & { libelleCompte: string })[];
+  /** Membre qui a saisi l'écriture (vide pour les écritures antérieures à la connexion). */
+  creePar: string | null;
+  valideePar: string | null;
   creeLe: Date;
   modifieLe: Date;
   valideeLe: Date | null;
@@ -66,20 +72,20 @@ export class EcrituresService {
     return vue!;
   }
 
-  async creer(saisie: EcritureSaisie): Promise<EcritureVue> {
+  async creer(saisie: EcritureSaisie, ctx: Contexte): Promise<EcritureVue> {
     return this.db.transaction(async (tx) => {
       await this.verifierSaisie(tx, saisie);
       const [e] = await tx
         .insert(ecritures)
-        .values({ exerciceId: saisie.exerciceId, date: saisie.date, journal: saisie.journal, libelle: saisie.libelle })
+        .values({ exerciceId: saisie.exerciceId, date: saisie.date, journal: saisie.journal, libelle: saisie.libelle, creePar: ctx.membreId })
         .returning({ id: ecritures.id });
       await this.ecrireLignes(tx, e!.id, saisie.lignes);
-      await this.tracer(tx, 'creation', e!.id, { libelle: saisie.libelle, total: totalDebit(saisie.lignes) });
+      await this.tracer(tx, ctx, 'creation', e!.id, { libelle: saisie.libelle, total: totalDebit(saisie.lignes) });
       return this.lire(e!.id, tx);
     });
   }
 
-  async modifier(id: string, saisie: EcritureSaisie): Promise<EcritureVue> {
+  async modifier(id: string, saisie: EcritureSaisie, ctx: Contexte): Promise<EcritureVue> {
     return this.db.transaction(async (tx) => {
       const actuelle = await this.verrouiller(tx, id);
       if (actuelle.statut === 'validee') {
@@ -92,39 +98,43 @@ export class EcrituresService {
         .where(eq(ecritures.id, id));
       await tx.delete(lignesEcriture).where(eq(lignesEcriture.ecritureId, id));
       await this.ecrireLignes(tx, id, saisie.lignes);
-      await this.tracer(tx, 'modification', id, { libelle: saisie.libelle, total: totalDebit(saisie.lignes) });
+      await this.tracer(tx, ctx, 'modification', id, { libelle: saisie.libelle, total: totalDebit(saisie.lignes) });
       return this.lire(id, tx);
     });
   }
 
-  async supprimer(id: string): Promise<void> {
+  async supprimer(id: string, ctx: Contexte): Promise<void> {
     await this.db.transaction(async (tx) => {
       const actuelle = await this.verrouiller(tx, id);
       if (actuelle.statut !== 'brouillon') throw new ConflictException('Seul un brouillon peut être supprimé');
       await tx.delete(ecritures).where(eq(ecritures.id, id));
-      await this.tracer(tx, 'suppression', id, { libelle: actuelle.libelle });
+      await this.tracer(tx, ctx, 'suppression', id, { libelle: actuelle.libelle });
     });
   }
 
   /** Brouillon → à valider. */
-  async soumettre(id: string): Promise<EcritureVue> {
+  async soumettre(id: string, ctx: Contexte): Promise<EcritureVue> {
     return this.db.transaction(async (tx) => {
       const actuelle = await this.verrouiller(tx, id);
       if (actuelle.statut !== 'brouillon') throw new ConflictException('Seul un brouillon peut être soumis');
       await tx.update(ecritures).set({ statut: 'a_valider' }).where(eq(ecritures.id, id));
-      await this.tracer(tx, 'soumission', id);
+      await this.tracer(tx, ctx, 'soumission', id);
       return this.lire(id, tx);
     });
   }
 
   /**
    * À valider → validée : attribue le numéro de pièce suivant de l'exercice.
-   * TODO (connexion) : au-delà du seuil, exiger le rôle président ; refuser que l'auteur valide sa propre écriture.
+   * Trésorier ou adjoint jusqu'au seuil, président au-delà ; jamais l'auteur de l'écriture.
    */
-  async valider(id: string): Promise<EcritureVue> {
+  async valider(id: string, ctx: Contexte): Promise<EcritureVue> {
     return this.db.transaction(async (tx) => {
       const actuelle = await this.verrouiller(tx, id);
       if (actuelle.statut !== 'a_valider') throw new ConflictException('Seule une écriture à valider peut être validée');
+      const { totalCentimes } = await this.lire(id, tx);
+      const niveau = niveauValidation(totalCentimes, this.env.SEUIL_VALIDATION_PRESIDENT_CENTIMES);
+      const refus = refusValidation(ctx.role, niveau, ctx.membreId, actuelle.creePar);
+      if (refus) throw new ForbiddenException({ code: 'VALIDATION_REFUSEE', message: refus });
       // Verrouille l'exercice : deux validations simultanées ne peuvent pas prendre le même numéro.
       const [ex] = await tx.select().from(exercices).where(eq(exercices.id, actuelle.exerciceId)).for('update');
       if (ex!.statut !== 'ouvert') throw new ConflictException('Exercice clôturé');
@@ -133,14 +143,14 @@ export class EcrituresService {
         .from(ecritures)
         .where(eq(ecritures.exerciceId, actuelle.exerciceId));
       const numero = (dernier ?? 0) + 1;
-      await tx.update(ecritures).set({ statut: 'validee', numero, valideeLe: new Date() }).where(eq(ecritures.id, id));
-      await this.tracer(tx, 'validation', id, { numero });
+      await tx.update(ecritures).set({ statut: 'validee', numero, valideeLe: new Date(), valideePar: ctx.membreId }).where(eq(ecritures.id, id));
+      await this.tracer(tx, ctx, 'validation', id, { numero });
       return this.lire(id, tx);
     });
   }
 
   /** Crée, en brouillon, l'écriture inverse d'une écriture validée. */
-  async contrePasser(id: string, date: string): Promise<EcritureVue> {
+  async contrePasser(id: string, date: string, ctx: Contexte): Promise<EcritureVue> {
     const origine = await this.lire(id);
     if (origine.statut !== 'validee') throw new ConflictException('Seule une écriture validée se contre-passe');
     return this.db.transaction(async (tx) => {
@@ -154,10 +164,10 @@ export class EcrituresService {
       await this.verifierSaisie(tx, saisie);
       const [e] = await tx
         .insert(ecritures)
-        .values({ ...saisie, contrePassationDe: id })
+        .values({ ...saisie, contrePassationDe: id, creePar: ctx.membreId })
         .returning({ id: ecritures.id });
       await this.ecrireLignes(tx, e!.id, saisie.lignes);
-      await this.tracer(tx, 'contre_passation', e!.id, { origine: id });
+      await this.tracer(tx, ctx, 'contre_passation', e!.id, { origine: id });
       return this.lire(e!.id, tx);
     });
   }
@@ -198,9 +208,8 @@ export class EcrituresService {
     );
   }
 
-  private async tracer(tx: Tx, action: string, entiteId: string, details?: Record<string, unknown>): Promise<void> {
-    // acteur : à renseigner avec le membre connecté quand l'authentification sera en place.
-    await tx.insert(journalModifications).values({ action, entite: 'ecriture', entiteId, details });
+  private async tracer(tx: Tx, ctx: Contexte, action: string, entiteId: string, details?: Record<string, unknown>): Promise<void> {
+    await tracer(tx, { acteur: ctx.membreId, action, entite: 'ecriture', entiteId, details });
   }
 
   private async avecLignes(db: Database | Tx, liste: (typeof ecritures.$inferSelect)[]): Promise<EcritureVue[]> {
@@ -234,6 +243,8 @@ export class EcrituresService {
         totalCentimes: total,
         validationRequise: niveauValidation(total, this.env.SEUIL_VALIDATION_PRESIDENT_CENTIMES),
         lignes: propres,
+        creePar: e.creePar,
+        valideePar: e.valideePar,
         creeLe: e.creeLe,
         modifieLe: e.modifieLe,
         valideeLe: e.valideeLe,

@@ -1,7 +1,8 @@
 import { ConflictException, Inject, Injectable, NotFoundException } from '@nestjs/common';
 import { and, asc, desc, eq, inArray, sql, sum } from 'drizzle-orm';
 import { DB, type Database } from '../database/database.module.js';
-import { comptes, ecritures, exercices, journalModifications, lignesEcriture } from '../database/schema.js';
+import { tracer } from '../common/journal.js';
+import { comptes, ecritures, exercices, lignesEcriture } from '../database/schema.js';
 import type { ExerciceSaisie } from './schemas.js';
 
 export type LigneBalance = {
@@ -22,7 +23,7 @@ export class ExercicesService {
     return this.db.select().from(exercices).orderBy(desc(exercices.dateDebut));
   }
 
-  async creer(saisie: ExerciceSaisie) {
+  async creer(saisie: ExerciceSaisie, acteur: string) {
     return this.db.transaction(async (tx) => {
       const chevauchants = await tx
         .select({ id: exercices.id })
@@ -30,7 +31,7 @@ export class ExercicesService {
         .where(and(sql`${exercices.dateDebut} <= ${saisie.dateFin}`, sql`${exercices.dateFin} >= ${saisie.dateDebut}`));
       if (chevauchants.length) throw new ConflictException('Cette période chevauche un exercice existant');
       const [ex] = await tx.insert(exercices).values(saisie).returning();
-      await tx.insert(journalModifications).values({ action: 'creation', entite: 'exercice', entiteId: ex!.id });
+      await tracer(tx, { acteur, action: 'creation', entite: 'exercice', entiteId: ex!.id });
       return ex!;
     });
   }
