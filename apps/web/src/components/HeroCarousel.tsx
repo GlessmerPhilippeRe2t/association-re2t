@@ -36,7 +36,8 @@ const DIAPOS: Diapo[] = [
     titre: "Un regard suffit pour dire oui.",
     texte: "Communication alternative, jeux adaptés, échange de matériel : des outils gratuits, conçus avec les familles.",
     cta: { label: "Découvrir nos outils", href: "#services" },
-    photo: "Photo : un enfant choisit une image du regard sur sa tablette",
+    photo: "Une jeune fille en fauteuil roulant choisit « oui » du regard sur la tablette fixée devant elle.",
+    image: "/accueil/regard-oui.webp",
   },
   {
     sur: "Sensibiliser",
