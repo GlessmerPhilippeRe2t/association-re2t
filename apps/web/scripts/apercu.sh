@@ -3,8 +3,10 @@
 # Liens relatifs, ressources dans assets/. Le carrousel et les formulaires n'y sont pas interactifs.
 set -euo pipefail
 racine=$(cd "$(dirname "$0")/.." && pwd)
-tmp=$(mktemp -d)
-cp -r "$racine/." "$tmp/" && rm -rf "$tmp/.next" "$tmp/out" "$tmp/apercu"
+# Copie de travail dans le dépôt (Turbopack doit trouver node_modules, installé à la racine du monorepo).
+tmp=$(mktemp -d "$racine/../../.apercu.XXXXXX")
+trap 'rm -rf "$tmp"' EXIT
+cp -r "$racine/." "$tmp/" && rm -rf "$tmp/.next" "$tmp/out" "$tmp/apercu" "$tmp/node_modules"
 sed -i 's/  cacheComponents: true,//; s/  partialPrefetching: true,//; s/const nextConfig: NextConfig = {/const nextConfig: NextConfig = {\n  output: "export",\n  trailingSlash: true,\n  images: { unoptimized: true },/' "$tmp/next.config.ts"
 (cd "$tmp" && npx next build >/dev/null)
 rm -rf "$racine/apercu" && python3 - "$tmp/out" "$racine/apercu" <<'P'

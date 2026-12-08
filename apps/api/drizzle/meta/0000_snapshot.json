@@ -1,0 +1,540 @@
+{
+  "id": "426d5c64-f26d-4e17-b830-41ade78704a6",
+  "prevId": "00000000-0000-0000-0000-000000000000",
+  "version": "7",
+  "dialect": "postgresql",
+  "tables": {
+    "public.comptes": {
+      "name": "comptes",
+      "schema": "",
+      "columns": {
+        "numero": {
+          "name": "numero",
+          "type": "varchar(10)",
+          "primaryKey": true,
+          "notNull": true
+        },
+        "libelle": {
+          "name": "libelle",
+          "type": "varchar(120)",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "classe": {
+          "name": "classe",
+          "type": "smallint",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "actif": {
+          "name": "actif",
+          "type": "boolean",
+          "primaryKey": false,
+          "notNull": true,
+          "default": true
+        }
+      },
+      "indexes": {},
+      "foreignKeys": {},
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {},
+      "policies": {},
+      "checkConstraints": {
+        "comptes_classe_check": {
+          "name": "comptes_classe_check",
+          "value": "\"comptes\".\"classe\" between 1 and 8"
+        },
+        "comptes_numero_check": {
+          "name": "comptes_numero_check",
+          "value": "\"comptes\".\"numero\" ~ '^[1-8][0-9]*$'"
+        }
+      },
+      "isRLSEnabled": false
+    },
+    "public.ecritures": {
+      "name": "ecritures",
+      "schema": "",
+      "columns": {
+        "id": {
+          "name": "id",
+          "type": "uuid",
+          "primaryKey": true,
+          "notNull": true,
+          "default": "gen_random_uuid()"
+        },
+        "exercice_id": {
+          "name": "exercice_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "numero": {
+          "name": "numero",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "date": {
+          "name": "date",
+          "type": "date",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "journal": {
+          "name": "journal",
+          "type": "journal",
+          "typeSchema": "public",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "libelle": {
+          "name": "libelle",
+          "type": "varchar(200)",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "statut": {
+          "name": "statut",
+          "type": "statut_ecriture",
+          "typeSchema": "public",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "'brouillon'"
+        },
+        "contre_passation_de": {
+          "name": "contre_passation_de",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "validee_le": {
+          "name": "validee_le",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "cree_le": {
+          "name": "cree_le",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "now()"
+        },
+        "modifie_le": {
+          "name": "modifie_le",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "now()"
+        }
+      },
+      "indexes": {
+        "ecritures_exercice_numero_unique": {
+          "name": "ecritures_exercice_numero_unique",
+          "columns": [
+            {
+              "expression": "exercice_id",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            },
+            {
+              "expression": "numero",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": true,
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
+        },
+        "ecritures_exercice_date_idx": {
+          "name": "ecritures_exercice_date_idx",
+          "columns": [
+            {
+              "expression": "exercice_id",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            },
+            {
+              "expression": "date",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": false,
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
+        }
+      },
+      "foreignKeys": {
+        "ecritures_exercice_id_exercices_id_fk": {
+          "name": "ecritures_exercice_id_exercices_id_fk",
+          "tableFrom": "ecritures",
+          "tableTo": "exercices",
+          "columnsFrom": [
+            "exercice_id"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "restrict",
+          "onUpdate": "no action"
+        },
+        "ecritures_contre_passation_de_ecritures_id_fk": {
+          "name": "ecritures_contre_passation_de_ecritures_id_fk",
+          "tableFrom": "ecritures",
+          "tableTo": "ecritures",
+          "columnsFrom": [
+            "contre_passation_de"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "restrict",
+          "onUpdate": "no action"
+        }
+      },
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {},
+      "policies": {},
+      "checkConstraints": {
+        "ecritures_numero_validee_check": {
+          "name": "ecritures_numero_validee_check",
+          "value": "(\"ecritures\".\"statut\" = 'validee') = (\"ecritures\".\"numero\" is not null and \"ecritures\".\"validee_le\" is not null)"
+        }
+      },
+      "isRLSEnabled": false
+    },
+    "public.exercices": {
+      "name": "exercices",
+      "schema": "",
+      "columns": {
+        "id": {
+          "name": "id",
+          "type": "uuid",
+          "primaryKey": true,
+          "notNull": true,
+          "default": "gen_random_uuid()"
+        },
+        "libelle": {
+          "name": "libelle",
+          "type": "varchar(60)",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "date_debut": {
+          "name": "date_debut",
+          "type": "date",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "date_fin": {
+          "name": "date_fin",
+          "type": "date",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "statut": {
+          "name": "statut",
+          "type": "statut_exercice",
+          "typeSchema": "public",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "'ouvert'"
+        },
+        "cloture_le": {
+          "name": "cloture_le",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "cree_le": {
+          "name": "cree_le",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "now()"
+        },
+        "modifie_le": {
+          "name": "modifie_le",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "now()"
+        }
+      },
+      "indexes": {
+        "exercices_libelle_unique": {
+          "name": "exercices_libelle_unique",
+          "columns": [
+            {
+              "expression": "libelle",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": true,
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
+        }
+      },
+      "foreignKeys": {},
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {},
+      "policies": {},
+      "checkConstraints": {
+        "exercices_dates_check": {
+          "name": "exercices_dates_check",
+          "value": "\"exercices\".\"date_fin\" > \"exercices\".\"date_debut\""
+        }
+      },
+      "isRLSEnabled": false
+    },
+    "public.journal_modifications": {
+      "name": "journal_modifications",
+      "schema": "",
+      "columns": {
+        "id": {
+          "name": "id",
+          "type": "uuid",
+          "primaryKey": true,
+          "notNull": true,
+          "default": "gen_random_uuid()"
+        },
+        "horodatage": {
+          "name": "horodatage",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "now()"
+        },
+        "acteur": {
+          "name": "acteur",
+          "type": "varchar(120)",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "action": {
+          "name": "action",
+          "type": "varchar(40)",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "entite": {
+          "name": "entite",
+          "type": "varchar(40)",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "entite_id": {
+          "name": "entite_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "details": {
+          "name": "details",
+          "type": "jsonb",
+          "primaryKey": false,
+          "notNull": false
+        }
+      },
+      "indexes": {
+        "journal_modifications_entite_idx": {
+          "name": "journal_modifications_entite_idx",
+          "columns": [
+            {
+              "expression": "entite",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            },
+            {
+              "expression": "entite_id",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": false,
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
+        }
+      },
+      "foreignKeys": {},
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {},
+      "policies": {},
+      "checkConstraints": {},
+      "isRLSEnabled": false
+    },
+    "public.lignes_ecriture": {
+      "name": "lignes_ecriture",
+      "schema": "",
+      "columns": {
+        "id": {
+          "name": "id",
+          "type": "uuid",
+          "primaryKey": true,
+          "notNull": true,
+          "default": "gen_random_uuid()"
+        },
+        "ecriture_id": {
+          "name": "ecriture_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "position": {
+          "name": "position",
+          "type": "smallint",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "compte_numero": {
+          "name": "compte_numero",
+          "type": "varchar(10)",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "debit_centimes": {
+          "name": "debit_centimes",
+          "type": "bigint",
+          "primaryKey": false,
+          "notNull": true,
+          "default": 0
+        },
+        "credit_centimes": {
+          "name": "credit_centimes",
+          "type": "bigint",
+          "primaryKey": false,
+          "notNull": true,
+          "default": 0
+        }
+      },
+      "indexes": {
+        "lignes_ecriture_position_unique": {
+          "name": "lignes_ecriture_position_unique",
+          "columns": [
+            {
+              "expression": "ecriture_id",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            },
+            {
+              "expression": "position",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": true,
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
+        },
+        "lignes_ecriture_compte_idx": {
+          "name": "lignes_ecriture_compte_idx",
+          "columns": [
+            {
+              "expression": "compte_numero",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": false,
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
+        }
+      },
+      "foreignKeys": {
+        "lignes_ecriture_ecriture_id_ecritures_id_fk": {
+          "name": "lignes_ecriture_ecriture_id_ecritures_id_fk",
+          "tableFrom": "lignes_ecriture",
+          "tableTo": "ecritures",
+          "columnsFrom": [
+            "ecriture_id"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "cascade",
+          "onUpdate": "no action"
+        },
+        "lignes_ecriture_compte_numero_comptes_numero_fk": {
+          "name": "lignes_ecriture_compte_numero_comptes_numero_fk",
+          "tableFrom": "lignes_ecriture",
+          "tableTo": "comptes",
+          "columnsFrom": [
+            "compte_numero"
+          ],
+          "columnsTo": [
+            "numero"
+          ],
+          "onDelete": "restrict",
+          "onUpdate": "no action"
+        }
+      },
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {},
+      "policies": {},
+      "checkConstraints": {
+        "lignes_ecriture_sens_check": {
+          "name": "lignes_ecriture_sens_check",
+          "value": "(\"lignes_ecriture\".\"debit_centimes\" > 0 and \"lignes_ecriture\".\"credit_centimes\" = 0) or (\"lignes_ecriture\".\"credit_centimes\" > 0 and \"lignes_ecriture\".\"debit_centimes\" = 0)"
+        }
+      },
+      "isRLSEnabled": false
+    }
+  },
+  "enums": {
+    "public.journal": {
+      "name": "journal",
+      "schema": "public",
+      "values": [
+        "BQ",
+        "CA",
+        "OD"
+      ]
+    },
+    "public.statut_ecriture": {
+      "name": "statut_ecriture",
+      "schema": "public",
+      "values": [
+        "brouillon",
+        "a_valider",
+        "validee"
+      ]
+    },
+    "public.statut_exercice": {
+      "name": "statut_exercice",
+      "schema": "public",
+      "values": [
+        "ouvert",
+        "cloture"
+      ]
+    }
+  },
+  "schemas": {},
+  "sequences": {},
+  "roles": {},
+  "policies": {},
+  "views": {},
+  "_meta": {
+    "columns": {},
+    "schemas": {},
+    "tables": {}
+  }
+}

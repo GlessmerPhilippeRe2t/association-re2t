@@ -1,0 +1,31 @@
+# Services nécessaires à l'API en développement local.
+# Démarrage, depuis la racine du dépôt : npm run infra:up
+# Ports décalés (5433, 1026, 8026) pour cohabiter avec ceux de solivo.
+# Les mots de passe ci-dessous sont factices et réservés au poste de développement.
+name: re2t-dev
+
+services:
+  postgres:
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_USER: re2t
+      POSTGRES_PASSWORD: re2t
+      POSTGRES_DB: re2t
+    ports: ["5433:5432"]
+    volumes:
+      - postgres-data:/var/lib/postgresql/data
+      # Crée la base de test re2t_test au premier démarrage.
+      - ./postgres-init.sql:/docker-entrypoint-initdb.d/10-base-de-test.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U re2t -d re2t"]
+      interval: 5s
+      retries: 10
+
+  mailpit:
+    image: axllent/mailpit:v1.34
+    ports:
+      - "1026:1025" # SMTP
+      - "8026:8025" # boîte de réception web : http://localhost:8026
+
+volumes:
+  postgres-data:

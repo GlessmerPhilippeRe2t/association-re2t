@@ -1,26 +1,23 @@
 {
-  "name": "re2t-fr",
-  "version": "0.1.0",
+  "name": "association-re2t",
   "private": true,
+  "description": "Association RE2T : site re2t.fr (apps/web) et API RE2T (apps/api)",
+  "engines": { "node": ">=22" },
+  "workspaces": ["apps/*"],
   "scripts": {
-    "dev": "next dev",
-    "build": "next build",
-    "start": "next start",
-    "lint": "eslint"
-  },
-  "dependencies": {
-    "next": "16.5.1",
-    "react": "19.3.1",
-    "react-dom": "19.3.1"
+    "dev": "turbo run dev",
+    "build": "turbo run build",
+    "typecheck": "turbo run typecheck",
+    "lint": "turbo run lint",
+    "test": "turbo run test",
+    "test:e2e": "npm run test:e2e -w @re2t/api",
+    "infra:up": "docker compose -f infra/docker-compose.dev.yml up -d",
+    "infra:down": "docker compose -f infra/docker-compose.dev.yml down",
+    "db:migrate": "npm run build -w @re2t/api && npm run db:migrate -w @re2t/api",
+    "db:seed": "npm run db:seed -w @re2t/api --"
   },
   "devDependencies": {
-    "@tailwindcss/turbopack": "4.3.3",
-    "@types/node": "^20",
-    "@types/react": "^19",
-    "@types/react-dom": "^19",
-    "eslint": "^10",
-    "eslint-config-next": "16.5.1",
-    "tailwindcss": "4.3.3",
-    "typescript": "^5"
-  }
+    "turbo": "^2.11.13"
+  },
+  "packageManager": "npm@12.0.2"
 }
