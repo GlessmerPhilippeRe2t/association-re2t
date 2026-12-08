@@ -1,45 +1,43 @@
 "use client";
 
-import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
+import { Etoile, Halo, Papillon, RVB, TEINTES, Trainee } from "@/components/Deco";
 
-type Diapo = { tag: string; titre: [string, string]; texte: string; cta: { label: string; href: string }; photo: string };
-
-const DIAPOS: Diapo[] = [
+const DIAPOS = [
   {
-    tag: "01 · Tisser des liens",
-    titre: ["Elle ne parle pas avec des mots.", "Elle parle avec ses yeux."],
-    texte: "Derrière chaque enfant en situation de handicap, il y a une famille qui se bat chaque jour. RE2T relie les familles au public pour qu'aucune ne reste seule.",
+    sur: "Créer du lien",
+    titre: "Personne ne devrait affronter le handicap seul.",
+    texte: "Nous relions les familles au public, aux associations et aux bénévoles, en France et partout en Europe.",
     cta: { label: "Découvrir le projet re2t.eu", href: "https://re2t.eu" },
-    photo: "Une maman et sa fille, joue contre joue. Lumière naturelle, regard vers l'objectif.",
+    photo: "Photo : une maman et sa fille, joue contre joue",
   },
   {
-    tag: "02 · Financer le matériel",
-    titre: ["Quand les aides s'arrêtent,", "on comble l'écart ensemble."],
-    texte: "Fauteuil, véhicule PMR, commande oculaire, logement adapté : l'association aide à financer le reste à charge, avec reçu fiscal pour les donateurs.",
-    cta: { label: "Déposer une demande", href: "#financer" },
-    photo: "Un enfant découvre son nouveau fauteuil, sourire aux lèvres.",
+    sur: "Financer le matériel",
+    titre: "Un fauteuil ne devrait pas attendre trois ans.",
+    texte: "Quand les aides publiques s'arrêtent, l'association finance le reste à charge. Vos dons ouvrent droit à un reçu fiscal.",
+    cta: { label: "Voir comment ça marche", href: "#materiel" },
+    photo: "Photo : un enfant découvre son nouveau fauteuil",
   },
   {
-    tag: "03 · Applications et jeux",
-    titre: ["Des outils pour", "se comprendre et jouer."],
-    texte: "Communication alternative, jeux adaptés, échange de matériel avec Seconde Vie : des outils pensés avec les familles, gratuits.",
-    cta: { label: "Découvrir nos outils", href: "#missions" },
-    photo: "Un enfant pointe du regard une image sur une tablette.",
+    sur: "Applications et jeux",
+    titre: "Un regard suffit pour dire oui.",
+    texte: "Communication alternative, jeux adaptés, échange de matériel : des outils gratuits, conçus avec les familles.",
+    cta: { label: "Découvrir nos outils", href: "#services" },
+    photo: "Photo : un enfant choisit une image du regard sur sa tablette",
   },
   {
-    tag: "04 · Sensibiliser",
-    titre: ["Une place PMR,", "ce n'est jamais « juste deux minutes »."],
-    texte: "Handicap, polyhandicap, accessibilité, incivilités : nous intervenons dans les écoles, les entreprises et les collectivités.",
+    sur: "Sensibiliser",
+    titre: "Deux minutes sur une place PMR, c'est une sortie annulée.",
+    texte: "Nous intervenons dans les écoles, les entreprises et les mairies pour parler handicap, polyhandicap et accessibilité.",
     cta: { label: "Demander une intervention", href: "#sensibiliser" },
-    photo: "Un parent sort un fauteuil d'un véhicule sur une place réservée.",
+    photo: "Photo : un parent sort un fauteuil sur une place réservée",
   },
   {
-    tag: "05 · Sans frontières",
-    titre: ["Le handicap n'a pas de frontières.", "La solidarité non plus."],
-    texte: "Un projet multilingue, ouvert aux familles de tous les pays d'Europe et au-delà.",
-    cta: { label: "Découvrir le projet re2t.eu", href: "https://re2t.eu" },
-    photo: "Des mains de familles de plusieurs pays réunies en cercle.",
+    sur: "Sans frontières",
+    titre: "La solidarité se traduit dans toutes les langues.",
+    texte: "Un projet ouvert aux familles de tous les pays, en français, anglais, allemand, italien et espagnol.",
+    cta: { label: "Choisir sa langue sur re2t.eu", href: "https://re2t.eu" },
+    photo: "Photo : des mains de plusieurs pays réunies",
   },
 ];
 
@@ -49,11 +47,10 @@ export function HeroCarousel() {
   const n = DIAPOS.length;
 
   useEffect(() => {
-    const reduit = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    if (reduit) return;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     const t = setInterval(() => {
       if (!pause.current) setI((k) => (k + 1) % n);
-    }, 6000);
+    }, 7000);
     return () => clearInterval(t);
   }, [n]);
 
@@ -64,55 +61,75 @@ export function HeroCarousel() {
   const d = DIAPOS[i];
 
   return (
-    <section aria-roledescription="carrousel" aria-label="Les services de l'association" className="mx-auto w-full max-w-6xl px-5 pt-10 pb-6 md:px-8">
-      <div className="carte grid items-center gap-8 p-6 md:grid-cols-2 md:p-10" aria-live="polite">
-        <div className="flex flex-col gap-5">
-          <span className="text-sm font-semibold text-rose-texte">{d.tag}</span>
-          <h1 className="text-3xl leading-tight font-bold tracking-tight md:text-5xl">
-            {d.titre[0]}
-            <br />
-            <span className="text-violet">{d.titre[1]}</span>
-          </h1>
-          <p className="text-lg leading-relaxed text-texte-2">{d.texte}</p>
-          <div className="flex flex-wrap gap-3">
-            <Link href={d.cta.href} className="btn-primaire">
+    <section aria-roledescription="carrousel" aria-label="Nos services" className="relative isolate overflow-hidden">
+      <Halo couleur={RVB.lilas} force={0.55} taille={760} style={{ right: -120, top: -140 }} />
+      <Halo couleur={RVB.turquoise} force={0.35} taille={520} style={{ right: 260, bottom: -260 }} />
+      <Halo couleur={RVB.rose} force={0.3} taille={420} style={{ left: -160, top: -120 }} />
+      <Trainee vb="0 0 300 120" largeur={300} hauteur={120} opacite={0.5} couleur="#19B8A6" d="M5 100C60 20 110 110 160 60S250 10 295 40" style={{ left: -40, bottom: 30 }} />
+      <Papillon teinte={TEINTES.violet} largeur={40} vol="b" battement={0.46} rotation={-10} opacite={0.9} style={{ left: 18, bottom: 120 }} />
+
+      <div className="mx-auto flex min-h-[600px] max-w-[1240px] flex-wrap items-center gap-12 px-7 pt-14 pb-10">
+        <div className="flex min-w-0 flex-[999_1_480px] flex-col gap-6">
+          <div key={i} className="glisse flex flex-col gap-[22px]" aria-live="polite">
+            <p className="text-lg font-bold text-[#0E7C70]">{d.sur}</p>
+            <h1 className="font-titre text-[clamp(44px,6.5vw,76px)] leading-[0.98] font-extrabold tracking-[-0.035em] text-balance">{d.titre}</h1>
+            <p className="max-w-[34ch] text-xl leading-relaxed text-[#47396A]">{d.texte}</p>
+            <a href={d.cta.href} className="self-start rounded-xl bg-nuit px-6 py-4 text-[17px] font-bold text-white no-underline hover:bg-violet-fonce">
               {d.cta.label}
-            </Link>
-            <Link href="#don" className="btn-don">
-              Faire un don
-            </Link>
+            </a>
+          </div>
+          <div className="flex items-center gap-2.5 pt-3">
+            <button type="button" aria-label="Service précédent" onClick={() => aller(i - 1)} className="flex h-12 w-12 items-center justify-center rounded-full border-2 border-nuit text-nuit hover:bg-[#EDE6FC]">
+              <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round"><path d="M15 6l-6 6 6 6" /></svg>
+            </button>
+            <button type="button" aria-label="Service suivant" onClick={() => aller(i + 1)} className="flex h-12 w-12 items-center justify-center rounded-full border-2 border-nuit bg-nuit text-white hover:bg-violet-fonce">
+              <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round"><path d="M9 6l6 6-6 6" /></svg>
+            </button>
+            <div className="flex pl-2">
+              {DIAPOS.map((_, k) => (
+                <button key={k} type="button" aria-label={`Aller au service ${k + 1}`} aria-current={k === i} onClick={() => aller(k)} className="flex h-11 w-9 items-center justify-center">
+                  <span className={`block h-1.5 rounded-full transition-all ${k === i ? "w-7 bg-[#19B8A6]" : "w-2.5 bg-[#C9B8EE]"}`} />
+                </button>
+              ))}
+            </div>
           </div>
         </div>
-        <div
-          role="img"
-          aria-label={`Photo : ${d.photo}`}
-          className="flex aspect-[4/3] items-end rounded-2xl bg-[linear-gradient(135deg,#6d3be8_0%,#7c59ff_52%,#ec3f7a_100%)] p-5 text-sm text-white/90"
-        >
-          Photo {i + 1} · {d.photo}
+
+        <div className="relative flex flex-[1_1_460px] justify-center">
+          <Trainee vb="0 0 260 200" largeur={260} hauteur={200} couleur="#6D3BE8" d="M10 190C40 120 120 150 150 90S230 40 250 10" style={{ right: 30, top: -10 }} />
+          <Papillon teinte={TEINTES.violet} largeur={120} battement={0.42} rotation={14} style={{ right: -6, top: -54 }} />
+          <Papillon teinte={TEINTES.turquoise} largeur={58} vol="b" battement={0.5} rotation={-18} style={{ left: 0, bottom: 30 }} />
+          <Papillon teinte={TEINTES.rose} largeur={34} battement={0.34} rotation={22} style={{ right: 70, bottom: -6 }} />
+          <Etoile couleur="#19B8A6" taille={22} style={{ left: 40, top: 30 }} />
+          <Etoile couleur="#D92E68" taille={14} style={{ right: 160, top: 120 }} />
+          <Etoile couleur="#B98CF5" taille={16} style={{ left: 70, bottom: 140 }} />
+          <svg
+            aria-hidden="true"
+            viewBox="0 0 520 520"
+            className="absolute top-1/2 left-1/2 z-[1] h-[min(540px,92vw)] w-[min(540px,92vw)] transition-transform duration-[900ms] ease-[cubic-bezier(.2,.7,.2,1)]"
+            style={{ transform: `translate(-50%, -50%) rotate(${i * 72}deg)` }}
+          >
+            <defs>
+              <linearGradient id="arcB" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0" stopColor="#B98CF5" />
+                <stop offset="1" stopColor="#19B8A6" />
+              </linearGradient>
+            </defs>
+            <path d="M39 340 A235 235 0 1 1 340 481" fill="none" stroke="url(#arcB)" strokeWidth="12" strokeLinecap="round" />
+          </svg>
+          <div
+            key={i}
+            role="img"
+            aria-label={d.photo}
+            className="glisse relative flex aspect-square w-[min(440px,80vw)] flex-col items-center justify-center gap-3 rounded-full bg-[#E6DDFB] p-16 text-center"
+          >
+            <svg aria-hidden="true" width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#6D3BE8" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round">
+              <path d="M4 8h3l2-3h6l2 3h3a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1z" />
+              <circle cx="12" cy="13.5" r="3.5" />
+            </svg>
+            <span className="text-[17px] leading-normal text-[#47396A]">{d.photo}</span>
+          </div>
         </div>
-      </div>
-      <div className="mt-5 flex items-center justify-center gap-4">
-        <button type="button" onClick={() => aller(i - 1)} className="btn-secondaire h-11 w-11 px-0" aria-label="Diapositive précédente">
-          ‹
-        </button>
-        <div className="flex items-center gap-2">
-          {DIAPOS.map((_, k) => (
-            <button
-              key={k}
-              type="button"
-              onClick={() => aller(k)}
-              aria-label={`Aller à la diapositive ${k + 1}`}
-              aria-current={k === i}
-              className={`h-2 rounded-full transition-all ${k === i ? "w-8 bg-rose" : "w-2 bg-violet-clair"}`}
-            />
-          ))}
-        </div>
-        <span className="text-sm text-attenue tabular-nums">
-          {String(i + 1).padStart(2, "0")} / {String(n).padStart(2, "0")}
-        </span>
-        <button type="button" onClick={() => aller(i + 1)} className="btn-secondaire h-11 w-11 px-0" aria-label="Diapositive suivante">
-          ›
-        </button>
       </div>
     </section>
   );

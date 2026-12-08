@@ -21,7 +21,7 @@ Puis ouvrir http://localhost:3000 dans le navigateur Windows.
 
 | Adresse | Contenu |
 | --- | --- |
-| `/` | Accueil public : carrousel des 5 services, missions, financement du matériel, sensibilisation, dons |
+| `/` | Accueil public (maquette « Proposition B ») : carrousel des 5 services, services, matériel, trois gestes, dons |
 | `/espace/tresorerie` | Tableau de bord : trésorerie, budget voté et réalisé, dernières écritures, fonds dédiés, reçus |
 | `/espace/tresorerie/livre` | Livre de comptes avec filtres (journal, statut, recherche) |
 | `/espace/tresorerie/nouvelle-ecriture` | Saisie en partie double avec contrôle d'équilibre, reçu fiscal, seuil de validation |
@@ -41,3 +41,7 @@ Puis ouvrir http://localhost:3000 dans le navigateur Windows.
 - [ ] Import HelloAsso et relevés bancaires, rapprochement.
 - [ ] Exports FEC / Excel, rapport PDF pour le CA.
 - [ ] Vraies photos, textes légaux, lien de la plateforme de dons, adresse et e-mail de contact.
+
+## Aperçu en ligne
+
+`./scripts/apercu.sh` génère dans `apercu/` une version statique (sans JavaScript) publiable comme page Claude.

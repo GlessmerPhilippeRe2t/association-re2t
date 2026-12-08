@@ -1,140 +1,156 @@
-import Link from "next/link";
+import Image from "next/image";
 import { HeroCarousel } from "@/components/HeroCarousel";
+import { Etoile, Halo, Papillon, RVB, Souligne, TEINTES, Trainee } from "@/components/Deco";
 
-const MISSIONS = [
-  { titre: "Tisser des liens", texte: "Chaque famille raconte son histoire, fait connaître ses besoins et transforme ceux qui la suivent en soutiens et en relais." },
-  { titre: "Financer le matériel médical", texte: "Fauteuil, véhicule PMR, commande oculaire, logement adapté : nous aidons à boucler le reste à charge, avec reçu fiscal." },
-  { titre: "Applications et jeux", texte: "Communication alternative, jeux adaptés, échange de matériel avec Seconde Vie : des outils pensés avec les familles." },
-  { titre: "Sensibiliser", texte: "Faire connaître le handicap et le polyhandicap, les besoins des personnes à mobilité réduite et l'impact des incivilités." },
-  { titre: "Sans frontières", texte: "Un site multilingue, ouvert aux familles de tous les pays. Le handicap ne s'arrête pas aux frontières, la solidarité non plus." },
-  { titre: "Rejoindre l'aventure", texte: "Bénévole, partenaire, association amie : chacun peut aider à sa façon.", cta: "Devenir bénévole" },
+const SERVICES = [
+  { titre: "Créer du lien", texte: "Un espace pour raconter son quotidien, trouver d'autres familles et des associations près de chez soi." },
+  { titre: "Financer le matériel", texte: "Fauteuil, véhicule adapté, commande oculaire, monte-escalier : une aide au reste à charge, selon des critères publics." },
+  { titre: "Applications et jeux", texte: "Communication alternative, jeux adaptés et Seconde Vie pour donner ou échanger du matériel." },
+  { titre: "Sensibiliser", texte: "Interventions sur le handicap, le polyhandicap, les droits des personnes à mobilité réduite et les incivilités." },
+  { titre: "Sans frontières", texte: "Un projet multilingue, ouvert aux familles de tous les pays." },
 ];
 
 const ETAPES = [
-  { titre: "Vous nous présentez votre besoin", texte: "Le matériel, son coût et l'usage au quotidien." },
-  { titre: "Le plan de financement est établi", texte: "Coût total, aides obtenues (MDPH, CAF, mutuelle…), reste à financer." },
-  { titre: "RE2T collecte, avec reçu fiscal", texte: "Chaque donateur reçoit son reçu. L'association règle le matériel." },
+  { n: 1, couleur: "#19B8A6", titre: "Vous présentez le besoin", texte: "Le matériel, son prix et les aides déjà demandées (MDPH, CAF, mutuelle)." },
+  { n: 2, couleur: "#B98CF5", titre: "La commission étudie", texte: "Selon des critères écrits et publics : besoin, ressources du foyer, reste à charge." },
+  { n: 3, couleur: "#FF8FB5", titre: "L'association règle le fournisseur", texte: "Le matériel est livré. Les donateurs reçoivent leur reçu fiscal." },
 ];
 
 const GESTES = [
-  { titre: "Une place PMR n'est pas « juste deux minutes »", texte: "Sans elle, une famille ne peut pas sortir le fauteuil du véhicule." },
-  { titre: "Un trottoir libre, c'est un trajet possible", texte: "Trottinettes, poubelles, voitures garées : chaque obstacle bloque un fauteuil." },
-  { titre: "Le polyhandicap, mieux le comprendre", texte: "Interventions dans les écoles, les entreprises et les collectivités." },
+  { photo: "Photo : une place PMR libre", fond: "bg-[#E6DDFB] text-[#47396A]", titre: "Laisser la place PMR libre, même deux minutes.", texte: "Sans les 3,30 m de largeur, impossible de sortir un fauteuil du véhicule." },
+  { photo: "Photo : un trottoir dégagé", fond: "bg-[#D4F2EE] text-[#0E5A52]", titre: "Garer sa trottinette hors du passage.", texte: "Un trottoir encombré oblige un fauteuil à descendre sur la route." },
+  { photo: "Photo : une intervention en classe", fond: "bg-[#FFE3EC] text-[#A3214F]", titre: "Expliquer plutôt que fixer du regard.", texte: "Nos interventions aident les enfants à poser leurs questions sans gêne." },
 ];
 
-function Section({ id, sur, titre, children }: { id: string; sur: string; titre: string; children: React.ReactNode }) {
-  return (
-    <section id={id} className="mx-auto w-full max-w-6xl scroll-mt-24 px-5 py-12 md:px-8">
-      <p className="text-sm font-semibold text-rose-texte">{sur}</p>
-      <h2 className="mt-2 max-w-3xl text-2xl font-bold tracking-tight md:text-4xl">{titre}</h2>
-      <div className="mt-8">{children}</div>
-    </section>
-  );
-}
+const h2 = "font-titre text-[clamp(36px,4.5vw,52px)] leading-none font-extrabold tracking-[-0.03em]";
 
 export default function Accueil() {
   return (
     <>
       <HeroCarousel />
 
-      <Section id="association" sur="Pourquoi RE2T existe" titre="Le jour du diagnostic, on se sent seul au monde.">
-        <div className="max-w-3xl space-y-4 text-lg leading-relaxed text-texte-2">
-          <p>
-            Puis viennent les dossiers, les rendez-vous, le matériel qui coûte trop cher, les regards dans la rue. Et pourtant, il y a aussi les
-            sourires, les progrès minuscules qui valent tout l&apos;or du monde, les nuits blanches qui finissent en fous rires.
-          </p>
-          <p>RE2T est né de cette réalité. Pour que chaque famille puisse raconter son histoire, et que chacun de nous puisse y prendre part.</p>
-        </div>
-      </Section>
-
-      <Section id="missions" sur="Nos missions" titre="Cinq engagements pour les familles et le public">
-        <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-          {MISSIONS.map((m) => (
-            <article key={m.titre} className="carte flex flex-col gap-3 p-6">
-              <h3 className="text-lg font-semibold">{m.titre}</h3>
-              <p className="leading-relaxed text-texte-2">{m.texte}</p>
-              {m.cta && (
-                <Link href="#contact" className="btn-secondaire mt-auto self-start">
-                  {m.cta}
-                </Link>
-              )}
-            </article>
-          ))}
-        </div>
-      </Section>
-
-      <Section id="financer" sur="Financer du matériel" titre="Quand les aides ne suffisent pas, on comble l'écart ensemble">
-        <p className="max-w-3xl text-lg text-texte-2">
-          L&apos;association choisit les projets selon des critères publics : besoin, ressources du foyer, reste à charge.
-        </p>
-        <ol className="mt-8 grid gap-5 md:grid-cols-3">
-          {ETAPES.map((e, k) => (
-            <li key={e.titre} className="carte flex flex-col gap-2 p-6">
-              <span className="flex h-9 w-9 items-center justify-center rounded-full bg-violet-doux font-bold text-violet-fonce">{k + 1}</span>
-              <h3 className="font-semibold">{e.titre}</h3>
-              <p className="text-texte-2">{e.texte}</p>
-            </li>
-          ))}
-        </ol>
-        <Link href="#contact" className="btn-primaire mt-8">
-          Déposer une demande
-        </Link>
-      </Section>
-
-      <Section id="sensibiliser" sur="Sensibiliser" titre="Des gestes simples changent un quotidien">
-        <div className="grid gap-5 md:grid-cols-3">
-          {GESTES.map((g) => (
-            <article key={g.titre} className="carte flex flex-col gap-2 p-6">
-              <h3 className="font-semibold">{g.titre}</h3>
-              <p className="text-texte-2">{g.texte}</p>
-            </article>
-          ))}
-        </div>
-        <Link href="#contact" className="btn-secondaire mt-8">
-          Télécharger le kit de sensibilisation
-        </Link>
-      </Section>
-
-      <Section id="projet" sur="Deux sites, une même famille" titre="L'association porte le projet">
-        <div className="grid gap-5 md:grid-cols-2">
-          <article className="carte flex flex-col gap-3 border-violet p-6">
-            <span className="text-sm font-semibold text-violet">re2t.fr · vous êtes ici</span>
-            <h3 className="text-xl font-semibold">L&apos;association RE2T</h3>
-            <p className="text-texte-2">Dons avec reçu fiscal, financement du matériel, bénévolat, actions de sensibilisation, statuts et rapports d&apos;activité.</p>
-          </article>
-          <article className="carte flex flex-col gap-3 p-6">
-            <span className="text-sm font-semibold text-rose-texte">re2t.eu</span>
-            <h3 className="text-xl font-semibold">Le projet RE2T</h3>
-            <p className="text-texte-2">
-              La plateforme des familles : pages des enfants (Rett Family), Comprendre, S&apos;entraider, Seconde Vie. Multilingue, pour toute l&apos;Europe.
-            </p>
-            <a href="https://re2t.eu" className="btn-secondaire mt-auto self-start">
-              Découvrir le projet
-            </a>
-          </article>
-        </div>
-      </Section>
-
-      <section id="don" className="mx-auto w-full max-w-6xl scroll-mt-24 px-5 py-12 md:px-8">
-        <div className="flex flex-col items-start gap-5 rounded-[17px] bg-[linear-gradient(135deg,#6d3be8_0%,#7c59ff_52%,#ec3f7a_100%)] p-8 text-white md:p-12">
-          <h2 className="text-2xl font-bold md:text-4xl">Votre don ouvre droit à une réduction d&apos;impôt</h2>
-          <p className="max-w-2xl text-lg text-white/90">
-            RE2T est reconnue d&apos;intérêt général. Un don de 100 € vous revient à 34 € après réduction d&apos;impôt (66 %, dans la limite de 20 % du revenu
-            imposable).
-          </p>
-          <div className="flex flex-wrap gap-3">
-            {/* Lien vers la plateforme de dons choisie par l'association (D-014, question ouverte : HelloAsso ?) */}
-            <a href="#" className="btn bg-white text-violet-fonce hover:bg-violet-doux">
-              Faire un don
-            </a>
-            <a href="#" className="btn border border-white/70 text-white hover:bg-white/10">
-              Don mensuel
-            </a>
+      <section id="services" className="relative isolate scroll-mt-20 overflow-hidden bg-white">
+        <Halo couleur={RVB.turquoise} force={0.22} taille={520} style={{ left: -200, top: 40 }} />
+        <Halo couleur={RVB.rose} force={0.25} taille={380} style={{ left: 360, top: -160 }} />
+        <Trainee vb="0 0 220 160" largeur={190} hauteur={80} opacite={0.6} couleur="#B98CF5" d="M10 150C30 90 90 120 110 70S170 20 210 12" style={{ left: 290, top: 14 }} />
+        <Papillon teinte={TEINTES.rose} largeur={70} battement={0.38} rotation={18} style={{ left: 480, top: 28 }} />
+        <Etoile couleur="#19B8A6" taille={18} style={{ left: 40, top: 60 }} />
+        <div className="mx-auto flex max-w-[1240px] flex-wrap gap-16 px-7 py-24">
+          <div className="flex flex-[1_1_320px] flex-col gap-[18px]">
+            <h2 className={h2}>Ce que l&apos;association fait pour vous</h2>
+            <div className="-mt-1.5">
+              <Souligne couleur="#19B8A6" />
+            </div>
+            <p className="max-w-[36ch] text-[19px] leading-relaxed text-[#47396A]">Cinq services, gratuits pour les familles, financés par vos dons et par nos partenaires.</p>
           </div>
+          <ul className="m-0 flex min-w-0 flex-[999_1_560px] list-none flex-col p-0">
+            {SERVICES.map((s, k) => (
+              <li key={s.titre} className={`flex flex-wrap gap-x-6 gap-y-2 py-[26px] ${k === 0 ? "border-t-2 border-nuit" : "border-t border-[#D5C9F0]"} ${k === SERVICES.length - 1 ? "border-b border-[#D5C9F0]" : ""}`}>
+                <span className="font-titre w-[210px] flex-none text-[26px] leading-tight font-bold">{s.titre}</span>
+                <span className="min-w-[240px] flex-1 text-lg leading-relaxed text-[#47396A]">{s.texte}</span>
+              </li>
+            ))}
+          </ul>
         </div>
       </section>
 
-      <div id="contact" />
+      <section id="materiel" className="relative isolate scroll-mt-20 overflow-hidden bg-nuit text-white">
+        <Halo couleur={RVB.violet} force={0.6} taille={640} style={{ left: "40%", top: -260 }} />
+        <Halo couleur={RVB.turquoise} force={0.35} taille={520} style={{ left: -220, bottom: -280 }} />
+        <Halo couleur={RVB.framboise} force={0.35} taille={420} style={{ right: -160, bottom: -200 }} />
+        <Papillon teinte={TEINTES.violetNuit} largeur={180} vol="b" battement={0.46} rotation={-12} opacite={0.55} style={{ left: "54%", top: 24 }} />
+        <Papillon teinte={TEINTES.turquoiseNuit} largeur={54} battement={0.42} rotation={16} opacite={0.8} style={{ left: "46%", top: 120 }} />
+        <Etoile couleur="#FF8FB5" taille={16} style={{ left: "46%", top: 60 }} />
+        <Etoile couleur="#19B8A6" taille={12} style={{ left: "30%", bottom: 40 }} />
+        <div className="mx-auto flex max-w-[1240px] flex-col gap-12 px-7 py-24">
+          <div className="flex flex-wrap items-end justify-between gap-6">
+            <h2 className={`${h2} max-w-[16ch]`}>Demander une aide pour du matériel</h2>
+            <a href="#demande" className="rounded-xl bg-[#19B8A6] px-6 py-4 text-[17px] font-bold text-[#10082A] no-underline hover:bg-[#3fd0bf]">
+              Déposer une demande
+            </a>
+          </div>
+          <ol className="m-0 grid list-none grid-cols-[repeat(auto-fit,minmax(240px,1fr))] gap-8 p-0">
+            {ETAPES.map((e) => (
+              <li key={e.n} className="flex flex-col gap-3 pt-5" style={{ borderTop: `3px solid ${e.couleur}` }}>
+                <span className="font-titre text-[64px] leading-none font-extrabold" style={{ color: e.couleur }}>{e.n}</span>
+                <strong className="text-[21px]">{e.titre}</strong>
+                <span className="text-[17px] leading-relaxed text-[#D8CDF2]">{e.texte}</span>
+              </li>
+            ))}
+          </ol>
+        </div>
+      </section>
+
+      <section id="sensibiliser" className="relative isolate mx-auto flex max-w-[1240px] scroll-mt-20 flex-col gap-10 px-7 py-24">
+        <Halo couleur={RVB.turquoise} force={0.3} taille={360} style={{ right: 20, top: 0 }} />
+        <Papillon teinte={TEINTES.turquoise} largeur={64} battement={0.5} rotation={-14} style={{ right: 60, top: 60 }} />
+        <Trainee vb="0 0 200 90" largeur={200} hauteur={90} couleur="#19B8A6" d="M5 80C50 20 90 90 130 40S180 10 195 20" style={{ right: 110, top: 70 }} />
+        <div>
+          <h2 className={`${h2} max-w-[18ch]`}>Trois gestes qui changent une journée</h2>
+          <div className="mt-1">
+            <Souligne couleur="#D92E68" largeur={260} />
+          </div>
+        </div>
+        <div className="grid grid-cols-[repeat(auto-fit,minmax(min(300px,100%),1fr))] gap-10">
+          {GESTES.map((g) => (
+            <div key={g.titre} className="flex flex-col gap-3.5">
+              <div role="img" aria-label={`Emplacement ${g.photo.toLowerCase()}`} className={`flex h-[220px] items-center justify-center rounded-[0_120px_0_0] p-6 text-center text-[15px] ${g.fond}`}>
+                {g.photo}
+              </div>
+              <strong className="text-[22px] leading-snug">{g.titre}</strong>
+              <span className="text-[17px] leading-relaxed text-[#47396A]">{g.texte}</span>
+            </div>
+          ))}
+        </div>
+        <a href="#intervention" className="self-start text-lg font-bold">
+          Demander une intervention
+        </a>
+      </section>
+
+      <section aria-label="L'association et le projet" className="relative isolate overflow-hidden bg-white">
+        <Halo couleur={RVB.lilas} force={0.25} taille={420} style={{ left: "40%", top: -200 }} />
+        <div className="mx-auto grid max-w-[1240px] grid-cols-[repeat(auto-fit,minmax(min(320px,100%),1fr))] gap-y-10 px-7 py-20">
+          <div className="flex flex-col gap-3 py-2 md:pr-10">
+            <Image src="/logo-re2t.png" alt="" width={65} height={64} />
+            <strong className="font-titre text-3xl">re2t.fr, l&apos;association</strong>
+            <span className="text-lg leading-relaxed text-[#47396A]">
+              Dons avec reçu fiscal, financement du matériel, bénévolat, sensibilisation, statuts et rapports d&apos;activité. Vous êtes ici.
+            </span>
+          </div>
+          <a href="https://re2t.eu" className="flex flex-col gap-3 border-l-2 border-[#19B8A6] py-2 pl-10 text-nuit no-underline">
+            <span className="font-titre flex h-16 items-center text-[22px] font-extrabold text-[#0E7C70]">re2t.eu</span>
+            <strong className="font-titre text-3xl">Le projet, pour les familles</strong>
+            <span className="text-lg leading-relaxed text-[#47396A]">Rett Family, Comprendre, S&apos;entraider, Seconde Vie. Multilingue, pour toute l&apos;Europe.</span>
+            <span className="text-lg font-bold text-[#5A2FD6] underline underline-offset-4">Ouvrir re2t.eu</span>
+          </a>
+        </div>
+      </section>
+
+      <section id="don" className="relative isolate mx-auto flex max-w-[1240px] scroll-mt-20 flex-wrap items-center gap-12 px-7 py-24">
+        <Halo couleur={RVB.rose} force={0.45} taille={480} style={{ right: 0, top: -60 }} />
+        <Halo couleur={RVB.lilas} force={0.3} taille={360} style={{ left: 0, top: 0 }} />
+        <Trainee vb="0 0 420 160" largeur={420} hauteur={90} opacite={0.5} couleur="#D92E68" d="M10 150C80 140 140 60 220 90S360 70 410 14" style={{ left: "38%", top: -10 }} />
+        <Papillon teinte={TEINTES.rose} largeur={96} battement={0.34} rotation={20} style={{ right: 40, top: -20 }} />
+        <Etoile couleur="#B98CF5" taille={18} style={{ left: 20, top: 50 }} />
+        <div className="flex min-w-0 flex-[999_1_520px] flex-col gap-[18px]">
+          <h2 className="font-titre text-[clamp(40px,5vw,60px)] leading-[0.98] font-extrabold tracking-[-0.035em]">100 € donnés, 34 € après impôt.</h2>
+          <p className="max-w-[44ch] text-[19px] leading-relaxed text-[#47396A]">
+            RE2T est reconnue d&apos;intérêt général : 66 % de votre don est déduit de votre impôt sur le revenu, dans la limite de 20 % du revenu imposable.
+          </p>
+        </div>
+        <div className="flex flex-[1_1_300px] flex-col gap-3">
+          {/* Liens vers la plateforme de dons choisie par l'association (D-014, question ouverte : HelloAsso ?) */}
+          <a href="#don-ponctuel" className="rounded-xl bg-rose-texte px-6 py-[18px] text-center text-lg font-bold text-white no-underline hover:bg-[#b8235a]">
+            Faire un don
+          </a>
+          <a href="#don-mensuel" className="rounded-xl border-2 border-nuit px-6 py-[18px] text-center text-lg font-bold text-nuit no-underline hover:bg-[#EDE6FC]">
+            Donner chaque mois
+          </a>
+          <a id="benevole" href="#benevole" className="py-3 text-center text-[17px] font-bold text-[#5A2FD6]">
+            Ou donner de son temps : devenir bénévole
+          </a>
+        </div>
+      </section>
     </>
   );
 }
