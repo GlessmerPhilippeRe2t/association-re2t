@@ -1,26 +1,48 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
+/* Charte RE2T (knowledge/existant/04-charte-graphique.md) */
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+  --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
+  --color-violet: #6d3be8;
+  --color-violet-fonce: #5630c8;
+  --color-violet-clair: #7c59ff;
+  --color-violet-doux: #efe9ff;
+  --color-rose: #ec3f7a;
+  --color-rose-texte: #d92e68;
+  --color-rose-doux: #ffe7f0;
+  --color-bleu: #2672e7;
+  --color-encre: #16172f;
+  --color-texte-2: #404763;
+  --color-attenue: #68708d;
+  --color-bordure: #d9d1ea;
+  --color-bordure-forte: #987bf2;
+  --color-fond: #f7f6fb;
+  --color-fond-chaud: #fff8fb;
+  --color-pied: #24103f;
+  --color-succes: #1b7a43;
+  --color-succes-doux: #e8f8ee;
+  --color-alerte: #8a5a00;
+  --color-alerte-doux: #fff6df;
+  --color-erreur: #b4232a;
+  --color-erreur-doux: #ffe9eb;
+  --color-info: #1d4f9e;
+  --color-info-doux: #eaf4ff;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: radial-gradient(900px 500px at 0 0, #efe9ff, transparent), linear-gradient(180deg, #fff8fb, #f7f6fb);
+  color: var(--color-encre);
 }
+
+:focus-visible {
+  outline: 3px solid var(--color-violet);
+  outline-offset: 2px;
+  box-shadow: 0 0 0 4px #6d3be838;
+}
+
+@utility carte { @apply rounded-[17px] border border-bordure bg-white shadow-[0_5px_16px_rgba(34,23,72,.09)]; }
+@utility btn { @apply inline-flex items-center justify-center gap-2 rounded-full px-5 py-2.5 text-sm font-semibold transition-colors disabled:cursor-not-allowed disabled:opacity-50; }
+@utility btn-primaire { @apply btn bg-violet text-white hover:bg-violet-fonce; }
+@utility btn-secondaire { @apply btn border border-bordure-forte bg-white text-violet-fonce hover:bg-violet-doux; }
+@utility btn-don { @apply btn bg-rose-texte text-white hover:bg-[#b8235a]; }
+@utility champ { @apply w-full rounded-xl border border-bordure bg-white px-3 py-2 text-sm text-encre; }

@@ -1,36 +1,43 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# re2t.fr — site de l'association RE2T
 
-## Getting Started
+Site public de l'association RE2T et espace de gestion réservé (module trésorerie).
+Décisions de référence : D-014 et D-015 (`knowledge/cadrage/`).
 
-First, run the development server:
+- **Pile :** Next.js 16 (App Router, TypeScript), Tailwind CSS 4, police Geist, couleurs de la charte RE2T.
+- **Web uniquement** : pas d'application mobile pour l'espace association (D-015).
+- **Aucun paiement sur re2t.fr** : les dons passent par la plateforme de dons (HelloAsso ?) et sont importés.
+
+## Démarrer (Ubuntu / WSL)
 
 ```bash
+cd ~/projets/re2t-fr
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Puis ouvrir http://localhost:3000 dans le navigateur Windows.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Pages
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+| Adresse | Contenu |
+| --- | --- |
+| `/` | Accueil public : carrousel des 5 services, missions, financement du matériel, sensibilisation, dons |
+| `/espace/tresorerie` | Tableau de bord : trésorerie, budget voté et réalisé, dernières écritures, fonds dédiés, reçus |
+| `/espace/tresorerie/livre` | Livre de comptes avec filtres (journal, statut, recherche) |
+| `/espace/tresorerie/nouvelle-ecriture` | Saisie en partie double avec contrôle d'équilibre, reçu fiscal, seuil de validation |
+| `/espace/tresorerie/roles` | Rôles et accès |
 
-## Learn More
+## Fichiers utiles
 
-To learn more about Next.js, take a look at the following resources:
+- `src/lib/tresorerie.ts` : plan comptable, écritures et budget **d'exemple** (fictifs). À remplacer par l'API RE2T
+  (`/v1/association/...`, module Association, D-011).
+- `src/app/globals.css` : couleurs de la charte et classes communes (`carte`, `btn-primaire`, `champ`…).
+- `src/components/` : carrousel, menu de l'espace, livre de comptes, formulaire d'écriture.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Reste à faire
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- [ ] Authentification (module Identité, D-012) et double authentification obligatoire sur `/espace`.
+- [ ] Brancher l'API : écritures, justificatifs (MinIO), reçus fiscaux (Cerfa 11580, envoi Brevo).
+- [ ] Import HelloAsso et relevés bancaires, rapprochement.
+- [ ] Exports FEC / Excel, rapport PDF pour le CA.
+- [ ] Vraies photos, textes légaux, lien de la plateforme de dons, adresse et e-mail de contact.
