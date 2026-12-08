@@ -147,8 +147,8 @@ export default function Accueil() {
                 </li>
               ))}
             </ul>
-            <div className="flex flex-wrap items-center gap-3">
-              <a href="https://solivo.org/" className="rounded-xl bg-[#0E7C70] px-6 py-4 text-[17px] font-bold text-white no-underline hover:bg-[#0B655B]">
+            <div className="grid grid-cols-[repeat(auto-fit,minmax(170px,1fr))] gap-4">
+              <a href="https://solivo.org/" className="flex items-center justify-center rounded-xl bg-[#0E7C70] px-4 py-4 text-center text-[17px] font-bold text-white no-underline hover:bg-[#0B655B]">
                 Découvrir solivo.org
               </a>
               {/* Applications pas encore publiées : liens désactivés en attendant les fiches des stores. */}
@@ -158,7 +158,7 @@ export default function Accueil() {
                   href="#"
                   aria-disabled="true"
                   title={`Application ${x.nom} bientôt disponible`}
-                  className="flex cursor-not-allowed items-center gap-2 rounded-xl border-2 border-[#D9D1EA] px-4 py-3 text-[15px] font-bold text-[#68708D] no-underline opacity-70"
+                  className="flex cursor-not-allowed items-center justify-center gap-2 rounded-xl border-2 border-[#D9D1EA] px-4 py-4 text-[16px] font-bold text-[#68708D] no-underline opacity-70"
                 >
                   <svg aria-hidden="true" viewBox="0 0 24 24" className="size-6 fill-current">
                     <path d={x.icone} />
