@@ -17,6 +17,19 @@ const ETAPES = [
   { n: 3, couleur: "#FF8FB5", titre: "L'association règle le fournisseur", texte: "Le matériel est livré. Les donateurs reçoivent leur reçu fiscal." },
 ];
 
+const SOLIVO = [
+  { titre: "Donner", fond: "bg-[#D4F2EE] text-[#0E5A52]", texte: "Offrir le matériel dont vous n’avez plus besoin." },
+  { titre: "Échanger", fond: "bg-[#E6DDFB] text-[#47396A]", texte: "Troquer un équipement contre un autre, mieux adapté." },
+  { titre: "Vendre", fond: "bg-[#FFE3EC] text-[#A3214F]", texte: "Céder à petit prix entre particuliers." },
+];
+
+const SOLIVO_PRINCIPES = [
+  "Gratuit, sur le web et en application iOS et Android.",
+  "Les annonces près de chez vous, sans jamais afficher votre adresse exacte.",
+  "Aucune information sur le handicap ou la santé des membres.",
+  "Hébergé sur les serveurs de l’association.",
+];
+
 const GESTES: { photo: string; image?: string; fond: string; titre: string; texte: string }[] = [
   { photo: "Une place de stationnement PMR libre, peinte en bleu, devant l’entrée d’un supermarché.", image: "/gestes/place-pmr-libre.webp", fond: "bg-[#E6DDFB] text-[#47396A]", titre: "Laisser la place PMR libre, même deux minutes.", texte: "Sans les 3,30 m de largeur, impossible de sortir un fauteuil du véhicule." },
   { photo: "À l’entrée d’un rayon de chaussures, une cliente en fauteuil roulant s’arrête devant deux piles de boîtes posées au pied des présentoirs. Le passage entre elles est trop étroit.", image: "/gestes/allee-encombree.webp", fond: "bg-[#D4F2EE] text-[#0E5A52]", titre: "Garder les allées des magasins dégagées.", texte: "Dans une allée de 1,20 m de large, des boîtes de chaussures empilées au sol de chaque côté peuvent empêcher le passage d’un fauteuil roulant ou d’une poussette." },
@@ -85,6 +98,44 @@ export default function Accueil() {
               </li>
             ))}
           </ol>
+        </div>
+      </section>
+
+      <section id="solivo" aria-labelledby="solivo-titre" className="relative isolate scroll-mt-20 overflow-hidden bg-white">
+        <Halo couleur={RVB.turquoise} force={0.3} taille={520} style={{ right: -160, top: -120 }} />
+        <Halo couleur={RVB.lilas} force={0.25} taille={420} style={{ left: -180, bottom: -200 }} />
+        <Papillon teinte={TEINTES.turquoise} largeur={58} battement={0.44} rotation={-12} style={{ right: 70, top: 50 }} />
+        <Etoile couleur="#B98CF5" taille={16} style={{ left: "44%", top: 70 }} />
+        <div className="mx-auto flex max-w-[1240px] flex-wrap gap-x-16 gap-y-12 px-7 py-24">
+          <div className="flex flex-[1_1_360px] flex-col gap-5">
+            <span className="self-start rounded-full bg-[#D4F2EE] px-4 py-1.5 text-[15px] font-bold text-[#0E5A52]">En préparation</span>
+            <h2 id="solivo-titre" className="font-titre text-[clamp(52px,7vw,84px)] leading-[0.9] font-extrabold tracking-[-0.04em] text-[#0E7C70]">
+              Solivo
+            </h2>
+            <p className="font-titre max-w-[20ch] text-[clamp(24px,2.6vw,30px)] leading-tight font-bold">Le matériel qui ne sert plus peut changer la vie d&apos;une autre famille.</p>
+            <p className="max-w-[46ch] text-[18px] leading-relaxed text-[#47396A]">
+              Fauteuil devenu trop petit, verticalisateur, siège auto adapté… Solivo est la plateforme gratuite de l&apos;association pour donner, échanger ou vendre du
+              matériel lié au handicap, entre particuliers, près de chez soi.
+            </p>
+          </div>
+          <div className="flex min-w-0 flex-[999_1_560px] flex-col gap-8">
+            <ul className="m-0 grid list-none grid-cols-[repeat(auto-fit,minmax(170px,1fr))] gap-4 p-0">
+              {SOLIVO.map((x) => (
+                <li key={x.titre} className={`flex flex-col gap-2 rounded-[0_48px_0_0] p-6 ${x.fond}`}>
+                  <strong className="font-titre text-[26px] leading-none font-extrabold">{x.titre}</strong>
+                  <span className="text-[16px] leading-snug">{x.texte}</span>
+                </li>
+              ))}
+            </ul>
+            <ul className="m-0 grid list-none grid-cols-[repeat(auto-fit,minmax(240px,1fr))] gap-x-8 gap-y-4 p-0 text-[17px] leading-snug text-[#47396A]">
+              {SOLIVO_PRINCIPES.map((t) => (
+                <li key={t} className="flex gap-3">
+                  <span aria-hidden="true" className="mt-1.5 size-2.5 shrink-0 rounded-full bg-[#19B8A6]" />
+                  {t}
+                </li>
+              ))}
+            </ul>
+          </div>
         </div>
       </section>
 
