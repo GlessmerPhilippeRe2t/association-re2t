@@ -26,10 +26,11 @@ const DIAPOS: Diapo[] = [
   },
   {
     sur: "Financer le matériel",
-    titre: "Un fauteuil ne devrait pas attendre trois ans.",
+    titre: "Trois ans pour accéder à l’étage, c’est trop long.",
     texte: "Quand les aides publiques s'arrêtent, l'association finance le reste à charge. Vos dons ouvrent droit à un reçu fiscal.",
     cta: { label: "Voir comment ça marche", href: "#materiel" },
-    photo: "Photo : un enfant découvre son nouveau fauteuil",
+    photo: "Une jeune femme, installée dans un lève-personne, monte à l’étage de sa maison sur une plateforme élévatrice.",
+    image: "/accueil/plateforme-elevatrice.webp",
   },
   {
     sur: "Applications et jeux",
