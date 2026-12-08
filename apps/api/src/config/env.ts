@@ -7,6 +7,8 @@ import { z } from 'zod';
 const envSchema = z.object({
   NODE_ENV: z.enum(['development', 'test', 'production']).default('development'),
   PORT: z.coerce.number().int().positive().default(3100),
+  /** Adresse d'écoute : la machine locale, ou 0.0.0.0 dans un conteneur (réseau interne Docker, jamais publié). */
+  HOST: z.string().default('127.0.0.1'),
   CORS_ORIGINS: z
     .string()
     .default('')
@@ -17,12 +19,11 @@ const envSchema = z.object({
   /** Adresse du site (liens des e-mails de connexion et d'invitation). */
   WEB_URL: z.url().default('http://localhost:3000'),
   /**
-   * Clé de chiffrement des secrets de double authentification : 32 octets encodés en base64
-   * (générer avec `openssl rand -base64 32`). La changer rend les secrets existants illisibles.
+   * Clé de chiffrement des secrets de double authentification : 32 octets en base64 (`openssl rand -base64 32`),
+   * ou une phrase secrète aléatoire d'au moins 32 caractères (mot de passe généré par Coolify).
+   * La changer rend les secrets existants illisibles : la garder dans un coffre.
    */
-  CLE_CHIFFREMENT: z
-    .string()
-    .refine((v) => Buffer.from(v, 'base64').length === 32, 'Clé de 32 octets encodée en base64 attendue'),
+  CLE_CHIFFREMENT: z.string().min(32, 'Au moins 32 caractères'),
   /** Durée de validité d'un lien de connexion, en minutes. */
   LIEN_CONNEXION_MINUTES: z.coerce.number().int().min(5).max(60).default(15),
   /** Durée de validité d'une invitation, en jours. */

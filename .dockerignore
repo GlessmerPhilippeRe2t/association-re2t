@@ -1,0 +1,13 @@
+# Contexte des images Docker (construites depuis la racine du dépôt).
+.git
+**/node_modules
+**/.next
+**/dist
+**/.turbo
+**/coverage
+**/*.tsbuildinfo
+**/.env
+**/.env.*
+!**/.env.example
+apps/web/apercu
+.apercu.*

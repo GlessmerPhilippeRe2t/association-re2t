@@ -39,8 +39,9 @@ async function bootstrap(): Promise<void> {
     .build();
   SwaggerModule.setup('docs', app, () => SwaggerModule.createDocument(app, openApi));
 
-  // L'API n'est appelée que par le serveur du site (re2t.fr/espace), sur la même machine : jamais exposée directement.
-  await app.listen(env.PORT, '127.0.0.1');
+  // L'API n'est appelée que par le serveur du site (re2t.fr/espace) : machine locale, ou réseau interne Docker.
+  // Elle n'est jamais publiée sur Internet.
+  await app.listen(env.PORT, env.HOST);
 }
 
 void bootstrap();

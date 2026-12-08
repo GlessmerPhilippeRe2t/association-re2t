@@ -25,3 +25,9 @@ lire `node_modules/next/dist/docs/` avant d'utiliser une API Next.
   e-mails dans Mailpit (http://localhost:8026).
 - `npm run dev` : site + API (turbo). Une seule : `npm run dev -w @re2t/web` ou `-w @re2t/api`.
 - `npm run typecheck`, `npm test`, `npm run lint`, `npm run build`, `npm run test:e2e` (base `re2t_test`).
+
+## Déploiement (Coolify, `docs/deploiement-coolify.md`)
+- push sur `main` → **dev** ; tag `vX.Y.Z` sur un commit de `main` → **recette** ; `master` → **production**
+  (production seulement sur décision de l'utilisateur).
+- La CI (`.github/workflows/ci.yml`) passe avant chaque déploiement (`deploy-re2t.yml`).
+- Images : `apps/api/Dockerfile`, `apps/web/Dockerfile` ; pile : `docker-compose.coolify.yml` (API jamais publiée).

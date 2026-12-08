@@ -54,6 +54,10 @@ describe('secrets', () => {
     expect(a.equals(c.chiffrer('JBSWY3DPEHPK3PXP'))).toBe(false);
     const autre = new Chiffreur(Buffer.alloc(32, 8).toString('base64'));
     expect(() => autre.dechiffrer(a)).toThrow();
+    // Phrase secrète (mot de passe généré par Coolify) : clé dérivée, stable.
+    const phrase = 'k9QbW2mZr7XyT4vLp0sNfGhJd3eRtYuA';
+    expect(new Chiffreur(phrase).dechiffrer(new Chiffreur(phrase).chiffrer('abc'))).toBe('abc');
+    expect(() => new Chiffreur('courte')).toThrow();
   });
 
   it('génère des jetons uniques et leurs empreintes', () => {

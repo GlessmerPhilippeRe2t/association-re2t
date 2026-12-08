@@ -17,7 +17,7 @@ describe('loadEnv', () => {
   it('refuse une configuration incomplète', () => {
     expect(() => loadEnv({ SMTP_URL: valid.SMTP_URL })).toThrow(/DATABASE_URL/);
   });
-  it('refuse une clé de chiffrement qui ne fait pas 32 octets', () => {
+  it('refuse une clé de chiffrement trop courte', () => {
     expect(() => loadEnv({ ...valid, CLE_CHIFFREMENT: 'trop-courte' })).toThrow(/CLE_CHIFFREMENT/);
   });
 });

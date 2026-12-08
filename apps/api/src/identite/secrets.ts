@@ -57,9 +57,12 @@ export function empreinteLeurre(): Promise<string> {
 export class Chiffreur {
   private readonly cle: Buffer;
 
-  constructor(cleBase64: string) {
-    this.cle = Buffer.from(cleBase64, 'base64');
-    if (this.cle.length !== 32) throw new Error('Clé de chiffrement de 32 octets attendue');
+  /** Clé de 32 octets en base64, sinon dérivée (SHA-256) d'une phrase secrète d'au moins 32 caractères. */
+  constructor(cle: string) {
+    const brute = /^[A-Za-z0-9+/]{43}=$/.test(cle) ? Buffer.from(cle, 'base64') : null;
+    if (brute?.length === 32) this.cle = brute;
+    else if (cle.length >= 32) this.cle = createHash('sha256').update(cle).digest();
+    else throw new Error('Clé de chiffrement trop courte');
   }
 
   chiffrer(clair: string): Buffer {

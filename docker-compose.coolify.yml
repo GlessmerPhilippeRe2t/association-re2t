@@ -1,0 +1,74 @@
+# Déploiement sur Coolify (ressource « Docker Compose » pointant sur ce fichier) : dev, recette et production.
+# Seules les variables changent d'un environnement à l'autre. Voir docs/deploiement-coolify.md.
+# Les SERVICE_* sont générées par Coolify ; aucun secret dans ce fichier.
+
+services:
+  web:
+    build:
+      context: .
+      dockerfile: apps/web/Dockerfile
+    environment:
+      # Domaine public du site (à renseigner sur le service « web » dans Coolify), port 3000 du conteneur.
+      SERVICE_URL_WEB_3000: ${SERVICE_URL_WEB_3000}
+      # Le site parle à l'API par le réseau interne ; le navigateur ne contacte que le site.
+      API_URL: http://api:3100/v1
+    depends_on:
+      api: { condition: service_healthy }
+    healthcheck:
+      test: ["CMD", "wget", "-qO", "/dev/null", "http://127.0.0.1:3000/sante"]
+      interval: 15s
+      timeout: 5s
+      retries: 5
+
+  api:
+    build:
+      context: .
+      dockerfile: apps/api/Dockerfile
+    # Pas de domaine : l'API n'est jamais publiée sur Internet.
+    environment:
+      NODE_ENV: production
+      HOST: 0.0.0.0
+      PORT: 3100
+      DATABASE_URL: postgres://${SERVICE_USER_POSTGRES}:${SERVICE_PASSWORD_64_POSTGRES}@postgres:5432/re2t
+      # Adresse du site, pour les liens des e-mails de connexion et d'invitation.
+      WEB_URL: ${SERVICE_URL_WEB}
+      CORS_ORIGINS: ${SERVICE_URL_WEB}
+      # Chiffre les secrets TOTP. Générée par Coolify : à SAUVEGARDER dans un coffre
+      # (sans elle, chaque membre doit reconfigurer sa double authentification).
+      CLE_CHIFFREMENT: ${SERVICE_PASSWORD_64_CLECHIFFREMENT}
+      # SMTP de re2t.fr (smtps://utilisateur:motdepasse@serveur:465). Par défaut : Mailpit, la boîte de test ci-dessous.
+      SMTP_URL: ${SMTP_URL:-smtp://mailpit:1025}
+      MAIL_FROM: ${MAIL_FROM:-RE2T <ne-pas-repondre@re2t.fr>}
+      SEUIL_VALIDATION_PRESIDENT_CENTIMES: ${SEUIL_VALIDATION_PRESIDENT_CENTIMES:-100000}
+    depends_on:
+      postgres: { condition: service_healthy }
+    healthcheck:
+      test: ["CMD", "wget", "-qO-", "http://127.0.0.1:3100/health/ready"]
+      interval: 15s
+      timeout: 3s
+      retries: 5
+
+  postgres:
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_USER: ${SERVICE_USER_POSTGRES}
+      POSTGRES_PASSWORD: ${SERVICE_PASSWORD_64_POSTGRES}
+      POSTGRES_DB: re2t
+    volumes:
+      - postgres-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_USER} -d re2t"]
+      interval: 5s
+      retries: 10
+
+  # Boîte de test : reçoit les e-mails tant que SMTP_URL n'est pas renseigné (dev, recette).
+  # Interface web protégée par mot de passe (identifiants générés par Coolify).
+  mailpit:
+    image: axllent/mailpit:v1.34
+    environment:
+      SERVICE_URL_MAILPIT_8025: ${SERVICE_URL_MAILPIT_8025}
+      MP_UI_AUTH: ${SERVICE_USER_MAILPIT}:${SERVICE_PASSWORD_MAILPIT}
+      MP_MAX_MESSAGES: 500
+
+volumes:
+  postgres-data:

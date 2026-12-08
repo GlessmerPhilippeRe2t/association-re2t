@@ -1,0 +1,47 @@
+name: CI
+
+# Vérifie chaque pull request, et chaque révision avant son déploiement (appelée par deploy-re2t.yml).
+on:
+  pull_request:
+  workflow_call:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  verifier:
+    name: Types, lint, tests et build
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v7
+      - name: PostgreSQL et Mailpit (infra de développement, base de test re2t_test)
+        run: docker compose -f infra/docker-compose.dev.yml up -d --wait
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - name: Configuration de l'API (valeurs factices de .env.example)
+        run: cp apps/api/.env.example apps/api/.env
+      - run: npm run build
+      - run: npm run typecheck
+      - run: npm run lint
+      - run: npm test
+      - name: Tests de bout en bout de l'API
+        run: npm run test:e2e
+
+  image:
+    name: Image Docker (${{ matrix.app }})
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    strategy:
+      matrix:
+        app: [api, web]
+    steps:
+      - uses: actions/checkout@v7
+      - run: docker build -f apps/${{ matrix.app }}/Dockerfile -t re2t-${{ matrix.app }}:ci .
