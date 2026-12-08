@@ -108,7 +108,6 @@ export default function Accueil() {
         <Etoile couleur="#B98CF5" taille={16} style={{ left: "44%", top: 70 }} />
         <div className="mx-auto flex max-w-[1240px] flex-wrap gap-x-16 gap-y-12 px-7 py-24">
           <div className="flex flex-[1_1_360px] flex-col gap-5">
-            <span className="self-start rounded-full bg-[#D4F2EE] px-4 py-1.5 text-[15px] font-bold text-[#0E5A52]">En préparation</span>
             <h2 id="solivo-titre" className="font-titre text-[clamp(52px,7vw,84px)] leading-[0.9] font-extrabold tracking-[-0.04em] text-[#0E7C70]">
               Solivo
             </h2>
