@@ -93,7 +93,7 @@ export function HeroCarousel() {
           <div key={i} className="glisse flex flex-col gap-[22px]" aria-live="polite">
             <p className="text-lg font-bold text-[#0E7C70]">{d.sur}</p>
             <h1 className="font-titre text-[clamp(44px,6.5vw,76px)] leading-[0.98] font-extrabold tracking-[-0.035em] text-balance">{d.titre}</h1>
-            <p className="max-w-[34ch] text-xl leading-relaxed text-[#47396A]">{d.texte}</p>
+            <p className="max-w-[54ch] text-xl leading-relaxed text-[#47396A]">{d.texte}</p>
             {d.note && <p className="-mt-2 max-w-[44ch] text-base leading-relaxed text-[#47396A]">{d.note}</p>}
             <a href={d.cta.href} className="self-start rounded-xl bg-nuit px-6 py-4 text-[17px] font-bold text-white no-underline hover:bg-violet-fonce">
               {d.cta.label}
