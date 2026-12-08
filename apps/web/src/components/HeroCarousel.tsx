@@ -52,7 +52,8 @@ const DIAPOS: Diapo[] = [
     titre: "La solidarité se traduit dans toutes les langues.",
     texte: "Un projet ouvert aux familles de tous les pays, en français, anglais, allemand, italien et espagnol.",
     cta: { label: "Choisir sa langue sur re2t.eu", href: "https://re2t.eu" },
-    photo: "Photo : des mains de plusieurs pays réunies",
+    photo: "Des mains de tous âges et de toutes origines posées les unes sur les autres, entourées de « Bonjour », « Hello », « Hallo », « Ciao » et « Hola ».",
+    image: "/accueil/mains-langues.webp",
   },
 ];
 
