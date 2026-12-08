@@ -21,7 +21,8 @@ const DIAPOS: Diapo[] = [
     titre: "Personne ne devrait affronter le handicap seul.",
     texte: "Nous relions les familles au public, aux associations et aux bénévoles, en France et partout en Europe.",
     cta: { label: "Découvrir le projet re2t.eu", href: "https://re2t.eu" },
-    photo: "Photo : une maman et sa fille, joue contre joue",
+    photo: "Une maman et sa fille en fauteuil roulant, joue contre joue, dans un jardin.",
+    image: "/accueil/mere-fille.webp",
   },
   {
     sur: "Financer le matériel",
@@ -132,7 +133,7 @@ export function HeroCarousel() {
           </svg>
           {d.image ? (
             <div key={i} className="glisse relative aspect-square w-[min(440px,80vw)] overflow-hidden rounded-full bg-[#E6DDFB]">
-              <Image src={d.image} alt={d.photo} fill sizes="(max-width: 550px) 80vw, 440px" className="object-cover" />
+              <Image src={d.image} alt={d.photo} fill sizes="(max-width: 550px) 80vw, 440px" className="object-cover" preload={i === 0} />
             </div>
           ) : (
           <div
