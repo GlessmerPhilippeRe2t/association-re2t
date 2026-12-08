@@ -6,7 +6,7 @@ Tout le contenu et l'interface sont **en français**.
 ## Décisions à respecter (dossier knowledge/ du projet RE2T)
 - **D-014** : re2t.fr = site de l'association ; re2t.eu = projet des familles. Aucune page ni collecte au nom d'une famille sur re2t.fr.
 - **D-015** : espace de gestion sur `re2t.fr/espace`, premier module = trésorerie. Double authentification obligatoire.
-- **D-005** : aucun paiement sur le site ; les dons passent par la plateforme de dons (HelloAsso ?) et sont importés.
+- **D-005** : aucun paiement sur le site ; les dons passent par la plateforme de dons HelloAsso (partenaire de l’association, don ponctuel ou mensuel) et sont importés.
 - **D-006** : aucune donnée médicale (on note le matériel financé, jamais la pathologie).
 - **D-011** : à terme, l'espace est un client de l'API RE2T (NestJS, module Association, `/v1/association/...`), PostgreSQL, serveur IONOS.
 - Charte : violet `#6d3be8`, rose texte `#d92e68`, nuit `#24103f`. Accueil public = maquette « Proposition B »

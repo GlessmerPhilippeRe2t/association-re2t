@@ -1,5 +1,6 @@
 import Image from "next/image";
 import { HeroCarousel } from "@/components/HeroCarousel";
+import { SimulateurDon } from "@/components/SimulateurDon";
 import { Etoile, Halo, Papillon, RVB, Souligne, TEINTES, Trainee } from "@/components/Deco";
 
 const SERVICES = [
@@ -132,29 +133,46 @@ export default function Accueil() {
         </div>
       </section>
 
-      <section id="don" className="relative isolate mx-auto flex max-w-[1240px] scroll-mt-20 flex-wrap items-center gap-12 px-7 py-24">
-        <Halo couleur={RVB.rose} force={0.45} taille={480} style={{ right: 0, top: -60 }} />
-        <Halo couleur={RVB.lilas} force={0.3} taille={360} style={{ left: 0, top: 0 }} />
-        <Trainee vb="0 0 420 160" largeur={420} hauteur={90} opacite={0.5} couleur="#D92E68" d="M10 150C80 140 140 60 220 90S360 70 410 14" style={{ left: "38%", top: -10 }} />
-        <Papillon teinte={TEINTES.rose} largeur={96} battement={0.34} rotation={20} style={{ right: 40, top: -20 }} />
-        <Etoile couleur="#B98CF5" taille={18} style={{ left: 20, top: 50 }} />
-        <div className="flex min-w-0 flex-[999_1_520px] flex-col gap-[18px]">
-          <h2 className="font-titre text-[clamp(40px,5vw,60px)] leading-[0.98] font-extrabold tracking-[-0.035em]">100 € donnés, 34 € après impôt.</h2>
-          <p className="max-w-[44ch] text-[19px] leading-relaxed text-[#47396A]">
-            RE2T est reconnue d&apos;intérêt général : 66 % de votre don est déduit de votre impôt sur le revenu, dans la limite de 20 % du revenu imposable.
-          </p>
-        </div>
-        <div className="flex flex-[1_1_300px] flex-col gap-3">
-          {/* Liens vers la plateforme de dons choisie par l'association (D-014, question ouverte : HelloAsso ?) */}
-          <a href="#don-ponctuel" className="rounded-xl bg-rose-texte px-6 py-[18px] text-center text-lg font-bold text-white no-underline hover:bg-[#b8235a]">
-            Faire un don
-          </a>
-          <a href="#don-mensuel" className="rounded-xl border-2 border-nuit px-6 py-[18px] text-center text-lg font-bold text-nuit no-underline hover:bg-[#EDE6FC]">
-            Donner chaque mois
-          </a>
-          <a id="benevole" href="#benevole" className="py-3 text-center text-[17px] font-bold text-[#5A2FD6]">
-            Ou donner de son temps : devenir bénévole
-          </a>
+      <section id="don" className="relative isolate mx-auto max-w-[1240px] scroll-mt-20 px-4 py-24 sm:px-7">
+        <Halo couleur={RVB.rose} force={0.45} taille={480} style={{ right: -60, top: -80 }} />
+        <Halo couleur={RVB.lilas} force={0.35} taille={420} style={{ left: -120, bottom: -60 }} />
+        <Trainee vb="0 0 420 160" largeur={420} hauteur={90} opacite={0.5} couleur="#D92E68" d="M10 150C80 140 140 60 220 90S360 70 410 14" style={{ left: "38%", top: 20 }} />
+        <Papillon teinte={TEINTES.rose} largeur={96} battement={0.34} rotation={20} style={{ right: 20, top: 20 }} />
+        <Etoile couleur="#B98CF5" taille={18} style={{ left: 20, top: 70 }} />
+        <div className="flex flex-wrap gap-x-14 gap-y-10 rounded-[28px_88px_28px_28px] md:rounded-[32px_160px_32px_32px] bg-white p-6 sm:p-[clamp(28px,4vw,56px)] shadow-[0_24px_60px_-30px_rgba(36,16,63,0.25)]">
+          <div className="flex min-w-0 flex-[999_1_480px] flex-col gap-6">
+            <div className="flex flex-col gap-4">
+              <span className="text-[15px] font-bold tracking-[0.08em] text-rose-texte uppercase">Soutenir RE2T</span>
+              <h2 className="font-titre max-w-[16ch] text-[clamp(38px,4.6vw,56px)] leading-[0.98] font-extrabold tracking-[-0.035em] text-pretty">
+                100&nbsp;€ donnés, 34&nbsp;€ après impôt.
+              </h2>
+              <p className="max-w-[48ch] text-[19px] leading-relaxed text-[#47396A]">
+                RE2T est reconnue d&apos;intérêt général : 66 % de votre don est déduit de votre impôt sur le revenu, dans la limite de 20 % du revenu imposable.
+              </p>
+            </div>
+            <SimulateurDon />
+            <p className="text-[14px] text-[#68708D]">Simulation indicative pour un particulier imposable sur le revenu.</p>
+          </div>
+          <div className="flex flex-[1_1_300px] flex-col justify-center gap-3">
+            {/* Lien vers le formulaire de don HelloAsso de l'association (D-005 : aucun paiement sur le site) : adresse à renseigner. */}
+            <a href="#don-helloasso" className="rounded-xl bg-rose-texte px-6 py-[18px] text-center text-lg font-bold text-white no-underline hover:bg-[#b8235a]">
+              Faire un don sur HelloAsso
+            </a>
+            <p className="text-center text-[16px] text-[#47396A]">Une fois ou chaque mois, vous choisissez sur HelloAsso.</p>
+            <ul className="mt-4 flex flex-col gap-3 border-t border-[#E6DDFB] pt-5 text-[16px] leading-snug text-[#47396A]">
+              <li className="flex gap-3">
+                <span aria-hidden="true" className="mt-1.5 size-2.5 shrink-0 rounded-full bg-[#19B8A6]" />
+                Un reçu fiscal pour chaque don éligible.
+              </li>
+              <li className="flex gap-3">
+                <span aria-hidden="true" className="mt-1.5 size-2.5 shrink-0 rounded-full bg-[#B98CF5]" />
+                Le paiement se fait sur HelloAsso, notre partenaire : RE2T ne voit jamais vos coordonnées bancaires.
+              </li>
+            </ul>
+            <a id="benevole" href="#benevole" className="mt-2 py-2 text-[17px] font-bold text-[#5A2FD6]">
+              Ou donner de son temps : devenir bénévole
+            </a>
+          </div>
         </div>
       </section>
     </>
