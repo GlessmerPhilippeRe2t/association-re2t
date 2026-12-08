@@ -1,9 +1,21 @@
 "use client";
 
+import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
 import { Etoile, Halo, Papillon, RVB, TEINTES, Trainee } from "@/components/Deco";
 
-const DIAPOS = [
+type Diapo = {
+  sur: string;
+  titre: string;
+  texte: string;
+  cta: { label: string; href: string };
+  /** Texte alternatif de la photo (ou description de la photo à venir). */
+  photo: string;
+  /** Photo carrée dans public/accueil ; sans elle, un encart indique la photo prévue. */
+  image?: string;
+};
+
+const DIAPOS: Diapo[] = [
   {
     sur: "Créer du lien",
     titre: "Personne ne devrait affronter le handicap seul.",
@@ -30,7 +42,8 @@ const DIAPOS = [
     titre: "Deux minutes sur une place PMR, c'est une sortie annulée.",
     texte: "Nous intervenons dans les écoles, les entreprises et les mairies pour parler handicap, polyhandicap et accessibilité.",
     cta: { label: "Demander une intervention", href: "#sensibiliser" },
-    photo: "Photo : un parent sort un fauteuil sur une place réservée",
+    photo: "Un père pousse sa fille en fauteuil roulant sur la rampe de leur véhicule, garé sur une place PMR.",
+    image: "/accueil/place-pmr.webp",
   },
   {
     sur: "Sans frontières",
@@ -117,6 +130,11 @@ export function HeroCarousel() {
             </defs>
             <path d="M39 340 A235 235 0 1 1 340 481" fill="none" stroke="url(#arcB)" strokeWidth="12" strokeLinecap="round" />
           </svg>
+          {d.image ? (
+            <div key={i} className="glisse relative aspect-square w-[min(440px,80vw)] overflow-hidden rounded-full bg-[#E6DDFB]">
+              <Image src={d.image} alt={d.photo} fill sizes="(max-width: 550px) 80vw, 440px" className="object-cover" />
+            </div>
+          ) : (
           <div
             key={i}
             role="img"
@@ -129,6 +147,7 @@ export function HeroCarousel() {
             </svg>
             <span className="text-[17px] leading-normal text-[#47396A]">{d.photo}</span>
           </div>
+          )}
         </div>
       </div>
     </section>
