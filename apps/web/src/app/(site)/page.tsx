@@ -18,7 +18,7 @@ const ETAPES = [
 
 const GESTES: { photo: string; image?: string; fond: string; titre: string; texte: string }[] = [
   { photo: "Une place de stationnement PMR libre, peinte en bleu, devant l’entrée d’un supermarché.", image: "/gestes/place-pmr-libre.webp", fond: "bg-[#E6DDFB] text-[#47396A]", titre: "Laisser la place PMR libre, même deux minutes.", texte: "Sans les 3,30 m de largeur, impossible de sortir un fauteuil du véhicule." },
-  { photo: "Photo : un trottoir dégagé", fond: "bg-[#D4F2EE] text-[#0E5A52]", titre: "Garer sa trottinette hors du passage.", texte: "Un trottoir encombré oblige un fauteuil à descendre sur la route." },
+  { photo: "Vue de dos, une femme en fauteuil roulant fait face à l’allée d’un magasin de chaussures, rétrécie par des piles de boîtes posées au sol.", image: "/gestes/allee-encombree.webp", fond: "bg-[#D4F2EE] text-[#0E5A52]", titre: "Garer sa trottinette hors du passage.", texte: "Un trottoir encombré oblige un fauteuil à descendre sur la route." },
   { photo: "À la caisse d’un supermarché, un petit garçon discute avec une jeune fille en fauteuil roulant, sous le regard bienveillant de sa mère.", image: "/gestes/echange-caisse.webp", fond: "bg-[#FFE3EC] text-[#A3214F]", titre: "Expliquer plutôt que fixer du regard.", texte: "Nos interventions aident les enfants à poser leurs questions sans gêne." },
 ];
 
