@@ -8,6 +8,8 @@ type Diapo = {
   sur: string;
   titre: string;
   texte: string;
+  /** Précision affichée en plus petit sous le texte. */
+  note?: string;
   cta: { label: string; href: string };
   /** Texte alternatif de la photo (ou description de la photo à venir). */
   photo: string;
@@ -27,7 +29,8 @@ const DIAPOS: Diapo[] = [
   {
     sur: "Financer le matériel",
     titre: "Trois ans pour accéder à l’étage, c’est trop long.",
-    texte: "Quand les aides publiques s'arrêtent, l'association finance le reste à charge. Vos dons ouvrent droit à un reçu fiscal.",
+    texte: "Quand les aides publiques ne couvrent pas tout, RE2T vous propose de créer ensemble une cagnotte pour le matériel dont vous avez besoin. Nous la relayons auprès de notre communauté pour vous aider à réunir la somme qui reste à votre charge.",
+    note: "Pour les dons éligibles versés à l’association, RE2T délivre un reçu fiscal.",
     cta: { label: "Voir comment ça marche", href: "#materiel" },
     photo: "Une jeune femme, installée dans un lève-personne, monte à l’étage de sa maison sur une plateforme élévatrice.",
     image: "/accueil/plateforme-elevatrice.webp",
@@ -91,6 +94,7 @@ export function HeroCarousel() {
             <p className="text-lg font-bold text-[#0E7C70]">{d.sur}</p>
             <h1 className="font-titre text-[clamp(44px,6.5vw,76px)] leading-[0.98] font-extrabold tracking-[-0.035em] text-balance">{d.titre}</h1>
             <p className="max-w-[34ch] text-xl leading-relaxed text-[#47396A]">{d.texte}</p>
+            {d.note && <p className="-mt-2 max-w-[44ch] text-base leading-relaxed text-[#47396A]">{d.note}</p>}
             <a href={d.cta.href} className="self-start rounded-xl bg-nuit px-6 py-4 text-[17px] font-bold text-white no-underline hover:bg-violet-fonce">
               {d.cta.label}
             </a>
