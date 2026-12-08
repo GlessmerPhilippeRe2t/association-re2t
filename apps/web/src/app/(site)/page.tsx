@@ -23,6 +23,12 @@ const GESTES: { photo: string; image?: string; fond: string; titre: string; text
   { photo: "À la caisse d’un supermarché, un petit garçon discute avec une jeune fille en fauteuil roulant, sous le regard bienveillant de sa mère.", image: "/gestes/echange-caisse.webp", fond: "bg-[#FFE3EC] text-[#A3214F]", titre: "Expliquer plutôt que fixer du regard.", texte: "Nos interventions aident les enfants à poser leurs questions sans gêne." },
 ];
 
+const BENEVOLAT = [
+  { couleur: "#19B8A6", titre: "Du temps", texte: "Tenir un stand, aider lors d’un événement, accompagner une intervention de sensibilisation." },
+  { couleur: "#B98CF5", titre: "De l’expérience", texte: "Parent, aidant ou professionnel : partager ce que vous avez vécu pour guider d’autres familles." },
+  { couleur: "#FF8FB5", titre: "Des compétences", texte: "Comptabilité, droit, numérique, traduction, graphisme, recherche de financements…" },
+];
+
 const h2 = "font-titre text-[clamp(36px,4.5vw,52px)] leading-none font-extrabold tracking-[-0.03em]";
 
 export default function Accueil() {
@@ -139,38 +145,47 @@ export default function Accueil() {
         <Trainee vb="0 0 420 160" largeur={420} hauteur={90} opacite={0.5} couleur="#D92E68" d="M10 150C80 140 140 60 220 90S360 70 410 14" style={{ left: "38%", top: 20 }} />
         <Papillon teinte={TEINTES.rose} largeur={96} battement={0.34} rotation={20} style={{ right: 20, top: 20 }} />
         <Etoile couleur="#B98CF5" taille={18} style={{ left: 20, top: 70 }} />
-        <div className="flex flex-wrap gap-x-14 gap-y-10 rounded-[28px_88px_28px_28px] md:rounded-[32px_160px_32px_32px] bg-white p-6 sm:p-[clamp(28px,4vw,56px)] shadow-[0_24px_60px_-30px_rgba(36,16,63,0.25)]">
-          <div className="flex min-w-0 flex-[999_1_480px] flex-col gap-6">
-            <div className="flex flex-col gap-4">
-              <span className="text-[15px] font-bold tracking-[0.08em] text-rose-texte uppercase">Soutenir RE2T</span>
-              <h2 className="font-titre max-w-[16ch] text-[clamp(38px,4.6vw,56px)] leading-[0.98] font-extrabold tracking-[-0.035em] text-pretty">
-                100&nbsp;€ donnés, 34&nbsp;€ après impôt.
-              </h2>
-              <p className="max-w-[48ch] text-[19px] leading-relaxed text-[#47396A]">
-                RE2T est reconnue d&apos;intérêt général : 66 % de votre don est déduit de votre impôt sur le revenu, dans la limite de 20 % du revenu imposable.
-              </p>
-            </div>
+        <div className="grid grid-cols-[repeat(auto-fit,minmax(min(440px,100%),1fr))] gap-6">
+          <div className="flex flex-col gap-5 rounded-[28px] bg-white p-6 shadow-[0_24px_60px_-30px_rgba(36,16,63,0.25)] sm:p-10">
+            <span className="text-[15px] font-bold tracking-[0.08em] text-rose-texte uppercase">Faire un don</span>
+            <h2 className="font-titre text-[clamp(30px,3.4vw,42px)] leading-[1.02] font-extrabold tracking-[-0.03em] text-pretty">
+              100&nbsp;€ donnés, 34&nbsp;€ après impôt.
+            </h2>
+            <p className="text-[17px] leading-relaxed text-[#47396A]">
+              RE2T est reconnue d&apos;intérêt général&nbsp;: 66&nbsp;% de votre don est déduit de votre impôt sur le revenu, dans la limite de 20&nbsp;% du revenu imposable.
+              Un reçu fiscal est délivré pour chaque don éligible.
+            </p>
             <SimulateurDon />
-            <p className="text-[14px] text-[#68708D]">Simulation indicative pour un particulier imposable sur le revenu.</p>
-          </div>
-          <div className="flex flex-[1_1_300px] flex-col justify-center gap-3">
             {/* Lien vers le formulaire de don HelloAsso de l'association (D-005 : aucun paiement sur le site) : adresse à renseigner. */}
-            <a href="#don-helloasso" className="rounded-xl bg-rose-texte px-6 py-[18px] text-center text-lg font-bold text-white no-underline hover:bg-[#b8235a]">
+            <a href="#don-helloasso" className="rounded-xl bg-rose-texte px-6 py-4 text-center text-lg font-bold text-white no-underline hover:bg-[#b8235a]">
               Faire un don sur HelloAsso
             </a>
-            <p className="text-center text-[16px] text-[#47396A]">Une fois ou chaque mois, vous choisissez sur HelloAsso.</p>
-            <ul className="mt-4 flex flex-col gap-3 border-t border-[#E6DDFB] pt-5 text-[16px] leading-snug text-[#47396A]">
-              <li className="flex gap-3">
-                <span aria-hidden="true" className="mt-1.5 size-2.5 shrink-0 rounded-full bg-[#19B8A6]" />
-                Un reçu fiscal pour chaque don éligible.
-              </li>
-              <li className="flex gap-3">
-                <span aria-hidden="true" className="mt-1.5 size-2.5 shrink-0 rounded-full bg-[#B98CF5]" />
-                Le paiement se fait sur HelloAsso, notre partenaire : RE2T ne voit jamais vos coordonnées bancaires.
-              </li>
+            <p className="-mt-2 text-[14px] leading-snug text-[#68708D]">
+              Une fois ou chaque mois, vous choisissez sur HelloAsso, notre partenaire : RE2T ne voit jamais vos coordonnées bancaires. Simulation indicative pour un
+              particulier imposable.
+            </p>
+          </div>
+
+          <div id="benevole" className="flex scroll-mt-20 flex-col gap-5 rounded-[28px_120px_28px_28px] bg-nuit p-6 text-white sm:p-10">
+            <span className="text-[15px] font-bold tracking-[0.08em] text-[#FF8FB5] uppercase">Devenir bénévole</span>
+            <h2 className="font-titre max-w-[14ch] text-[clamp(30px,3.4vw,42px)] leading-[1.02] font-extrabold tracking-[-0.03em] text-pretty">
+              Donner de son temps, c&apos;est aussi donner.
+            </h2>
+            <p className="text-[17px] leading-relaxed text-[#E6DDFB]">Quelques heures par an ou chaque semaine : chacun aide à sa mesure, près de chez soi ou à distance.</p>
+            <ul className="flex flex-col gap-4">
+              {BENEVOLAT.map((b) => (
+                <li key={b.titre} className="flex gap-4">
+                  <span aria-hidden="true" className="mt-1.5 size-3 shrink-0 rounded-full" style={{ background: b.couleur }} />
+                  <span className="flex flex-col gap-0.5">
+                    <strong className="text-[18px]">{b.titre}</strong>
+                    <span className="text-[16px] leading-snug text-[#E6DDFB]">{b.texte}</span>
+                  </span>
+                </li>
+              ))}
             </ul>
-            <a id="benevole" href="#benevole" className="mt-2 py-2 text-[17px] font-bold text-[#5A2FD6]">
-              Ou donner de son temps : devenir bénévole
+            {/* Formulaire ou adresse de contact des bénévoles : à renseigner. */}
+            <a href="#benevole-contact" className="mt-auto rounded-xl border-2 border-white px-6 py-4 text-center text-lg font-bold text-white no-underline hover:bg-white hover:text-nuit">
+              Proposer mon aide
             </a>
           </div>
         </div>
