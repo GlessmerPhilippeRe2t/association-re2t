@@ -115,8 +115,12 @@ export default function Accueil() {
             </div>
           ))}
         </div>
-        <a href="#intervention" className="self-start text-lg font-bold">
-          Demander une intervention
+        <a
+          href="/documents/re2t-plaquette-sensibilisation.pdf"
+          download="RE2T-plaquette-sensibilisation.pdf"
+          className="self-start text-lg font-bold"
+        >
+          Télécharger notre plaquette de sensibilisation <span className="font-normal text-[#47396A]">(PDF, 843 Ko)</span>
         </a>
       </section>
 
