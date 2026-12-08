@@ -23,6 +23,19 @@ const SOLIVO = [
   { titre: "Vendre", fond: "bg-[#FFE3EC] text-[#A3214F]", texte: "Céder à petit prix entre particuliers." },
 ];
 
+const APPLIS = [
+  {
+    nom: "Android",
+    icone:
+      "M17.523 15.341a1 1 0 1 1 0-2 1 1 0 0 1 0 2m-11.046 0a1 1 0 1 1 0-2 1 1 0 0 1 0 2m11.405-6.02 1.997-3.459a.416.416 0 0 0-.72-.416l-2.022 3.503A12.4 12.4 0 0 0 12 7.851c-1.853 0-3.59.393-5.137 1.098L4.841 5.447a.416.416 0 0 0-.72.416l1.997 3.459C2.689 11.187.343 14.659 0 18.761h24c-.344-4.102-2.689-7.574-6.118-9.44",
+  },
+  {
+    nom: "iPhone",
+    icone:
+      "M12.152 6.896c-.948 0-2.415-1.078-3.96-1.04-2.04.027-3.91 1.183-4.961 3.014-2.117 3.675-.546 9.103 1.519 12.09 1.013 1.454 2.208 3.09 3.792 3.039 1.52-.065 2.09-.987 3.935-.987 1.831 0 2.35.987 3.96.948 1.637-.026 2.676-1.48 3.676-2.948 1.156-1.688 1.636-3.325 1.662-3.415-.039-.013-3.182-1.221-3.22-4.857-.026-3.04 2.48-4.494 2.597-4.559-1.429-2.09-3.623-2.324-4.39-2.376-2-.156-3.675 1.09-4.61 1.09zM15.53 3.83c.843-1.012 1.4-2.427 1.245-3.83-1.207.052-2.662.805-3.532 1.818-.78.896-1.454 2.338-1.273 3.714 1.338.104 2.715-.688 3.559-1.701",
+  },
+];
+
 const SOLIVO_PRINCIPES = [
   "Gratuit, sur le web et en application iOS et Android.",
   "Les annonces près de chez vous, sans jamais afficher votre adresse exacte.",
@@ -134,6 +147,28 @@ export default function Accueil() {
                 </li>
               ))}
             </ul>
+            <div className="flex flex-wrap items-center gap-3">
+              <a href="https://solivo.org/" className="rounded-xl bg-[#0E7C70] px-6 py-4 text-[17px] font-bold text-white no-underline hover:bg-[#0B655B]">
+                Découvrir solivo.org
+              </a>
+              {/* Applications pas encore publiées : liens désactivés en attendant les fiches des stores. */}
+              {APPLIS.map((x) => (
+                <a
+                  key={x.nom}
+                  href="#"
+                  aria-disabled="true"
+                  title={`Application ${x.nom} bientôt disponible`}
+                  className="flex cursor-not-allowed items-center gap-2 rounded-xl border-2 border-[#D9D1EA] px-4 py-3 text-[15px] font-bold text-[#68708D] no-underline opacity-70"
+                >
+                  <svg aria-hidden="true" viewBox="0 0 24 24" className="size-6 fill-current">
+                    <path d={x.icone} />
+                  </svg>
+                  <span>
+                    {x.nom} <span className="font-normal">· bientôt</span>
+                  </span>
+                </a>
+              ))}
+            </div>
           </div>
         </div>
       </section>
