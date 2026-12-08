@@ -20,7 +20,7 @@ type Diapo = {
 const DIAPOS: Diapo[] = [
   {
     sur: "Créer du lien",
-    titre: "Personne ne devrait affronter le handicap seul.",
+    titre: "Personne ne devrait affronter le handicap seul.",
     texte: "Nous relions les familles au public, aux associations et aux bénévoles, en France et partout en Europe.",
     cta: { label: "Découvrir le projet re2t.eu", href: "https://re2t.eu" },
     photo: "Une maman et sa fille en fauteuil roulant, joue contre joue, dans un jardin.",
@@ -53,8 +53,8 @@ const DIAPOS: Diapo[] = [
   },
   {
     sur: "Sans frontières",
-    titre: "La solidarité se traduit dans toutes les langues.",
-    texte: "Un projet ouvert aux familles de tous les pays, en français, anglais, allemand, italien et espagnol.",
+    titre: "La solidarité se traduit dans toutes les langues.",
+    texte: "Un projet ouvert aux familles de tous les pays, en français, anglais, allemand, italien et espagnol, car pour nous le syndrome de Rett n’a pas de frontières.",
     cta: { label: "Choisir sa langue sur re2t.eu", href: "https://re2t.eu" },
     photo: "Des mains de tous âges et de toutes origines posées les unes sur les autres, entourées de « Bonjour », « Hello », « Hallo », « Ciao » et « Hola ».",
     image: "/accueil/mains-langues.webp",
@@ -90,14 +90,23 @@ export function HeroCarousel() {
 
       <div className="mx-auto flex min-h-[600px] max-w-[1240px] flex-wrap items-center gap-12 px-7 pt-14 pb-10">
         <div className="flex min-w-0 flex-[999_1_480px] flex-col gap-6">
-          <div key={i} className="glisse flex flex-col gap-[22px]" aria-live="polite">
-            <p className="text-lg font-bold text-[#0E7C70]">{d.sur}</p>
-            <h1 className="font-titre text-[clamp(44px,6.5vw,76px)] leading-[0.98] font-extrabold tracking-[-0.035em] text-balance">{d.titre}</h1>
-            <p className="max-w-[54ch] text-xl leading-relaxed text-[#47396A]">{d.texte}</p>
-            {d.note && <p className="-mt-2 max-w-[44ch] text-base leading-relaxed text-[#47396A]">{d.note}</p>}
-            <a href={d.cta.href} className="self-start rounded-xl bg-nuit px-6 py-4 text-[17px] font-bold text-white no-underline hover:bg-violet-fonce">
-              {d.cta.label}
-            </a>
+          {/* Toutes les diapos occupent la même case : la hauteur du hero est celle de la plus longue, quelle que soit la diapo affichée. */}
+          <div className="grid" aria-live="polite">
+            {DIAPOS.map((diapo, k) => {
+              const active = k === i;
+              const Titre = active ? "h1" : "p";
+              return (
+                <div key={active ? `active-${i}` : k} aria-hidden={!active} className={`col-start-1 row-start-1 flex flex-col gap-[22px] ${active ? "glisse" : "invisible"}`}>
+                  <p className="text-lg font-bold text-[#0E7C70]">{diapo.sur}</p>
+                  <Titre className="font-titre text-[clamp(40px,5.5vw,64px)] leading-[0.98] font-extrabold tracking-[-0.035em] text-pretty">{diapo.titre}</Titre>
+                  <p className="max-w-[54ch] text-xl leading-relaxed text-[#47396A]">{diapo.texte}</p>
+                  {diapo.note && <p className="-mt-2 max-w-[44ch] text-base leading-relaxed text-[#47396A]">{diapo.note}</p>}
+                  <a href={diapo.cta.href} tabIndex={active ? undefined : -1} className="self-start rounded-xl bg-nuit px-6 py-4 text-[17px] font-bold text-white no-underline hover:bg-violet-fonce">
+                    {diapo.cta.label}
+                  </a>
+                </div>
+              );
+            })}
           </div>
           <div className="flex items-center gap-2.5 pt-3">
             <button type="button" aria-label="Service précédent" onClick={() => aller(i - 1)} className="flex h-12 w-12 items-center justify-center rounded-full border-2 border-nuit text-nuit hover:bg-[#EDE6FC]">
@@ -116,7 +125,7 @@ export function HeroCarousel() {
           </div>
         </div>
 
-        <div className="relative flex flex-[1_1_460px] justify-center">
+        <div className="relative flex flex-[1_1_400px] justify-center">
           <Trainee vb="0 0 260 200" largeur={260} hauteur={200} couleur="#6D3BE8" d="M10 190C40 120 120 150 150 90S230 40 250 10" style={{ right: 30, top: -10 }} />
           <Papillon teinte={TEINTES.violet} largeur={120} battement={0.42} rotation={14} style={{ right: -6, top: -54 }} />
           <Papillon teinte={TEINTES.turquoise} largeur={58} vol="b" battement={0.5} rotation={-18} style={{ left: 0, bottom: 30 }} />
@@ -127,7 +136,7 @@ export function HeroCarousel() {
           <svg
             aria-hidden="true"
             viewBox="0 0 520 520"
-            className="absolute top-1/2 left-1/2 z-[1] h-[min(540px,92vw)] w-[min(540px,92vw)] transition-transform duration-[900ms] ease-[cubic-bezier(.2,.7,.2,1)]"
+            className="pointer-events-none absolute top-1/2 left-1/2 z-[1] h-[min(540px,92vw)] w-[min(540px,92vw)] transition-transform duration-[900ms] ease-[cubic-bezier(.2,.7,.2,1)]"
             style={{ transform: `translate(-50%, -50%) rotate(${i * 72}deg)` }}
           >
             <defs>
