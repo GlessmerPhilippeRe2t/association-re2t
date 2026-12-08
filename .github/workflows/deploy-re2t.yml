@@ -1,0 +1,92 @@
+name: Déploiement Re2t
+
+on:
+  push:
+    branches: [main, master]
+    tags: ['recette-*']
+
+permissions:
+  contents: read
+
+jobs:
+  deploy:
+    if: ${{ !github.event.deleted }}
+    name: Déployer ${{ github.ref_name }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    environment: ${{ github.ref_type == 'tag' && 'recette' || github.ref_name == 'master' && 'production' || 'dev' }}
+    concurrency:
+      group: re2t-${{ github.ref_type == 'tag' && 'recette' || github.ref_name == 'master' && 'production' || 'dev' }}
+      cancel-in-progress: false
+    env:
+      GH_TOKEN: ${{ github.token }}
+      APP_UUID: ${{ vars.COOLIFY_APPLICATION_UUID }}
+      COOLIFY_API_URL: ${{ vars.COOLIFY_API_URL }}
+      HEALTH_URL: ${{ vars.RE2T_HEALTH_URL }}
+      COOLIFY_TOKEN: ${{ secrets.COOLIFY_TOKEN }}
+    steps:
+      - name: Déployer et vérifier le commit dans Coolify
+        shell: bash
+        run: |
+          set -euo pipefail
+          : "${COOLIFY_TOKEN:?Ajouter COOLIFY_TOKEN aux secrets de cet environnement}"
+          [[ "$APP_UUID" =~ ^[a-zA-Z0-9-]+$ ]] || { echo "UUID Coolify manquant ou invalide"; exit 1; }
+          [[ "$COOLIFY_API_URL" == https://*/api/v1 && "$HEALTH_URL" == https://* ]] || {
+            echo "Configurer COOLIFY_API_URL et RE2T_HEALTH_URL en HTTPS"
+            exit 1
+          }
+
+          sha=$(gh api "repos/$GITHUB_REPOSITORY/commits/$GITHUB_SHA" --jq .sha)
+          [[ "$sha" =~ ^[0-9a-f]{40}$ ]]
+          branch="$GITHUB_REF_NAME"
+          if [[ "$GITHUB_REF_TYPE" == tag ]]; then
+            branch=main
+            relation=$(gh api "repos/$GITHUB_REPOSITORY/compare/main...$sha" --jq .status)
+            [[ "$relation" == behind || "$relation" == identical ]] || {
+              echo "Le tag de recette doit pointer vers un commit de main"
+              exit 1
+            }
+          else
+            head=$(gh api "repos/$GITHUB_REPOSITORY/commits/$branch" --jq .sha)
+            if [[ "$head" != "$sha" ]]; then
+              echo "Une révision plus récente est déjà sur $branch. Déploiement ignoré."
+              exit 0
+            fi
+          fi
+
+          api() {
+            curl --fail --silent --show-error --max-time 25 \
+              --header "Authorization: Bearer $COOLIFY_TOKEN" \
+              --header 'Accept: application/json' "$@"
+          }
+
+          payload=$(jq -nc --arg sha "$sha" --arg branch "$branch" \
+            '{git_branch: $branch, git_commit_sha: $sha, is_auto_deploy_enabled: false}')
+          api --request PATCH --header 'Content-Type: application/json' --data "$payload" \
+            "$COOLIFY_API_URL/applications/$APP_UUID" >/dev/null
+          api "$COOLIFY_API_URL/applications/$APP_UUID" | jq -e --arg sha "$sha" --arg branch "$branch" \
+            '.git_commit_sha == $sha and .git_branch == $branch' >/dev/null
+
+          deploy_id=$(api --request POST "$COOLIFY_API_URL/deploy?uuid=$APP_UUID" | \
+            jq -er --arg app "$APP_UUID" '.deployments[] | select(.resource_uuid == $app) | .deployment_uuid')
+          [[ "$deploy_id" =~ ^[a-zA-Z0-9-]+$ ]]
+          echo "Déploiement Coolify $deploy_id pour $sha"
+          for attempt in {1..100}; do
+            result=$(api "$COOLIFY_API_URL/deployments/$deploy_id")
+            state=$(jq -er .status <<< "$result")
+            case "$state" in
+              finished)
+                jq -e --arg sha "$sha" '.commit == $sha' <<< "$result" >/dev/null
+                curl --fail --silent --show-error --max-time 10 --retry 4 \
+                  --retry-all-errors --output /dev/null "$HEALTH_URL"
+                exit 0
+                ;;
+              failed|cancelled*|skipped)
+                echo "Le déploiement Coolify s'est arrêté avec l'état $state" >&2
+                exit 1
+                ;;
+            esac
+            sleep 12
+          done
+          echo "Coolify n'a pas terminé le déploiement dans le délai imparti" >&2
+          exit 1
