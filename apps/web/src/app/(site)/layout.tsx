@@ -10,7 +10,7 @@ const titre = Bricolage_Grotesque({ subsets: ["latin"], weight: ["500", "700", "
 
 export default function SiteLayout({ children }: LayoutProps<"/">) {
   return (
-    <div className={`${texte.variable} ${titre.variable} site-b flex min-h-full flex-1 flex-col`}>
+    <div className={`${texte.variable} ${titre.variable} site-b flex min-h-full flex-1 flex-col overflow-x-clip`}>
       <a href="#contenu" className="sr-only focus:not-sr-only focus:absolute focus:top-2 focus:left-2 focus:z-50 focus:rounded-lg focus:bg-white focus:p-3">
         Aller au contenu
       </a>
@@ -23,7 +23,7 @@ export default function SiteLayout({ children }: LayoutProps<"/">) {
         <Halo couleur={RVB.turquoise} force={0.3} taille={380} style={{ left: "30%", bottom: -260 }} />
         <Papillon teinte={TEINTES.violetNuit} largeur={70} vol="b" battement={0.38} rotation={12} opacite={0.6} style={{ right: "6%", top: 6 }} />
         <Papillon teinte={TEINTES.turquoiseNuit} largeur={36} battement={0.46} rotation={-20} opacite={0.7} style={{ left: "46%", bottom: 14 }} />
-        <div className="mx-auto flex max-w-[1240px] flex-wrap justify-between gap-10 px-7 pt-16 pb-7">
+        <div className="mx-auto flex max-w-[1240px] flex-wrap justify-between gap-8 px-5 pt-12 pb-7 sm:gap-10 sm:px-7 sm:pt-16">
           <div className="flex flex-[1_1_300px] flex-col gap-3.5">
             <Image src="/logo-re2t-clair.png" alt="RE2T" width={98} height={96} />
             <span className="font-bold text-white">Association loi 1901 reconnue d&apos;intérêt général</span>
@@ -48,7 +48,7 @@ export default function SiteLayout({ children }: LayoutProps<"/">) {
             <span>[ADRESSE DU SIÈGE]</span>
           </div>
         </div>
-        <div className="mx-auto flex max-w-[1240px] flex-wrap justify-between gap-3 border-t border-[#3A2466] px-7 pt-5 pb-8 text-[15px]">
+        <div className="mx-auto flex max-w-[1240px] flex-wrap justify-between gap-3 border-t border-[#3A2466] px-5 pt-5 pb-8 sm:px-7 text-[15px]">
           <span>© 2026 RE2T, re2t.fr</span>
           <span>Mentions légales, accessibilité, confidentialité</span>
         </div>

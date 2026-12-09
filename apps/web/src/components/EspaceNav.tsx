@@ -23,6 +23,8 @@ function Titre({ children }: { children: string }) {
 
 export function EspaceNav({ permissions }: { permissions: Permission[] }) {
   const chemin = usePathname();
+  const tresorerie = TRESORERIE.filter((l) => permissions.includes(l.permission));
+  const compte = COMPTE.filter((l) => !l.permission || permissions.includes(l.permission));
   const lien = (l: { href: string; label: string }) => {
     const actif = chemin === l.href;
     return (
@@ -37,20 +39,44 @@ export function EspaceNav({ permissions }: { permissions: Permission[] }) {
     );
   };
   return (
-    <nav aria-label="Menu de l'espace" className="flex flex-col gap-1">
-      <Titre>Trésorerie</Titre>
-      {TRESORERIE.filter((l) => permissions.includes(l.permission)).map(lien)}
-      <Titre>Mon compte</Titre>
-      {COMPTE.filter((l) => !l.permission || permissions.includes(l.permission)).map(lien)}
-      <Titre>Bientôt</Titre>
-      {BIENTOT.map((b) => (
-        <span key={b} className="px-3 py-2 text-sm text-attenue">
-          {b}
-        </span>
-      ))}
-      <p className="mt-4 rounded-2xl bg-info-doux p-3.5 text-[13px] leading-snug text-info">
-        Aucun paiement sur re2t.fr. Les dons passent par la plateforme de dons et sont importés ici.
-      </p>
-    </nav>
+    <>
+      {/* Téléphone : les pages accessibles en bandeau qui défile à l'horizontale. */}
+      <nav aria-label="Menu de l'espace" className="-mx-4 overflow-x-auto px-4 sm:-mx-5 sm:px-5 md:hidden">
+        <ul className="flex w-max gap-2">
+          {[...tresorerie, ...compte].map((l) => {
+            const actif = chemin === l.href;
+            return (
+              <li key={l.href}>
+                <Link
+                  href={l.href}
+                  aria-current={actif ? "page" : undefined}
+                  className={`flex min-h-11 items-center rounded-full border px-4 text-sm whitespace-nowrap ${
+                    actif ? "border-violet bg-violet font-semibold text-white" : "border-bordure bg-white text-texte-2"
+                  }`}
+                >
+                  {l.label}
+                </Link>
+              </li>
+            );
+          })}
+        </ul>
+      </nav>
+      {/* À partir de 768 px : menu latéral complet. */}
+      <nav aria-label="Menu de l'espace" className="hidden flex-col gap-1 md:flex">
+        <Titre>Trésorerie</Titre>
+        {tresorerie.map(lien)}
+        <Titre>Mon compte</Titre>
+        {compte.map(lien)}
+        <Titre>Bientôt</Titre>
+        {BIENTOT.map((b) => (
+          <span key={b} className="px-3 py-2 text-sm text-attenue">
+            {b}
+          </span>
+        ))}
+        <p className="mt-4 rounded-2xl bg-info-doux p-3.5 text-[13px] leading-snug text-info">
+          Aucun paiement sur re2t.fr. Les dons passent par la plateforme de dons et sont importés ici.
+        </p>
+      </nav>
+    </>
   );
 }

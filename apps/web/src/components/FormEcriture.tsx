@@ -66,9 +66,10 @@ export function FormEcriture() {
           <input className="champ" defaultValue="Don par virement" required />
         </label>
 
-        <div className="overflow-x-auto">
-          <table className="w-full text-sm">
-            <thead>
+        {/* Téléphone : chaque ligne sur deux rangs (compte, puis débit et crédit). */}
+        <div className="md:overflow-x-auto">
+          <table className="w-full text-sm max-md:block">
+            <thead className="max-md:hidden">
               <tr className="border-b border-bordure text-left text-xs text-attenue">
                 <th scope="col" className="py-2 pr-3 font-semibold">Compte</th>
                 <th scope="col" className="w-32 py-2 pr-3 font-semibold">Débit</th>
@@ -76,10 +77,10 @@ export function FormEcriture() {
                 <th scope="col" className="w-10 py-2"><span className="sr-only">Retirer</span></th>
               </tr>
             </thead>
-            <tbody>
+            <tbody className="max-md:block">
               {lignes.map((l, k) => (
-                <tr key={l.id} className="border-b border-violet-doux">
-                  <td className="py-2 pr-3">
+                <tr key={l.id} className="border-b border-violet-doux max-md:grid max-md:grid-cols-[1fr_1fr_auto] max-md:items-center max-md:gap-x-2 max-md:py-2">
+                  <td className="py-2 pr-3 max-md:col-span-3 max-md:pr-0">
                     <select aria-label={`Compte, ligne ${k + 1}`} className="champ" value={l.compte} onChange={(e) => maj(l.id, "compte", e.target.value)}>
                       {PLAN_COMPTABLE.map((c) => (
                         <option key={c.numero} value={c.numero}>
@@ -89,25 +90,25 @@ export function FormEcriture() {
                     </select>
                   </td>
                   <td className="py-2 pr-3">
-                    <input aria-label={`Débit, ligne ${k + 1}`} inputMode="decimal" className="champ text-right" value={l.debit} onChange={(e) => maj(l.id, "debit", e.target.value)} />
+                    <input aria-label={`Débit, ligne ${k + 1}`} inputMode="decimal" placeholder="Débit" className="champ text-right" value={l.debit} onChange={(e) => maj(l.id, "debit", e.target.value)} />
                   </td>
                   <td className="py-2 pr-3">
-                    <input aria-label={`Crédit, ligne ${k + 1}`} inputMode="decimal" className="champ text-right" value={l.credit} onChange={(e) => maj(l.id, "credit", e.target.value)} />
+                    <input aria-label={`Crédit, ligne ${k + 1}`} inputMode="decimal" placeholder="Crédit" className="champ text-right" value={l.credit} onChange={(e) => maj(l.id, "credit", e.target.value)} />
                   </td>
                   <td className="py-2">
-                    <button type="button" onClick={() => retirer(l.id)} disabled={lignes.length <= 2} aria-label={`Retirer la ligne ${k + 1}`} className="h-9 w-9 rounded-full text-attenue hover:bg-erreur-doux hover:text-erreur disabled:opacity-30">
+                    <button type="button" onClick={() => retirer(l.id)} disabled={lignes.length <= 2} aria-label={`Retirer la ligne ${k + 1}`} className="h-11 w-11 rounded-full md:h-9 md:w-9 text-attenue hover:bg-erreur-doux hover:text-erreur disabled:opacity-30">
                       ×
                     </button>
                   </td>
                 </tr>
               ))}
             </tbody>
-            <tfoot>
-              <tr className="font-semibold">
-                <td className="py-3 pr-3">Total</td>
-                <td className="py-3 pr-3 text-right tabular-nums">{euros(totalDebit)}</td>
-                <td className="py-3 pr-3 text-right tabular-nums">{euros(totalCredit)}</td>
-                <td />
+            <tfoot className="max-md:block">
+              <tr className="font-semibold max-md:grid max-md:grid-cols-[1fr_1fr_auto] max-md:gap-x-2">
+                <td className="py-3 pr-3 max-md:col-span-3 max-md:pb-0">Total</td>
+                <td className="py-3 pr-3 text-right tabular-nums"><span className="font-normal text-attenue md:hidden">Débit </span>{euros(totalDebit)}</td>
+                <td className="py-3 pr-3 text-right tabular-nums"><span className="font-normal text-attenue md:hidden">Crédit </span>{euros(totalCredit)}</td>
+                <td className="max-md:w-11" />
               </tr>
             </tfoot>
           </table>

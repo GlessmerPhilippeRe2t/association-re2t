@@ -27,7 +27,7 @@ export default async function Profil() {
   return (
     <>
       <div>
-        <h1 className="text-3xl font-bold tracking-tight">Mon profil</h1>
+        <h1 className="text-2xl font-bold tracking-tight sm:text-3xl">Mon profil</h1>
         <p className="mt-1 text-texte-2">
           {profil.email} · {profil.libelleRole}
         </p>

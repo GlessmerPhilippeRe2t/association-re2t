@@ -35,6 +35,7 @@ export function Papillon({
   rotation = 0,
   opacite = 1,
   style,
+  className = "",
 }: {
   teinte: Teinte;
   largeur: number;
@@ -43,11 +44,13 @@ export function Papillon({
   rotation?: number;
   opacite?: number;
   style: CSSProperties;
+  /** Classes en plus, par exemple `hidden sm:block` pour ne pas l'afficher sur téléphone. */
+  className?: string;
 }) {
   return (
     <svg
       aria-hidden="true"
-      className={`pointer-events-none absolute overflow-visible ${vol === "a" ? "pap-a" : "pap-b"}`}
+      className={`pointer-events-none absolute overflow-visible ${vol === "a" ? "pap-a" : "pap-b"} ${className}`}
       viewBox="0 0 100 80"
       width={largeur}
       height={Math.round(largeur * 0.8)}
@@ -87,17 +90,17 @@ export function Halo({ couleur, force, taille, style }: { couleur: string; force
 
 export const RVB = { lilas: "185,140,245", turquoise: "25,184,166", rose: "255,143,181", violet: "109,59,232", framboise: "217,46,104" };
 
-export function Trainee({ d, couleur, vb, largeur, hauteur, opacite = 0.55, style }: { d: string; couleur: string; vb: string; largeur: number; hauteur: number; opacite?: number; style: CSSProperties }) {
+export function Trainee({ d, couleur, vb, largeur, hauteur, opacite = 0.55, style, className = "" }: { d: string; couleur: string; vb: string; largeur: number; hauteur: number; opacite?: number; style: CSSProperties; className?: string }) {
   return (
-    <svg aria-hidden="true" viewBox={vb} width={largeur} height={hauteur} preserveAspectRatio="none" className="pointer-events-none absolute" style={{ opacity: opacite, ...style }}>
+    <svg aria-hidden="true" viewBox={vb} width={largeur} height={hauteur} preserveAspectRatio="none" className={`pointer-events-none absolute ${className}`} style={{ opacity: opacite, ...style }}>
       <path d={d} fill="none" stroke={couleur} strokeWidth="2.5" strokeLinecap="round" strokeDasharray="2 10" className="trainee" />
     </svg>
   );
 }
 
-export function Etoile({ couleur, taille, style }: { couleur: string; taille: number; style: CSSProperties }) {
+export function Etoile({ couleur, taille, style, className = "" }: { couleur: string; taille: number; style: CSSProperties; className?: string }) {
   return (
-    <svg aria-hidden="true" viewBox="0 0 24 24" width={taille} height={taille} className="scintille pointer-events-none absolute" style={style}>
+    <svg aria-hidden="true" viewBox="0 0 24 24" width={taille} height={taille} className={`scintille pointer-events-none absolute ${className}`} style={style}>
       <path d="M12 2C12.8 8 16 11.2 22 12C16 12.8 12.8 16 12 22C11.2 16 8 12.8 2 12C8 11.2 11.2 8 12 2Z" fill={couleur} />
     </svg>
   );

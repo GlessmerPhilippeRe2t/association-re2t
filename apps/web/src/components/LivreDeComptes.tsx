@@ -23,7 +23,7 @@ export function LivreDeComptes({ ecritures }: { ecritures: Ecriture[] }) {
   }, [ecritures, journal, statut, recherche]);
 
   return (
-    <section className="carte p-5">
+    <section className="carte p-4 sm:p-5">
       <div className="mb-4 flex flex-wrap items-end gap-3">
         <label className="flex flex-col gap-1 text-xs font-semibold text-attenue">
           Journal
@@ -42,12 +42,33 @@ export function LivreDeComptes({ ecritures }: { ecritures: Ecriture[] }) {
             ))}
           </select>
         </label>
-        <label className="flex min-w-48 flex-1 flex-col gap-1 text-xs font-semibold text-attenue">
+        <label className="flex w-full flex-col sm:w-auto sm:min-w-48 sm:flex-1 gap-1 text-xs font-semibold text-attenue">
           Rechercher
           <input className="champ" type="search" placeholder="Libellé, compte…" value={recherche} onChange={(e) => setRecherche(e.target.value)} />
         </label>
       </div>
-      <div className="overflow-x-auto">
+      {/* Téléphone : une carte par écriture ; tableau complet à partir de 768 px. */}
+      <ul className="flex flex-col md:hidden">
+        {lignes.map((e) => (
+          <li key={e.id} className="flex flex-col gap-1.5 border-b border-violet-doux py-3 text-sm first:border-t">
+            <div className="flex items-start justify-between gap-3">
+              <span className="font-semibold">{e.libelle}</span>
+              <span className={`font-semibold whitespace-nowrap tabular-nums ${signe(e) > 0 ? "text-succes" : ""}`}>{eurosSignes(signe(e) * e.montant)}</span>
+            </div>
+            <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-texte-2">
+              <span className="tabular-nums">{dateFr(e.date)}</span>
+              <span>{e.journal}</span>
+              <span className="tabular-nums">
+                {e.debit} → {e.credit}
+              </span>
+              {e.justificatif ? <span className="text-succes">Justificatif joint</span> : <span className="font-semibold text-erreur">Justificatif manquant</span>}
+              <Statut statut={e.statut} />
+            </div>
+          </li>
+        ))}
+        {lignes.length === 0 && <li className="py-6 text-center text-sm text-attenue">Aucune écriture ne correspond à ces filtres.</li>}
+      </ul>
+      <div className="hidden overflow-x-auto md:block">
         <table className="w-full text-sm">
           <thead>
             <tr className="border-b border-bordure text-left text-xs text-attenue">

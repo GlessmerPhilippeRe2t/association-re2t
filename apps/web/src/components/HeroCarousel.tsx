@@ -85,30 +85,31 @@ export function HeroCarousel() {
       <Halo couleur={RVB.lilas} force={0.55} taille={760} style={{ right: -120, top: -140 }} />
       <Halo couleur={RVB.turquoise} force={0.35} taille={520} style={{ right: 260, bottom: -260 }} />
       <Halo couleur={RVB.rose} force={0.3} taille={420} style={{ left: -160, top: -120 }} />
-      <Trainee vb="0 0 300 120" largeur={300} hauteur={120} opacite={0.5} couleur="#19B8A6" d="M5 100C60 20 110 110 160 60S250 10 295 40" style={{ left: -40, bottom: 30 }} />
-      <Papillon teinte={TEINTES.violet} largeur={40} vol="b" battement={0.46} rotation={-10} opacite={0.9} style={{ left: 18, bottom: 120 }} />
+      <Trainee vb="0 0 300 120" largeur={300} hauteur={120} opacite={0.5} couleur="#19B8A6" d="M5 100C60 20 110 110 160 60S250 10 295 40" style={{ left: -40, bottom: 30 }} className="hidden lg:block" />
+      <Papillon teinte={TEINTES.violet} largeur={40} vol="b" battement={0.46} rotation={-10} opacite={0.9} style={{ left: 18, bottom: 120 }} className="hidden lg:block" />
 
-      <div className="mx-auto flex min-h-[600px] max-w-[1240px] flex-wrap items-center gap-12 px-7 pt-14 pb-10">
-        <div className="flex min-w-0 flex-[999_1_480px] flex-col gap-6">
+      {/* Mobile d'abord : la photo au-dessus du texte sur téléphone, à droite à partir de 1024 px (lg). */}
+      <div className="mx-auto flex max-w-[1240px] flex-col gap-6 px-5 pt-6 pb-10 sm:px-7 lg:min-h-[600px] lg:flex-row lg:items-center lg:gap-12 lg:pt-14">
+        <div className="flex min-w-0 flex-col gap-5 lg:flex-[999_1_480px] lg:gap-6">
           {/* Toutes les diapos occupent la même case : la hauteur du hero est celle de la plus longue, quelle que soit la diapo affichée. */}
           <div className="grid" aria-live="polite">
             {DIAPOS.map((diapo, k) => {
               const active = k === i;
               const Titre = active ? "h1" : "p";
               return (
-                <div key={active ? `active-${i}` : k} aria-hidden={!active} className={`col-start-1 row-start-1 flex flex-col gap-[22px] ${active ? "glisse" : "invisible"}`}>
-                  <p className="text-lg font-bold text-[#0E7C70]">{diapo.sur}</p>
-                  <Titre className="font-titre text-[clamp(40px,5.5vw,64px)] leading-[0.98] font-extrabold tracking-[-0.035em] text-pretty">{diapo.titre}</Titre>
-                  <p className="max-w-[54ch] text-xl leading-relaxed text-[#47396A]">{diapo.texte}</p>
+                <div key={active ? `active-${i}` : k} aria-hidden={!active} className={`col-start-1 row-start-1 flex flex-col gap-4 lg:gap-[22px] ${active ? "glisse" : "invisible"}`}>
+                  <p className="text-base font-bold text-[#0E7C70] lg:text-lg">{diapo.sur}</p>
+                  <Titre className="font-titre text-[clamp(34px,5.5vw,64px)] leading-[0.98] font-extrabold tracking-[-0.035em] text-pretty">{diapo.titre}</Titre>
+                  <p className="max-w-[54ch] text-lg leading-relaxed text-[#47396A] lg:text-xl">{diapo.texte}</p>
                   {diapo.note && <p className="-mt-2 max-w-[44ch] text-base leading-relaxed text-[#47396A]">{diapo.note}</p>}
-                  <a href={diapo.cta.href} tabIndex={active ? undefined : -1} className="self-start rounded-xl bg-nuit px-6 py-4 text-[17px] font-bold text-white no-underline hover:bg-violet-fonce">
+                  <a href={diapo.cta.href} tabIndex={active ? undefined : -1} className="rounded-xl bg-nuit px-6 py-4 text-center text-[17px] sm:self-start font-bold text-white no-underline hover:bg-violet-fonce">
                     {diapo.cta.label}
                   </a>
                 </div>
               );
             })}
           </div>
-          <div className="flex items-center gap-2.5 pt-3">
+          <div className="flex items-center gap-2.5 lg:pt-3">
             <button type="button" aria-label="Service précédent" onClick={() => aller(i - 1)} className="flex h-12 w-12 items-center justify-center rounded-full border-2 border-nuit text-nuit hover:bg-[#EDE6FC]">
               <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round"><path d="M15 6l-6 6 6 6" /></svg>
             </button>
@@ -125,18 +126,19 @@ export function HeroCarousel() {
           </div>
         </div>
 
-        <div className="relative flex flex-[1_1_400px] justify-center">
-          <Trainee vb="0 0 260 200" largeur={260} hauteur={200} couleur="#6D3BE8" d="M10 190C40 120 120 150 150 90S230 40 250 10" style={{ right: 30, top: -10 }} />
-          <Papillon teinte={TEINTES.violet} largeur={120} battement={0.42} rotation={14} style={{ right: -6, top: -54 }} />
+        <div className="relative order-first flex justify-center py-[7vw] lg:order-none lg:flex-[1_1_400px] lg:py-0">
+          <Trainee vb="0 0 260 200" largeur={260} hauteur={200} couleur="#6D3BE8" d="M10 190C40 120 120 150 150 90S230 40 250 10" style={{ right: 30, top: -10 }} className="hidden lg:block" />
+          <Papillon teinte={TEINTES.violet} largeur={120} battement={0.42} rotation={14} style={{ right: -6, top: -54 }} className="hidden lg:block" />
+          <Papillon teinte={TEINTES.violet} largeur={56} battement={0.42} rotation={14} style={{ right: "4%", top: 0 }} className="lg:hidden" />
           <Papillon teinte={TEINTES.turquoise} largeur={58} vol="b" battement={0.5} rotation={-18} style={{ left: 0, bottom: 30 }} />
           <Papillon teinte={TEINTES.rose} largeur={34} battement={0.34} rotation={22} style={{ right: 70, bottom: -6 }} />
           <Etoile couleur="#19B8A6" taille={22} style={{ left: 40, top: 30 }} />
-          <Etoile couleur="#D92E68" taille={14} style={{ right: 160, top: 120 }} />
+          <Etoile couleur="#D92E68" taille={14} style={{ right: 160, top: 120 }} className="hidden lg:block" />
           <Etoile couleur="#B98CF5" taille={16} style={{ left: 70, bottom: 140 }} />
           <svg
             aria-hidden="true"
             viewBox="0 0 520 520"
-            className="pointer-events-none absolute top-1/2 left-1/2 z-[1] h-[min(540px,92vw)] w-[min(540px,92vw)] transition-transform duration-[900ms] ease-[cubic-bezier(.2,.7,.2,1)]"
+            className="pointer-events-none absolute top-1/2 left-1/2 z-[1] h-[min(540px,76vw)] w-[min(540px,76vw)] transition-transform duration-[900ms] ease-[cubic-bezier(.2,.7,.2,1)]"
             style={{ transform: `translate(-50%, -50%) rotate(${i * 72}deg)` }}
           >
             <defs>
@@ -148,15 +150,15 @@ export function HeroCarousel() {
             <path d="M39 340 A235 235 0 1 1 340 481" fill="none" stroke="url(#arcB)" strokeWidth="12" strokeLinecap="round" />
           </svg>
           {d.image ? (
-            <div key={i} className="glisse relative aspect-square w-[min(440px,80vw)] overflow-hidden rounded-full bg-[#E6DDFB]">
-              <Image src={d.image} alt={d.photo} fill sizes="(max-width: 550px) 80vw, 440px" className="object-cover" preload={i === 0} />
+            <div key={i} className="glisse relative aspect-square w-[min(440px,62vw)] overflow-hidden rounded-full bg-[#E6DDFB]">
+              <Image src={d.image} alt={d.photo} fill sizes="(max-width: 710px) 62vw, 440px" className="object-cover" preload={i === 0} />
             </div>
           ) : (
           <div
             key={i}
             role="img"
             aria-label={d.photo}
-            className="glisse relative flex aspect-square w-[min(440px,80vw)] flex-col items-center justify-center gap-3 rounded-full bg-[#E6DDFB] p-16 text-center"
+            className="glisse relative flex aspect-square w-[min(440px,62vw)] flex-col items-center justify-center gap-3 rounded-full bg-[#E6DDFB] p-16 text-center"
           >
             <svg aria-hidden="true" width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#6D3BE8" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round">
               <path d="M4 8h3l2-3h6l2 3h3a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1z" />

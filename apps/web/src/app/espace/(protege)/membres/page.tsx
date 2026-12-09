@@ -16,7 +16,7 @@ export default async function Membres() {
   return (
     <>
       <div>
-        <h1 className="text-3xl font-bold tracking-tight">Membres et accès</h1>
+        <h1 className="text-2xl font-bold tracking-tight sm:text-3xl">Membres et accès</h1>
         <p className="mt-1 text-texte-2">
           Qui peut voir et faire quoi dans l&apos;espace. Accès sur invitation ; connexion par lien e-mail ou mot de passe, double authentification
           obligatoire.
@@ -43,7 +43,7 @@ export default async function Membres() {
         <FormInvitation />
       </section>
 
-      <div className="grid grid-cols-[repeat(auto-fit,minmax(240px,1fr))] gap-4">
+      <div className="grid grid-cols-[repeat(auto-fit,minmax(min(240px,100%),1fr))] gap-4">
         {DROITS_ROLES.map((r) => (
           <section key={r.titre} className="carte p-5">
             <h2 className="font-semibold">{r.titre}</h2>

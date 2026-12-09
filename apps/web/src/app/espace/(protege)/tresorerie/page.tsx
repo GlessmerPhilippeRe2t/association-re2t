@@ -28,10 +28,10 @@ function TableBudget({ titre, total, lignes, couleur }: { titre: string; total: 
         <table className="w-full text-sm">
           <thead>
             <tr className="border-b border-bordure text-left text-xs text-attenue">
-              <th scope="col" className="py-2 pr-3 font-semibold">Compte</th>
+              <th scope="col" className="py-2 pr-3 font-semibold max-sm:hidden">Compte</th>
               <th scope="col" className="py-2 pr-3 font-semibold">Libellé</th>
               <th scope="col" className="py-2 pr-3 text-right font-semibold">Réalisé</th>
-              <th scope="col" className="py-2 pr-3 text-right font-semibold">Budget</th>
+              <th scope="col" className="py-2 pr-3 text-right font-semibold max-sm:hidden">Budget</th>
               <th scope="col" className="py-2 font-semibold">Avancement</th>
             </tr>
           </thead>
@@ -40,14 +40,14 @@ function TableBudget({ titre, total, lignes, couleur }: { titre: string; total: 
               const pct = Math.round((l.realise / l.budget) * 100);
               return (
                 <tr key={l.numero} className="border-b border-violet-doux">
-                  <td className="py-2.5 pr-3 text-texte-2 tabular-nums">{l.numero}</td>
+                  <td className="py-2.5 pr-3 text-texte-2 tabular-nums max-sm:hidden">{l.numero}</td>
                   <td className="py-2.5 pr-3">
                     {l.libelle}
                     {pct > 100 && <span className="ml-2 rounded-full bg-alerte-doux px-2 py-0.5 text-xs font-semibold text-alerte">dépassé</span>}
                   </td>
                   <td className="py-2.5 pr-3 text-right tabular-nums">{euros(l.realise)}</td>
-                  <td className="py-2.5 pr-3 text-right text-texte-2 tabular-nums">{euros(l.budget)}</td>
-                  <td className="w-32 py-2.5">
+                  <td className="py-2.5 pr-3 text-right text-texte-2 tabular-nums max-sm:hidden">{euros(l.budget)}</td>
+                  <td className="w-20 py-2.5 sm:w-32">
                     <div className="h-2 overflow-hidden rounded-full bg-violet-doux" title={`${pct} %`}>
                       <div className={`h-2 rounded-full ${couleur}`} style={{ width: `${Math.min(pct, 100)}%` }} />
                     </div>
@@ -75,7 +75,7 @@ export default async function TableauDeBord() {
       <p className="text-xs text-attenue">Maquette, montants d&apos;exemple</p>
       <div className="flex flex-wrap items-end justify-between gap-4">
         <div>
-          <h1 className="text-3xl font-bold tracking-tight">Tableau de bord de la trésorerie</h1>
+          <h1 className="text-2xl font-bold tracking-tight sm:text-3xl">Tableau de bord de la trésorerie</h1>
           <p className="mt-1 text-texte-2">Exercice 2026, situation au 7 décembre. Visible par le bureau et le conseil d&apos;administration.</p>
         </div>
         <div className="flex flex-wrap gap-2.5">
@@ -88,7 +88,7 @@ export default async function TableauDeBord() {
         </div>
       </div>
 
-      <div className="grid grid-cols-[repeat(auto-fit,minmax(200px,1fr))] gap-4">
+      <div className="grid grid-cols-[repeat(auto-fit,minmax(min(200px,100%),1fr))] gap-4">
         <Tuile titre="Trésorerie disponible" valeur={euros(dispo)} detail={`Banque (512) ${euros(SOLDES.banque)}, caisse (530) ${euros(SOLDES.caisse)}`} />
         <Tuile titre="Ressources de l'exercice" valeur={euros(t.totalRessources)} detail={`${Math.round((t.totalRessources / t.budgetRessources) * 100)} % du budget voté`} />
         <Tuile titre="Emplois de l'exercice" valeur={euros(t.totalEmplois)} detail={`${Math.round((t.totalEmplois / t.budgetEmplois) * 100)} % du budget voté`} />

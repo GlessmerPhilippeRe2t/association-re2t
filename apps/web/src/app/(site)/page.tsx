@@ -68,7 +68,7 @@ export default function Accueil() {
         <Trainee vb="0 0 220 160" largeur={190} hauteur={80} opacite={0.6} couleur="#B98CF5" d="M10 150C30 90 90 120 110 70S170 20 210 12" style={{ left: 290, top: 14 }} />
         <Papillon teinte={TEINTES.rose} largeur={70} battement={0.38} rotation={18} style={{ left: 480, top: 28 }} />
         <Etoile couleur="#19B8A6" taille={18} style={{ left: 40, top: 60 }} />
-        <div className="mx-auto flex max-w-[1240px] flex-wrap gap-16 px-7 py-24">
+        <div className="mx-auto flex max-w-[1240px] flex-wrap gap-10 px-5 py-14 sm:gap-16 sm:px-7 sm:py-24">
           <div className="flex flex-[1_1_320px] flex-col gap-[18px]">
             <h2 className={h2}>Ce que l&apos;association fait pour vous</h2>
             <div className="-mt-1.5">
@@ -78,9 +78,9 @@ export default function Accueil() {
           </div>
           <ul className="m-0 flex min-w-0 flex-[999_1_560px] list-none flex-col p-0">
             {SERVICES.map((s, k) => (
-              <li key={s.titre} className={`flex flex-wrap gap-x-6 gap-y-2 py-[26px] ${k === 0 ? "border-t-2 border-nuit" : "border-t border-[#D5C9F0]"} ${k === SERVICES.length - 1 ? "border-b border-[#D5C9F0]" : ""}`}>
-                <span className="font-titre w-[210px] flex-none text-[26px] leading-tight font-bold">{s.titre}</span>
-                <span className="min-w-[240px] flex-1 text-lg leading-relaxed text-[#47396A]">{s.texte}</span>
+              <li key={s.titre} className={`flex flex-wrap gap-x-6 gap-y-1.5 py-5 sm:py-[26px] ${k === 0 ? "border-t-2 border-nuit" : "border-t border-[#D5C9F0]"} ${k === SERVICES.length - 1 ? "border-b border-[#D5C9F0]" : ""}`}>
+                <span className="font-titre w-full flex-none text-[22px] leading-tight font-bold sm:w-[210px] sm:text-[26px]">{s.titre}</span>
+                <span className="flex-1 text-[17px] leading-relaxed sm:min-w-[240px] sm:text-lg text-[#47396A]">{s.texte}</span>
               </li>
             ))}
           </ul>
@@ -91,21 +91,21 @@ export default function Accueil() {
         <Halo couleur={RVB.violet} force={0.6} taille={640} style={{ left: "40%", top: -260 }} />
         <Halo couleur={RVB.turquoise} force={0.35} taille={520} style={{ left: -220, bottom: -280 }} />
         <Halo couleur={RVB.framboise} force={0.35} taille={420} style={{ right: -160, bottom: -200 }} />
-        <Papillon teinte={TEINTES.violetNuit} largeur={180} vol="b" battement={0.46} rotation={-12} opacite={0.55} style={{ left: "54%", top: 24 }} />
-        <Papillon teinte={TEINTES.turquoiseNuit} largeur={54} battement={0.42} rotation={16} opacite={0.8} style={{ left: "46%", top: 120 }} />
+        <Papillon teinte={TEINTES.violetNuit} largeur={180} vol="b" battement={0.46} rotation={-12} opacite={0.55} style={{ left: "54%", top: 24 }} className="hidden sm:block" />
+        <Papillon teinte={TEINTES.turquoiseNuit} largeur={54} battement={0.42} rotation={16} opacite={0.8} style={{ left: "46%", top: 120 }} className="hidden sm:block" />
         <Etoile couleur="#FF8FB5" taille={16} style={{ left: "46%", top: 60 }} />
         <Etoile couleur="#19B8A6" taille={12} style={{ left: "30%", bottom: 40 }} />
-        <div className="mx-auto flex max-w-[1240px] flex-col gap-12 px-7 py-24">
+        <div className="mx-auto flex max-w-[1240px] flex-col gap-12 px-5 py-14 sm:px-7 sm:py-24">
           <div className="flex flex-wrap items-end justify-between gap-6">
             <h2 className={`${h2} max-w-[16ch]`}>Demander une aide pour du matériel</h2>
-            <a href="#demande" className="rounded-xl bg-[#19B8A6] px-6 py-4 text-[17px] font-bold text-[#10082A] no-underline hover:bg-[#3fd0bf]">
+            <a href="#demande" className="w-full rounded-xl text-center sm:w-auto bg-[#19B8A6] px-6 py-4 text-[17px] font-bold text-[#10082A] no-underline hover:bg-[#3fd0bf]">
               Déposer une demande
             </a>
           </div>
-          <ol className="m-0 grid list-none grid-cols-[repeat(auto-fit,minmax(240px,1fr))] gap-8 p-0">
+          <ol className="m-0 grid list-none grid-cols-[repeat(auto-fit,minmax(min(240px,100%),1fr))] gap-8 p-0">
             {ETAPES.map((e) => (
               <li key={e.n} className="flex flex-col gap-3 pt-5" style={{ borderTop: `3px solid ${e.couleur}` }}>
-                <span className="font-titre text-[64px] leading-none font-extrabold" style={{ color: e.couleur }}>{e.n}</span>
+                <span className="font-titre text-[48px] leading-none font-extrabold sm:text-[64px]" style={{ color: e.couleur }}>{e.n}</span>
                 <strong className="text-[21px]">{e.titre}</strong>
                 <span className="text-[17px] leading-relaxed text-[#D8CDF2]">{e.texte}</span>
               </li>
@@ -119,8 +119,8 @@ export default function Accueil() {
         <Halo couleur={RVB.lilas} force={0.25} taille={420} style={{ left: -180, bottom: -200 }} />
         <Papillon teinte={TEINTES.turquoise} largeur={58} battement={0.44} rotation={-12} style={{ right: 70, top: 50 }} />
         <Etoile couleur="#B98CF5" taille={16} style={{ left: "44%", top: 70 }} />
-        <div className="mx-auto flex max-w-[1240px] flex-wrap gap-x-16 gap-y-12 px-7 py-24">
-          <div className="flex flex-[1_1_360px] flex-col gap-5">
+        <div className="mx-auto flex max-w-[1240px] flex-wrap gap-x-16 gap-y-12 px-5 py-14 sm:px-7 sm:py-24">
+          <div className="flex min-w-0 flex-[1_1_360px] flex-col gap-5">
             <h2 id="solivo-titre" className="font-titre text-[clamp(52px,7vw,84px)] leading-[0.9] font-extrabold tracking-[-0.04em] text-[#0E7C70]">
               Solivo
             </h2>
@@ -131,7 +131,7 @@ export default function Accueil() {
             </p>
           </div>
           <div className="flex min-w-0 flex-[999_1_560px] flex-col gap-8">
-            <ul className="m-0 grid list-none grid-cols-[repeat(auto-fit,minmax(170px,1fr))] gap-4 p-0">
+            <ul className="m-0 grid list-none grid-cols-[repeat(auto-fit,minmax(min(170px,100%),1fr))] gap-3 p-0 sm:gap-4">
               {SOLIVO.map((x) => (
                 <li key={x.titre} className={`flex flex-col gap-2 rounded-[0_48px_0_0] p-6 ${x.fond}`}>
                   <strong className="font-titre text-[26px] leading-none font-extrabold">{x.titre}</strong>
@@ -139,7 +139,7 @@ export default function Accueil() {
                 </li>
               ))}
             </ul>
-            <ul className="m-0 grid list-none grid-cols-[repeat(auto-fit,minmax(240px,1fr))] gap-x-8 gap-y-4 p-0 text-[17px] leading-snug text-[#47396A]">
+            <ul className="m-0 grid list-none grid-cols-[repeat(auto-fit,minmax(min(240px,100%),1fr))] gap-x-8 gap-y-4 p-0 text-[17px] leading-snug text-[#47396A]">
               {SOLIVO_PRINCIPES.map((t) => (
                 <li key={t} className="flex gap-3">
                   <span aria-hidden="true" className="mt-1.5 size-2.5 shrink-0 rounded-full bg-[#19B8A6]" />
@@ -147,7 +147,7 @@ export default function Accueil() {
                 </li>
               ))}
             </ul>
-            <div className="grid grid-cols-[repeat(auto-fit,minmax(170px,1fr))] gap-4">
+            <div className="grid grid-cols-[repeat(auto-fit,minmax(min(170px,100%),1fr))] gap-3 sm:gap-4">
               <a href="https://solivo.org/" className="flex items-center justify-center rounded-xl bg-[#0E7C70] px-4 py-4 text-center text-[17px] font-bold text-white no-underline hover:bg-[#0B655B]">
                 Découvrir solivo.org
               </a>
@@ -173,21 +173,21 @@ export default function Accueil() {
         </div>
       </section>
 
-      <section id="sensibiliser" className="relative isolate mx-auto flex max-w-[1240px] scroll-mt-20 flex-col gap-10 px-7 py-24">
+      <section id="sensibiliser" className="relative isolate mx-auto flex max-w-[1240px] scroll-mt-20 flex-col gap-10 px-5 py-14 sm:px-7 sm:py-24">
         <Halo couleur={RVB.turquoise} force={0.3} taille={360} style={{ right: 20, top: 0 }} />
-        <Papillon teinte={TEINTES.turquoise} largeur={64} battement={0.5} rotation={-14} style={{ right: 60, top: 60 }} />
-        <Trainee vb="0 0 200 90" largeur={200} hauteur={90} couleur="#19B8A6" d="M5 80C50 20 90 90 130 40S180 10 195 20" style={{ right: 110, top: 70 }} />
+        <Papillon teinte={TEINTES.turquoise} largeur={64} battement={0.5} rotation={-14} style={{ right: 60, top: 60 }} className="hidden sm:block" />
+        <Trainee vb="0 0 200 90" largeur={200} hauteur={90} couleur="#19B8A6" d="M5 80C50 20 90 90 130 40S180 10 195 20" style={{ right: 110, top: 70 }} className="hidden sm:block" />
         <div>
           <h2 className={`${h2} max-w-[18ch]`}>Trois gestes qui changent une journée</h2>
           <div className="mt-1">
             <Souligne couleur="#D92E68" largeur={260} />
           </div>
         </div>
-        <div className="grid grid-cols-[repeat(auto-fit,minmax(min(300px,100%),1fr))] gap-10">
+        <div className="grid grid-cols-[repeat(auto-fit,minmax(min(300px,100%),1fr))] gap-8 sm:gap-10">
           {GESTES.map((g) => (
             <div key={g.titre} className="flex flex-col gap-3.5">
               {g.image ? (
-                <div className="relative h-[220px] overflow-hidden rounded-[0_120px_0_0]">
+                <div className="relative h-[200px] overflow-hidden rounded-[0_96px_0_0] sm:h-[220px] sm:rounded-[0_120px_0_0]">
                   <Image src={g.image} alt={g.photo} fill sizes="(max-width: 700px) 100vw, 380px" className="object-cover" />
                 </div>
               ) : (
@@ -203,7 +203,7 @@ export default function Accueil() {
         <a
           href="/documents/re2t-plaquette-sensibilisation.pdf"
           download="RE2T-plaquette-sensibilisation.pdf"
-          className="self-start text-lg font-bold"
+          className="self-start text-[17px] font-bold sm:text-lg"
         >
           Télécharger notre plaquette de sensibilisation <span className="font-normal text-[#47396A]">(PDF, 843 Ko)</span>
         </a>
@@ -211,7 +211,7 @@ export default function Accueil() {
 
       <section aria-label="L'association et le projet" className="relative isolate overflow-hidden bg-white">
         <Halo couleur={RVB.lilas} force={0.25} taille={420} style={{ left: "40%", top: -200 }} />
-        <div className="mx-auto grid max-w-[1240px] grid-cols-[repeat(auto-fit,minmax(min(320px,100%),1fr))] gap-y-10 px-7 py-20">
+        <div className="mx-auto grid max-w-[1240px] grid-cols-[repeat(auto-fit,minmax(min(320px,100%),1fr))] gap-y-10 px-5 py-14 sm:px-7 sm:py-20">
           <div className="flex flex-col gap-3 py-2 md:pr-10">
             <Image src="/logo-re2t.png" alt="" width={65} height={64} />
             <strong className="font-titre text-3xl">re2t.fr, l&apos;association</strong>
@@ -219,7 +219,7 @@ export default function Accueil() {
               Dons avec reçu fiscal, financement du matériel, bénévolat, sensibilisation, statuts et rapports d&apos;activité. Vous êtes ici.
             </span>
           </div>
-          <a href="https://re2t.eu" className="flex flex-col gap-3 border-l-2 border-[#19B8A6] py-2 pl-10 text-nuit no-underline">
+          <a href="https://re2t.eu" className="flex flex-col gap-3 border-t-2 border-[#19B8A6] pt-8 text-nuit no-underline md:border-t-0 md:border-l-2 md:py-2 md:pl-10">
             <span className="font-titre flex h-16 items-center text-[22px] font-extrabold text-[#0E7C70]">re2t.eu</span>
             <strong className="font-titre text-3xl">Le projet, pour les familles</strong>
             <span className="text-lg leading-relaxed text-[#47396A]">Rett Family, Comprendre, S&apos;entraider, Seconde Vie. Multilingue, pour toute l&apos;Europe.</span>
@@ -228,11 +228,11 @@ export default function Accueil() {
         </div>
       </section>
 
-      <section id="don" className="relative isolate mx-auto max-w-[1240px] scroll-mt-20 px-4 py-24 sm:px-7">
+      <section id="don" className="relative isolate mx-auto max-w-[1240px] scroll-mt-20 px-4 py-14 sm:px-7 sm:py-24">
         <Halo couleur={RVB.rose} force={0.45} taille={480} style={{ right: -60, top: -80 }} />
         <Halo couleur={RVB.lilas} force={0.35} taille={420} style={{ left: -120, bottom: -60 }} />
-        <Trainee vb="0 0 420 160" largeur={420} hauteur={90} opacite={0.5} couleur="#D92E68" d="M10 150C80 140 140 60 220 90S360 70 410 14" style={{ left: "38%", top: 20 }} />
-        <Papillon teinte={TEINTES.rose} largeur={96} battement={0.34} rotation={20} style={{ right: 20, top: 20 }} />
+        <Trainee vb="0 0 420 160" largeur={420} hauteur={90} opacite={0.5} couleur="#D92E68" d="M10 150C80 140 140 60 220 90S360 70 410 14" style={{ left: "38%", top: 20 }} className="hidden lg:block" />
+        <Papillon teinte={TEINTES.rose} largeur={96} battement={0.34} rotation={20} style={{ right: 20, top: 20 }} className="hidden sm:block" />
         <Etoile couleur="#B98CF5" taille={18} style={{ left: 20, top: 70 }} />
         <div className="grid grid-cols-[repeat(auto-fit,minmax(min(440px,100%),1fr))] gap-6">
           <div className="flex flex-col gap-5 rounded-[28px] bg-white p-6 shadow-[0_24px_60px_-30px_rgba(36,16,63,0.25)] sm:p-10">

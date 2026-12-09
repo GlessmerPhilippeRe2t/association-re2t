@@ -32,18 +32,10 @@ const MENU = [
   { href: "/#benevole", label: "Devenir bénévole" },
 ];
 
-export function EnTeteSite() {
-  const [defile, setDefile] = useState(false);
+/** Choix de la langue en liste déroulante (écrans larges). */
+function ListeLangues({ langue, choisir }: { langue: Code; choisir: (c: Code) => void }) {
   const [ouvert, setOuvert] = useState(false);
-  const [langue, setLangue] = useState<Code>("fr");
   const boite = useRef<HTMLDivElement>(null);
-
-  useEffect(() => {
-    const surDefile = () => setDefile(window.scrollY > 400);
-    surDefile();
-    window.addEventListener("scroll", surDefile, { passive: true });
-    return () => window.removeEventListener("scroll", surDefile);
-  }, []);
 
   useEffect(() => {
     if (!ouvert) return;
@@ -60,13 +52,80 @@ export function EnTeteSite() {
   }, [ouvert]);
 
   return (
+    <div ref={boite} className="relative">
+      <button
+        type="button"
+        aria-haspopup="listbox"
+        aria-expanded={ouvert}
+        aria-label="Langue du site"
+        onClick={() => setOuvert((o) => !o)}
+        className="flex min-h-11 items-center gap-2 rounded-xl border border-[#E3DAF7] bg-white px-3 py-2 text-[15px] font-bold text-nuit"
+      >
+        <Drapeau code={langue} />
+        <span>{langue.toUpperCase()}</span>
+      </button>
+      {ouvert && (
+        <ul role="listbox" aria-label="Choisir la langue" className="absolute top-[52px] right-0 z-20 m-0 w-[190px] list-none rounded-[14px] border border-[#E3DAF7] bg-white p-1.5 shadow-[0_14px_34px_rgba(36,16,63,.16)]">
+          {LANGUES.map((l) => (
+            <li key={l.code} role="option" aria-selected={langue === l.code}>
+              <button
+                type="button"
+                lang={l.code}
+                onClick={() => {
+                  choisir(l.code);
+                  setOuvert(false);
+                }}
+                className={`flex min-h-11 w-full items-center gap-3 rounded-[10px] px-3 py-2 text-left text-base text-nuit ${langue === l.code ? "bg-[#EDE6FC]" : "hover:bg-[#F4F0FD]"}`}
+              >
+                <Drapeau code={l.code} l={24} h={16} />
+                {l.nom}
+              </button>
+            </li>
+          ))}
+        </ul>
+      )}
+    </div>
+  );
+}
+
+// Mobile d'abord : sur téléphone, une barre compacte (logo, don, bouton Menu) qui ouvre le menu en panneau ;
+// à partir de 1024 px (lg), le menu complet s'affiche dans la barre.
+export function EnTeteSite() {
+  const [defile, setDefile] = useState(false);
+  const [menu, setMenu] = useState(false);
+  const [langue, setLangue] = useState<Code>("fr");
+
+  useEffect(() => {
+    const surDefile = () => setDefile(window.scrollY > 400);
+    surDefile();
+    window.addEventListener("scroll", surDefile, { passive: true });
+    return () => window.removeEventListener("scroll", surDefile);
+  }, []);
+
+  useEffect(() => {
+    if (!menu) return;
+    const echap = (e: KeyboardEvent) => e.key === "Escape" && setMenu(false);
+    const large = window.matchMedia("(min-width: 1024px)");
+    const surLarge = () => large.matches && setMenu(false);
+    document.addEventListener("keydown", echap);
+    large.addEventListener("change", surLarge);
+    return () => {
+      document.removeEventListener("keydown", echap);
+      large.removeEventListener("change", surLarge);
+    };
+  }, [menu]);
+
+  const fermer = () => setMenu(false);
+
+  return (
     <>
-      <header className="sticky top-0 z-30 border-b border-[#E3DAF7] bg-white transition-shadow" style={{ boxShadow: defile ? "0 4px 18px rgba(36,16,63,.08)" : "none" }}>
-        <div className="mx-auto flex max-w-[1240px] flex-wrap items-center justify-between gap-3 px-7 py-2.5">
-          <Link href="/" aria-label="RE2T, accueil" className="flex flex-none">
-            <Image src="/logo-re2t.png" alt="RE2T" width={55} height={54} priority />
+      <header className="sticky top-0 z-30 border-b border-[#E3DAF7] bg-white transition-shadow" style={{ boxShadow: defile || menu ? "0 4px 18px rgba(36,16,63,.08)" : "none" }}>
+        <div className="mx-auto flex max-w-[1240px] items-center justify-between gap-3 px-4 py-2 sm:px-7 lg:py-2.5">
+          <Link href="/" aria-label="RE2T, accueil" className="flex flex-none" onClick={fermer}>
+            <Image src="/logo-re2t.png" alt="RE2T" width={55} height={54} priority className="h-11 w-auto lg:h-[54px]" />
           </Link>
-          <nav aria-label="Navigation principale" className="flex flex-wrap items-center gap-1 text-base whitespace-nowrap">
+
+          <nav aria-label="Navigation principale" className="hidden items-center gap-1 text-base whitespace-nowrap lg:flex">
             {MENU.map((m) => (
               <Link key={m.href} href={m.href} className="px-3 py-2.5 font-bold text-nuit no-underline hover:text-violet-fonce">
                 {m.label}
@@ -75,51 +134,74 @@ export function EnTeteSite() {
             <a href="https://re2t.eu" className="px-3 py-2.5 font-bold text-nuit underline decoration-[#19B8A6] decoration-2 underline-offset-[5px]">
               Le projet re2t.eu
             </a>
-            <div ref={boite} className="relative">
-              <button
-                type="button"
-                aria-haspopup="listbox"
-                aria-expanded={ouvert}
-                aria-label="Langue du site"
-                onClick={() => setOuvert((o) => !o)}
-                className="flex min-h-11 items-center gap-2 rounded-xl border border-[#E3DAF7] bg-white px-3 py-2 text-[15px] font-bold text-nuit"
-              >
-                <Drapeau code={langue} />
-                <span>{langue.toUpperCase()}</span>
-              </button>
-              {ouvert && (
-                <ul role="listbox" aria-label="Choisir la langue" className="absolute top-[52px] right-0 z-20 m-0 w-[190px] list-none rounded-[14px] border border-[#E3DAF7] bg-white p-1.5 shadow-[0_14px_34px_rgba(36,16,63,.16)]">
-                  {LANGUES.map((l) => (
-                    <li key={l.code} role="option" aria-selected={langue === l.code}>
-                      <button
-                        type="button"
-                        lang={l.code}
-                        onClick={() => {
-                          setLangue(l.code);
-                          setOuvert(false);
-                        }}
-                        className={`flex min-h-11 w-full items-center gap-3 rounded-[10px] px-3 py-2 text-left text-base text-nuit ${langue === l.code ? "bg-[#EDE6FC]" : "hover:bg-[#F4F0FD]"}`}
-                      >
-                        <Drapeau code={l.code} l={24} h={16} />
-                        {l.nom}
-                      </button>
-                    </li>
-                  ))}
-                </ul>
-              )}
-            </div>
+            <ListeLangues langue={langue} choisir={setLangue} />
             <Link href="/#don" className="ml-1.5 rounded-xl bg-rose-texte px-5 py-3 font-bold text-white no-underline hover:bg-[#b8235a]">
               Faire un don
             </Link>
           </nav>
+
+          <div className="flex items-center gap-2 lg:hidden">
+            <Link href="/#don" onClick={fermer} className="flex min-h-11 items-center rounded-xl bg-rose-texte px-4 text-[15px] font-bold text-white no-underline hover:bg-[#b8235a]">
+              Faire un don
+            </Link>
+            <button
+              type="button"
+              aria-expanded={menu}
+              aria-controls="menu-mobile"
+              onClick={() => setMenu((o) => !o)}
+              className="flex min-h-11 items-center gap-2 rounded-xl border border-[#E3DAF7] bg-white px-3 text-[15px] font-bold text-nuit"
+            >
+              <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round">
+                {menu ? <path d="M6 6l12 12M18 6L6 18" /> : <path d="M4 7h16M4 12h16M4 17h16" />}
+              </svg>
+              {menu ? "Fermer" : "Menu"}
+            </button>
+          </div>
         </div>
+
+        {menu && (
+          <nav id="menu-mobile" aria-label="Navigation principale" className="max-h-[calc(100dvh-61px)] overflow-y-auto border-t border-[#E3DAF7] px-4 pt-2 pb-6 sm:px-7 lg:hidden">
+            <ul className="m-0 flex list-none flex-col p-0">
+              {MENU.map((m) => (
+                <li key={m.href} className="border-b border-[#EDE6FC]">
+                  <Link href={m.href} onClick={fermer} className="flex min-h-12 items-center py-3 text-lg font-bold text-nuit no-underline">
+                    {m.label}
+                  </Link>
+                </li>
+              ))}
+              <li className="border-b border-[#EDE6FC]">
+                <a href="https://re2t.eu" className="flex min-h-12 items-center py-3 text-lg font-bold text-nuit underline decoration-[#19B8A6] decoration-2 underline-offset-[5px]">
+                  Le projet re2t.eu
+                </a>
+              </li>
+            </ul>
+            <p id="langue-mobile" className="mt-5 mb-2 text-[15px] font-bold text-[#47396A]">
+              Langue du site
+            </p>
+            <div role="group" aria-labelledby="langue-mobile" className="flex flex-wrap gap-2">
+              {LANGUES.map((l) => (
+                <button
+                  key={l.code}
+                  type="button"
+                  lang={l.code}
+                  aria-pressed={langue === l.code}
+                  onClick={() => setLangue(l.code)}
+                  className={`flex min-h-11 items-center gap-2 rounded-xl border px-3 text-[15px] text-nuit ${langue === l.code ? "border-nuit bg-[#EDE6FC] font-bold" : "border-[#E3DAF7] bg-white"}`}
+                >
+                  <Drapeau code={l.code} />
+                  {l.nom}
+                </button>
+              ))}
+            </div>
+          </nav>
+        )}
       </header>
       {defile && (
         <button
           type="button"
           aria-label="Revenir en haut de la page"
           onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
-          className="fixed right-7 bottom-7 z-40 flex h-14 w-14 items-center justify-center rounded-full border-[3px] border-[#19B8A6] bg-nuit text-white"
+          className="fixed right-4 bottom-4 z-40 flex h-12 w-12 items-center justify-center rounded-full border-[3px] border-[#19B8A6] bg-nuit text-white sm:right-7 sm:bottom-7 sm:h-14 sm:w-14"
         >
           <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round"><path d="M12 19V5M5 12l7-7 7 7" /></svg>
         </button>

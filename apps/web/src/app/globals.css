@@ -46,7 +46,8 @@ body {
 @utility btn-primaire { @apply btn bg-violet text-white hover:bg-violet-fonce; }
 @utility btn-secondaire { @apply btn border border-bordure-forte bg-white text-violet-fonce hover:bg-violet-doux; }
 @utility btn-don { @apply btn bg-rose-texte text-white hover:bg-[#b8235a]; }
-@utility champ { @apply w-full rounded-xl border border-bordure bg-white px-3 py-2 text-sm text-encre; }
+/* 16 px sur téléphone : en dessous, iOS zoome sur le champ touché. */
+@utility champ { @apply w-full rounded-xl border border-bordure bg-white px-3 py-2 text-base text-encre md:text-sm; }
 
 /* Proposition B (site public) */
 .site-b { font-family: var(--font-texte), system-ui, sans-serif; background: #f4f0fd; color: #24103f; }
