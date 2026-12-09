@@ -82,10 +82,31 @@ export default function MentionsLegales() {
         </p>
       </Section>
 
+      <Section titre="Mesure d'audience">
+        <p>
+          Pour savoir quelles pages sont lues et améliorer le site, l&apos;association compte les visites avec Umami, un logiciel libre installé sur son
+          propre serveur. Aucune donnée n&apos;est confiée à un tiers.
+        </p>
+        <ul className="flex list-disc flex-col gap-2 pl-6">
+          <li>Pas de cookie, ni aucun autre traceur sur votre appareil.</li>
+          <li>
+            Sont enregistrés : la page vue, le site d&apos;où vous venez, le type d&apos;appareil, de navigateur et de système, la taille d&apos;écran, la langue et
+            le pays. Votre adresse IP sert seulement à déduire le pays et à ne pas compter deux fois la même visite : elle n&apos;est pas conservée.
+          </li>
+          <li>Les statistiques restent anonymes, ne servent qu&apos;à l&apos;association et sont effacées au bout de 25 mois.</li>
+          <li>L&apos;espace de gestion n&apos;est pas mesuré.</li>
+          <li>
+            Si votre navigateur indique que vous refusez le suivi (réglages « Do Not Track » ou « Global Privacy Control »), aucune visite n&apos;est
+            comptée.
+          </li>
+        </ul>
+        <p>Cette mesure, limitée aux statistiques de l&apos;association, ne demande pas votre consentement, conformément aux recommandations de la CNIL.</p>
+      </Section>
+
       <Section titre="Cookies">
         <p>
-          Le site public ne dépose aucun cookie : pas de mesure d&apos;audience, pas de publicité, pas de réseau social. Seul l&apos;espace de gestion utilise un
-          cookie de session, indispensable pour rester connecté, qui ne demande donc pas de consentement.
+          Le site public ne dépose aucun cookie : ni mesure d&apos;audience, ni publicité, ni réseau social. Seul l&apos;espace de gestion utilise un cookie de
+          session, indispensable pour rester connecté, qui ne demande donc pas de consentement.
         </p>
       </Section>
 

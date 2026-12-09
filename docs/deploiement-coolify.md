@@ -1,7 +1,8 @@
 # Déploiement sur Coolify
 
 Toute la pile tourne sur le serveur Coolify de l'association, depuis `docker-compose.coolify.yml` (à la racine) :
-site (`web`), API (`api`, jamais publiée sur Internet), PostgreSQL 17 et Mailpit (boîte de test).
+site (`web`), API (`api`, jamais publiée sur Internet), PostgreSQL 17, Mailpit (boîte de test) et Umami
+(mesure d'audience, avec sa base `umami-db` et sa purge quotidienne `umami-purge`).
 Le même fichier sert au dev, à la recette et à la production : seules les variables changent.
 
 | Déclencheur | Environnement GitHub | Exemple de domaine |
@@ -28,6 +29,7 @@ lance le déploiement, attend sa fin, puis vérifie l'adresse de santé (`/sante
    - service `web` : le domaine du site, par exemple `https://dev.re2t.fr` ;
    - service `mailpit` (facultatif) : par exemple `https://mail.dev.re2t.fr`, protégé par les identifiants
      `SERVICE_USER_MAILPIT` / `SERVICE_PASSWORD_MAILPIT` ;
+   - service `umami` : par exemple `https://stats.re2t.fr` (tableau de bord de la mesure d'audience) ;
    - service `api` : **aucun domaine**.
 5. Variables facultatives : `SMTP_URL` (SMTP de re2t.fr, `smtps://utilisateur:motdepasse@serveur:465`, sinon
    les e-mails restent dans Mailpit), `MAIL_FROM`, `SEUIL_VALIDATION_PRESIDENT_CENTIMES` (défaut 100 000 = 1 000 €).
@@ -48,6 +50,22 @@ Secret, à saisir soi-même (jamais dans le dépôt, un ticket ou une conversati
 ```sh
 gh secret set COOLIFY_TOKEN --env dev --repo GlessmerPhilippeRe2t/association-re2t
 ```
+
+### Mesure d'audience (Umami)
+
+Le site compte les visites des pages publiques sans cookie ni script extérieur : le navigateur envoie chaque page vue
+au site (`/visite`), qui la relaie à Umami par le réseau interne avec l'adresse IP du visiteur (pour le pays et les
+visiteurs uniques ; Umami ne la conserve pas). L'espace de gestion n'est pas mesuré. Le service `umami-purge` efface
+chaque jour les visites de plus de 25 mois (recommandation CNIL pour une mesure exemptée de consentement).
+
+Après le premier déploiement :
+
+1. Ouvrir le domaine du service `umami`, se connecter avec `admin` / `umami` et **changer aussitôt ce mot de passe**
+   (Paramètres → Profil). Créer ensuite un compte par membre du bureau qui doit consulter les statistiques.
+2. Paramètres → Sites web → Ajouter : nom `re2t.fr`, domaine du site. Copier l'**identifiant du site** (UUID).
+3. Dans Coolify, variable `UMAMI_WEBSITE_ID` = cet identifiant, puis redéployer. Sans elle, aucune visite n'est comptée.
+
+Un environnement = une instance Umami : les visites de dev et de recette ne se mélangent pas à celles de production.
 
 ### Premier président
 

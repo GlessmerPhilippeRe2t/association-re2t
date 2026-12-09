@@ -12,6 +12,10 @@ services:
       SERVICE_URL_WEB_3000: ${SERVICE_URL_WEB_3000}
       # Le site parle à l'API par le réseau interne ; le navigateur ne contacte que le site.
       API_URL: http://api:3100/v1
+      # Mesure d'audience : le site relaie les visites à Umami par le réseau interne (route /visite).
+      # UMAMI_WEBSITE_ID : identifiant du site créé dans Umami (vide = aucune mesure).
+      UMAMI_URL: http://umami:3000
+      UMAMI_WEBSITE_ID: ${UMAMI_WEBSITE_ID:-}
     depends_on:
       api: { condition: service_healthy }
     healthcheck:
@@ -70,5 +74,63 @@ services:
       MP_UI_AUTH: ${SERVICE_USER_MAILPIT}:${SERVICE_PASSWORD_MAILPIT}
       MP_MAX_MESSAGES: 500
 
+  # Mesure d'audience (Umami) : sans cookie, l'adresse IP n'est pas conservée. Le domaine sert seulement au tableau
+  # de bord (connexion obligatoire) ; les visites arrivent par le site (route /visite), jamais du navigateur.
+  umami:
+    image: ghcr.io/umami-software/umami:3.5.1
+    environment:
+      SERVICE_URL_UMAMI_3000: ${SERVICE_URL_UMAMI_3000}
+      DATABASE_URL: postgresql://${SERVICE_USER_UMAMIDB}:${SERVICE_PASSWORD_64_UMAMIDB}@umami-db:5432/umami
+      APP_SECRET: ${SERVICE_PASSWORD_64_UMAMI}
+      # Adresse du visiteur transmise par le site (route /visite).
+      CLIENT_IP_HEADER: x-re2t-client-ip
+      DISABLE_TELEMETRY: 1
+      DISABLE_UPDATES: 1
+    depends_on:
+      umami-db: { condition: service_healthy }
+    healthcheck:
+      test: ["CMD-SHELL", "curl -fs http://127.0.0.1:3000/api/heartbeat"]
+      interval: 15s
+      timeout: 5s
+      retries: 10
+
+  umami-db:
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_USER: ${SERVICE_USER_UMAMIDB}
+      POSTGRES_PASSWORD: ${SERVICE_PASSWORD_64_UMAMIDB}
+      POSTGRES_DB: umami
+    volumes:
+      - umami-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_USER} -d umami"]
+      interval: 5s
+      retries: 10
+
+  # Recommandation CNIL (mesure d'audience exemptée de consentement) : données conservées 25 mois au plus.
+  # Umami ne purge pas seul : chaque jour, les visites plus anciennes sont effacées.
+  umami-purge:
+    image: postgres:17-alpine
+    environment:
+      PGHOST: umami-db
+      PGUSER: ${SERVICE_USER_UMAMIDB}
+      PGPASSWORD: ${SERVICE_PASSWORD_64_UMAMIDB}
+      PGDATABASE: umami
+    depends_on:
+      umami: { condition: service_healthy }
+    entrypoint: ["/bin/sh", "-c"]
+    command:
+      - |
+        while true; do
+          psql -q -c "
+            DELETE FROM event_data WHERE created_at < now() - interval '25 months';
+            DELETE FROM website_event WHERE created_at < now() - interval '25 months';
+            DELETE FROM session_data WHERE created_at < now() - interval '25 months';
+            DELETE FROM session s WHERE s.created_at < now() - interval '25 months'
+              AND NOT EXISTS (SELECT 1 FROM website_event e WHERE e.session_id = s.session_id);"
+          sleep 86400
+        done
+
 volumes:
   postgres-data:
+  umami-data:

@@ -16,6 +16,11 @@ Tout le contenu et l'interface sont **en français**.
 Next.js 16 (App Router, `cacheComponents`), React 19, TypeScript, Tailwind CSS 4 (`src/app/globals.css`).
 Lire `node_modules/next/dist/docs/` avant d'utiliser une API Next (voir AGENTS.md).
 
+## Mesure d'audience
+Umami, sur le serveur de l'association (`docs/deploiement-coolify.md`) : `components/MesureAudience.tsx` (site public
+seulement, rien si Do Not Track / GPC) envoie chaque page vue à `app/visite/route.ts`, qui relaie à `UMAMI_URL` avec
+`UMAMI_WEBSITE_ID`. Pas de cookie ni de script extérieur : garder les mentions légales à jour si cela change.
+
 ## Espace de gestion (`/espace`)
 - **Connexion** (`app/espace/connexion`) : lien e-mail ou mot de passe, puis code TOTP (configuration à la 1re connexion).
   Le site est un client serveur de l'API (`src/lib/api.ts`, `API_URL`, défaut `http://127.0.0.1:3100/v1`) :

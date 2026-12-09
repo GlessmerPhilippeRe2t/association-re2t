@@ -2,6 +2,7 @@ import { Atkinson_Hyperlegible, Bricolage_Grotesque } from "next/font/google";
 import Image from "next/image";
 import Link from "next/link";
 import { EnTeteSite } from "@/components/EnTeteSite";
+import { MesureAudience } from "@/components/MesureAudience";
 import { Halo, Papillon, RVB, TEINTES } from "@/components/Deco";
 import { ASSOCIATION } from "@/lib/association";
 
@@ -16,6 +17,7 @@ export default function SiteLayout({ children }: LayoutProps<"/">) {
         Aller au contenu
       </a>
       <EnTeteSite />
+      <MesureAudience />
       <main id="contenu" className="flex-1">
         {children}
       </main>
