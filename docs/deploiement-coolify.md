@@ -31,8 +31,11 @@ lance le déploiement, attend sa fin, puis vérifie l'adresse de santé (`/sante
      `SERVICE_USER_MAILPIT` / `SERVICE_PASSWORD_MAILPIT` ;
    - service `umami` : en **production seulement**, `https://stats.re2t.fr` (tableau de bord de la mesure d'audience) ;
    - service `api` : **aucun domaine**.
-5. Variables facultatives : `SMTP_URL` (SMTP de re2t.fr, `smtps://utilisateur:motdepasse@serveur:465`, sinon
-   les e-mails restent dans Mailpit), `MAIL_FROM`, `SEUIL_VALIDATION_PRESIDENT_CENTIMES` (défaut 100 000 = 1 000 €).
+5. E-mails : dans **tous les environnements** (dev et recette compris), ils partent du compte
+   `ne-pas-repondre@re2t.fr` : `SMTP_URL` = `smtps://ne-pas-repondre%40re2t.fr:<mot de passe>@<serveur SMTP>:465`
+   (le `@` de l'identifiant s'écrit `%40`), `MAIL_FROM` laissé par défaut (`RE2T <ne-pas-repondre@re2t.fr>`).
+   Sans `SMTP_URL`, les e-mails restent dans Mailpit.
+   Autre variable facultative : `SEUIL_VALIDATION_PRESIDENT_CENTIMES` (défaut 100 000 = 1 000 €).
 6. Désactiver **Auto Deploy** (c'est GitHub qui déclenche, après la CI).
 7. Noter l'**UUID** de la ressource (dans son adresse Coolify).
 8. Keys & Tokens → API tokens : créer un jeton avec les permissions **read**, **write** et **deploy**
