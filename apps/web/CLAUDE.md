@@ -19,7 +19,7 @@ Lire `node_modules/next/dist/docs/` avant d'utiliser une API Next (voir AGENTS.m
 ## Mesure d'audience
 Umami, sur le serveur de l'association (`docs/deploiement-coolify.md`) : `components/MesureAudience.tsx` (site public
 seulement, rien si Do Not Track / GPC) envoie chaque page vue à `app/visite/route.ts`, qui relaie à `UMAMI_URL` avec
-`UMAMI_WEBSITE_ID`. Pas de cookie ni de script extérieur : garder les mentions légales à jour si cela change.
+`UMAMI_WEBSITE_ID`, pour le domaine de production seulement (`lib/audience.ts`). Pas de cookie ni de script extérieur : garder les mentions légales à jour si cela change.
 
 ## Espace de gestion (`/espace`)
 - **Connexion** (`app/espace/connexion`) : lien e-mail ou mot de passe, puis code TOTP (configuration à la 1re connexion).

@@ -29,7 +29,7 @@ lance le déploiement, attend sa fin, puis vérifie l'adresse de santé (`/sante
    - service `web` : le domaine du site, par exemple `https://dev.re2t.fr` ;
    - service `mailpit` (facultatif) : par exemple `https://mail.dev.re2t.fr`, protégé par les identifiants
      `SERVICE_USER_MAILPIT` / `SERVICE_PASSWORD_MAILPIT` ;
-   - service `umami` : par exemple `https://stats.re2t.fr` (tableau de bord de la mesure d'audience) ;
+   - service `umami` : en **production seulement**, `https://stats.re2t.fr` (tableau de bord de la mesure d'audience) ;
    - service `api` : **aucun domaine**.
 5. Variables facultatives : `SMTP_URL` (SMTP de re2t.fr, `smtps://utilisateur:motdepasse@serveur:465`, sinon
    les e-mails restent dans Mailpit), `MAIL_FROM`, `SEUIL_VALIDATION_PRESIDENT_CENTIMES` (défaut 100 000 = 1 000 €).
@@ -58,14 +58,15 @@ au site (`/visite`), qui la relaie à Umami par le réseau interne avec l'adress
 visiteurs uniques ; Umami ne la conserve pas). L'espace de gestion n'est pas mesuré. Le service `umami-purge` efface
 chaque jour les visites de plus de 25 mois (recommandation CNIL pour une mesure exemptée de consentement).
 
-Après le premier déploiement :
+**Seule la production (re2t.fr, www.re2t.fr) est mesurée** (`apps/web/src/lib/audience.ts`) : en dev et en recette,
+ne renseigner ni domaine `umami` ni `UMAMI_WEBSITE_ID` (Umami y tourne à vide).
+
+En production, après le premier déploiement :
 
 1. Ouvrir le domaine du service `umami`, se connecter avec `admin` / `umami` et **changer aussitôt ce mot de passe**
    (Paramètres → Profil). Créer ensuite un compte par membre du bureau qui doit consulter les statistiques.
 2. Paramètres → Sites web → Ajouter : nom `re2t.fr`, domaine du site. Copier l'**identifiant du site** (UUID).
 3. Dans Coolify, variable `UMAMI_WEBSITE_ID` = cet identifiant, puis redéployer. Sans elle, aucune visite n'est comptée.
-
-Un environnement = une instance Umami : les visites de dev et de recette ne se mélangent pas à celles de production.
 
 ### Premier président
 

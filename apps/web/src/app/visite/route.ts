@@ -1,10 +1,12 @@
 /**
  * Relais de la mesure d'audience (composant MesureAudience) vers Umami, installé sur le serveur de l'association
  * (service `umami` de docker-compose.coolify.yml, jamais appelé directement par le navigateur).
- * Sans UMAMI_URL ou UMAMI_WEBSITE_ID, la visite est ignorée. Umami reçoit l'adresse IP du visiteur dans
+ * Sans UMAMI_URL ou UMAMI_WEBSITE_ID, ou hors du domaine de production (lib/audience.ts), la visite est ignorée. Umami reçoit l'adresse IP du visiteur dans
  * l'en-tête `x-re2t-client-ip` (CLIENT_IP_HEADER) pour compter les visiteurs uniques et en déduire le pays ;
  * il ne la conserve pas.
  */
+
+import { domaineMesure } from "@/lib/audience";
 
 const TAILLE_MAX = 4096;
 
@@ -33,6 +35,8 @@ export async function POST(req: Request) {
   const umami = process.env.UMAMI_URL;
   const site = process.env.UMAMI_WEBSITE_ID;
   if (!umami || !site) return vide();
+  // Production (re2t.fr) seulement : le proxy transmet le domaine demandé par le navigateur.
+  if (!domaineMesure(req.headers.get("x-forwarded-host") ?? req.headers.get("host"))) return vide();
 
   const brut = await req.text();
   if (brut.length > TAILLE_MAX) return new Response(null, { status: 413 });

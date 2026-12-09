@@ -2,6 +2,7 @@
 
 import { usePathname } from "next/navigation";
 import { useEffect } from "react";
+import { domaineMesure } from "@/lib/audience";
 
 /**
  * Mesure d'audience du site public, sans cookie ni script extérieur : à chaque page vue, le navigateur envoie
@@ -13,6 +14,8 @@ export function MesureAudience() {
   const chemin = usePathname();
 
   useEffect(() => {
+    // Production (re2t.fr) seulement.
+    if (!domaineMesure(location.hostname)) return;
     const nav = navigator as Navigator & { globalPrivacyControl?: boolean };
     if (nav.doNotTrack === "1" || nav.globalPrivacyControl) return;
     // Léger délai : après une navigation interne, le titre de la nouvelle page n'est pas encore en place.
