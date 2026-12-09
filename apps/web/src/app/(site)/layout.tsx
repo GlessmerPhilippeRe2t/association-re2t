@@ -45,7 +45,9 @@ export default function SiteLayout({ children }: LayoutProps<"/">) {
           </div>
           <div className="flex flex-[1_1_170px] flex-col gap-2.5">
             <strong className="text-white">Contact</strong>
-            <span>[EMAIL DE CONTACT]</span>
+            <a href={`mailto:${ASSOCIATION.email}`} className="text-[#D8CDF2] underline underline-offset-4">
+              {ASSOCIATION.email}
+            </a>
             <address className="leading-relaxed not-italic">
               Siège social
               <br />

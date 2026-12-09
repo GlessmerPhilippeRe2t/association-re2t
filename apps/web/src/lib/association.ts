@@ -11,6 +11,7 @@ export const ASSOCIATION = {
   siret: "79957562600012",
   /** Création le 5 août 2011, publiée au JO du 27 août 2011. */
   creation: "2011",
+  email: "contact@re2t.fr",
   prefecture: "Préfecture des Pyrénées-Atlantiques",
   /** Adresse du siège publiée au JO du 13 octobre 2026 (la fiche RNA affiche encore l'ancienne, à Pau). */
   siege: { rue: "2 bis chemin Mourte", codePostal: "64290", ville: "Lasseubétat" },
