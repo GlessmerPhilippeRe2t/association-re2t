@@ -25,6 +25,16 @@ function Drapeau({ code, l = 22, h = 15 }: { code: Code; l?: number; h?: number 
   );
 }
 
+/** Pictogramme « personne » du lien de connexion à l'espace de gestion. */
+function IconeCompte({ taille = 22 }: { taille?: number }) {
+  return (
+    <svg aria-hidden="true" width={taille} height={taille} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
+      <circle cx="12" cy="8" r="4" />
+      <path d="M4 21c0-4 3.6-7 8-7s8 3 8 7" />
+    </svg>
+  );
+}
+
 const MENU = [
   { href: "/#services", label: "Nos services" },
   { href: "/#materiel", label: "Financer du matériel" },
@@ -88,8 +98,8 @@ function ListeLangues({ langue, choisir }: { langue: Code; choisir: (c: Code) =>
   );
 }
 
-// Mobile d'abord : sur téléphone, une barre compacte (logo, don, bouton Menu) qui ouvre le menu en panneau ;
-// à partir de 1024 px (lg), le menu complet s'affiche dans la barre.
+// Mobile d'abord : sur téléphone et tablette, une barre compacte (logo, don, bouton Menu) qui ouvre le menu en panneau ;
+// à partir de 1280 px (xl), le menu complet s'affiche dans la barre (il ne tient pas sur une ligne en dessous).
 export function EnTeteSite() {
   const [defile, setDefile] = useState(false);
   const [menu, setMenu] = useState(false);
@@ -105,7 +115,7 @@ export function EnTeteSite() {
   useEffect(() => {
     if (!menu) return;
     const echap = (e: KeyboardEvent) => e.key === "Escape" && setMenu(false);
-    const large = window.matchMedia("(min-width: 1024px)");
+    const large = window.matchMedia("(min-width: 1280px)");
     const surLarge = () => large.matches && setMenu(false);
     document.addEventListener("keydown", echap);
     large.addEventListener("change", surLarge);
@@ -120,12 +130,12 @@ export function EnTeteSite() {
   return (
     <>
       <header className="sticky top-0 z-30 border-b border-[#E3DAF7] bg-white transition-shadow" style={{ boxShadow: defile || menu ? "0 4px 18px rgba(36,16,63,.08)" : "none" }}>
-        <div className="mx-auto flex max-w-[1240px] items-center justify-between gap-3 px-4 py-2 sm:px-7 lg:py-2.5">
+        <div className="mx-auto flex max-w-[1240px] items-center justify-between gap-3 px-4 py-2 sm:px-7 xl:py-2.5">
           <Link href="/" aria-label="RE2T, accueil" className="flex flex-none" onClick={fermer}>
-            <Image src="/logo-re2t.png" alt="RE2T" width={55} height={54} priority className="h-11 w-auto lg:h-[54px]" />
+            <Image src="/logo-re2t.png" alt="RE2T" width={55} height={54} priority className="h-11 w-auto xl:h-[54px]" />
           </Link>
 
-          <nav aria-label="Navigation principale" className="hidden items-center gap-1 text-base whitespace-nowrap lg:flex">
+          <nav aria-label="Navigation principale" className="hidden items-center gap-1 text-base whitespace-nowrap xl:flex">
             {MENU.map((m) => (
               <Link key={m.href} href={m.href} className="px-3 py-2.5 font-bold text-nuit no-underline hover:text-violet-fonce">
                 {m.label}
@@ -135,12 +145,22 @@ export function EnTeteSite() {
               Le projet re2t.eu
             </a>
             <ListeLangues langue={langue} choisir={setLangue} />
+            {/* Espace de gestion : sans session, /espace renvoie vers la connexion. */}
+            <Link
+              href="/espace"
+              aria-label="Connexion à l'espace de gestion"
+              title="Connexion à l'espace de gestion"
+              className="ml-1 flex min-h-11 items-center gap-2 rounded-xl border border-[#E3DAF7] bg-white px-3 text-[15px] font-bold text-nuit no-underline hover:bg-[#F4F0FD]"
+            >
+              <IconeCompte />
+              <span aria-hidden="true">Connexion</span>
+            </Link>
             <Link href="/#don" className="ml-1.5 rounded-xl bg-rose-texte px-5 py-3 font-bold text-white no-underline hover:bg-[#b8235a]">
               Faire un don
             </Link>
           </nav>
 
-          <div className="flex items-center gap-2 lg:hidden">
+          <div className="flex items-center gap-2 xl:hidden">
             <Link href="/#don" onClick={fermer} className="flex min-h-11 items-center rounded-xl bg-rose-texte px-4 text-[15px] font-bold text-white no-underline hover:bg-[#b8235a]">
               Faire un don
             </Link>
@@ -160,7 +180,7 @@ export function EnTeteSite() {
         </div>
 
         {menu && (
-          <nav id="menu-mobile" aria-label="Navigation principale" className="max-h-[calc(100dvh-61px)] overflow-y-auto border-t border-[#E3DAF7] px-4 pt-2 pb-6 sm:px-7 lg:hidden">
+          <nav id="menu-mobile" aria-label="Navigation principale" className="max-h-[calc(100dvh-61px)] overflow-y-auto border-t border-[#E3DAF7] px-4 pt-2 pb-6 sm:px-7 xl:hidden">
             <ul className="m-0 flex list-none flex-col p-0">
               {MENU.map((m) => (
                 <li key={m.href} className="border-b border-[#EDE6FC]">
@@ -173,6 +193,14 @@ export function EnTeteSite() {
                 <a href="https://re2t.eu" className="flex min-h-12 items-center py-3 text-lg font-bold text-nuit underline decoration-[#19B8A6] decoration-2 underline-offset-[5px]">
                   Le projet re2t.eu
                 </a>
+              </li>
+              <li className="border-b border-[#EDE6FC]">
+                <Link href="/espace" onClick={fermer} className="flex min-h-12 items-center gap-3 py-3 text-lg font-bold text-nuit no-underline">
+                  <IconeCompte />
+                  <span>
+                    Connexion <span className="font-normal text-[#47396A]">· espace de gestion</span>
+                  </span>
+                </Link>
               </li>
             </ul>
             <p id="langue-mobile" className="mt-5 mb-2 text-[15px] font-bold text-[#47396A]">
