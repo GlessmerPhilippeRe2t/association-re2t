@@ -18,6 +18,4 @@ export const ASSOCIATION = {
   siege: { rue: "2 bis chemin Mourte", codePostal: "64290", ville: "Lasseubétat" },
   /** Président, directeur de la publication du site. */
   president: "Philippe Glessmer",
-  /** Hébergeur du site (serveur IONOS, D-011). */
-  hebergeur: { nom: "IONOS SARL", adresse: "7 place de la Gare, BP 70109, 57201 Sarreguemines Cedex", site: "https://www.ionos.fr" },
 } as const;

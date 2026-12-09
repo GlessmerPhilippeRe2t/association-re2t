@@ -6,7 +6,7 @@ export const metadata: Metadata = {
   description: `Éditeur, hébergement, données personnelles et cookies du site re2t.fr de l'association ${ASSOCIATION.nom}.`,
 };
 
-const { siege, hebergeur } = ASSOCIATION;
+const { siege } = ASSOCIATION;
 
 function Section({ titre, children }: { titre: string; children: React.ReactNode }) {
   return (
@@ -51,8 +51,10 @@ export default function MentionsLegales() {
 
       <Section titre="Hébergement">
         <p>
-          {hebergeur.nom}, {hebergeur.adresse}, <a href={hebergeur.site}>{hebergeur.site.replace("https://", "")}</a>.
+          Le site est hébergé par l&apos;association elle-même, sur son propre serveur, installé à son siège social : {ASSOCIATION.nom}, {siege.rue},{" "}
+          {siege.codePostal} {siege.ville}, France. Contact : <a href={`mailto:${ASSOCIATION.email}`}>{ASSOCIATION.email}</a>.
         </p>
+        <p>Les données du site et de l&apos;espace de gestion restent en France.</p>
       </Section>
 
       <Section titre="Données personnelles">
