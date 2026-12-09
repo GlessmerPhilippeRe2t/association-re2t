@@ -61,7 +61,9 @@ export default function SiteLayout({ children }: LayoutProps<"/">) {
           <span>
             © 2026 {ASSOCIATION.nom}, fondée en {ASSOCIATION.creation} · RNA {ASSOCIATION.rna} · SIREN {ASSOCIATION.siren}
           </span>
-          <span>Mentions légales, accessibilité, confidentialité</span>
+          <Link href="/mentions-legales" className="text-[#D8CDF2] underline underline-offset-4">
+            Mentions légales et données personnelles
+          </Link>
         </div>
       </footer>
     </div>
