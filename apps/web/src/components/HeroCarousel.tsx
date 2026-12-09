@@ -61,35 +61,70 @@ const DIAPOS: Diapo[] = [
   },
 ];
 
+const DUREE = 7000;
+
 export function HeroCarousel() {
   const [i, setI] = useState(0);
-  const pause = useRef(false);
+  // Dès que la personne choisit une diapo (flèche, point, balayage), le défilement automatique s'arrête.
+  const [pause, setPause] = useState(false);
   const n = DIAPOS.length;
 
+  // Un minuteur par diapo : la barre de progression (DUREE) et le changement de diapo partent ensemble.
   useEffect(() => {
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    const t = setInterval(() => {
-      if (!pause.current) setI((k) => (k + 1) % n);
-    }, 7000);
-    return () => clearInterval(t);
-  }, [n]);
+    if (pause || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const t = setTimeout(() => setI((k) => (k + 1) % n), DUREE);
+    return () => clearTimeout(t);
+  }, [i, pause, n]);
 
   const aller = (k: number) => {
-    pause.current = true;
+    setPause(true);
     setI((k + n) % n);
   };
   const d = DIAPOS[i];
 
+  // Balayage au doigt : gauche = diapo suivante, droite = précédente. Seul un geste surtout horizontal
+  // (au moins 50 px) compte, pour ne pas gêner le défilement vertical de la page.
+  const depart = useRef<{ x: number; y: number } | null>(null);
+  const surDebutToucher = (e: React.TouchEvent) => {
+    const t = e.touches[0];
+    depart.current = { x: t.clientX, y: t.clientY };
+  };
+  const surFinToucher = (e: React.TouchEvent) => {
+    if (!depart.current) return;
+    const t = e.changedTouches[0];
+    const dx = t.clientX - depart.current.x;
+    const dy = t.clientY - depart.current.y;
+    depart.current = null;
+    if (Math.abs(dx) >= 50 && Math.abs(dx) > Math.abs(dy) * 1.5) aller(dx < 0 ? i + 1 : i - 1);
+  };
+
   return (
-    <section aria-roledescription="carrousel" aria-label="Nos services" className="relative isolate overflow-hidden">
+    <section aria-roledescription="carrousel" aria-label="Nos services" onTouchStart={surDebutToucher} onTouchEnd={surFinToucher} className="relative isolate touch-pan-y overflow-hidden">
       <Halo couleur={RVB.lilas} force={0.55} taille={760} style={{ right: -120, top: -140 }} />
       <Halo couleur={RVB.turquoise} force={0.35} taille={520} style={{ right: 260, bottom: -260 }} />
       <Halo couleur={RVB.rose} force={0.3} taille={420} style={{ left: -160, top: -120 }} />
       <Trainee vb="0 0 300 120" largeur={300} hauteur={120} opacite={0.5} couleur="#19B8A6" d="M5 100C60 20 110 110 160 60S250 10 295 40" style={{ left: -40, bottom: 30 }} className="hidden lg:block" />
       <Papillon teinte={TEINTES.violet} largeur={40} vol="b" battement={0.46} rotation={-10} opacite={0.9} style={{ left: 18, bottom: 120 }} className="hidden lg:block" />
 
+      {/* Téléphone : barre de progression en haut du hero, un segment par diapo ; le segment en cours se remplit
+          pendant l'affichage de la diapo (plein si le défilement est arrêté). Chaque segment mène à sa diapo. */}
+      <div className="flex gap-1.5 px-5 pt-2 sm:px-7 lg:hidden">
+        {DIAPOS.map((diapo, k) => (
+          <button key={k} type="button" aria-label={`Aller au service ${k + 1} : ${diapo.sur}`} aria-current={k === i} onClick={() => aller(k)} className="flex h-8 flex-1 items-center">
+            <span className="block h-1.5 w-full overflow-hidden rounded-full bg-[#C9B8EE]/60">
+              {k <= i && (
+                <span
+                  key={k === i ? `${i}-${pause}` : k}
+                  className={`block h-full rounded-full bg-[#19B8A6] ${k === i && !pause ? "remplir" : ""}`}
+                  style={k === i && !pause ? { animationDuration: `${DUREE}ms` } : undefined}
+                />
+              )}
+            </span>
+          </button>
+        ))}
+      </div>
       {/* Mobile d'abord : la photo au-dessus du texte sur téléphone, à droite à partir de 1024 px (lg). */}
-      <div className="mx-auto flex max-w-[1240px] flex-col gap-6 px-5 pt-6 pb-10 sm:px-7 lg:min-h-[600px] lg:flex-row lg:items-center lg:gap-12 lg:pt-14">
+      <div className="mx-auto flex max-w-[1240px] flex-col gap-6 px-5 pt-0 pb-10 sm:px-7 lg:min-h-[600px] lg:flex-row lg:items-center lg:gap-12 lg:pt-14">
         <div className="flex min-w-0 flex-col gap-5 lg:flex-[999_1_480px] lg:gap-6">
           {/* Toutes les diapos occupent la même case : la hauteur du hero est celle de la plus longue, quelle que soit la diapo affichée. */}
           <div className="grid" aria-live="polite">
@@ -116,7 +151,7 @@ export function HeroCarousel() {
             <button type="button" aria-label="Service suivant" onClick={() => aller(i + 1)} className="flex h-12 w-12 items-center justify-center rounded-full border-2 border-nuit bg-nuit text-white hover:bg-violet-fonce">
               <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round"><path d="M9 6l6 6-6 6" /></svg>
             </button>
-            <div className="flex pl-2">
+            <div className="hidden pl-2 lg:flex">
               {DIAPOS.map((_, k) => (
                 <button key={k} type="button" aria-label={`Aller au service ${k + 1}`} aria-current={k === i} onClick={() => aller(k)} className="flex h-11 w-9 items-center justify-center">
                   <span className={`block h-1.5 rounded-full transition-all ${k === i ? "w-7 bg-[#19B8A6]" : "w-2.5 bg-[#C9B8EE]"}`} />

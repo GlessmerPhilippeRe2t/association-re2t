@@ -73,4 +73,7 @@ body {
 .trainee { animation: marcher 2.4s linear infinite; }
 .scintille { transform-origin: center; transform-box: fill-box; animation: scintiller 3.2s ease-in-out infinite; }
 .glisse { animation: glisser .7s cubic-bezier(.2,.7,.2,1) both; }
+/* Barre de progression du carrousel (durée donnée par le composant). Sans animation, la barre reste pleine. */
+@keyframes remplir { from { width: 0 } to { width: 100% } }
+.remplir { animation: remplir 7s linear both; }
 @media (prefers-reduced-motion: reduce) { *, *::before { transition: none !important; animation: none !important; } }
