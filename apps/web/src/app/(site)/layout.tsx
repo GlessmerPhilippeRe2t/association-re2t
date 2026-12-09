@@ -3,6 +3,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { EnTeteSite } from "@/components/EnTeteSite";
 import { Halo, Papillon, RVB, TEINTES } from "@/components/Deco";
+import { ASSOCIATION } from "@/lib/association";
 
 // Proposition B : Atkinson Hyperlegible (texte, pensée pour la lisibilité) + Bricolage Grotesque (titres).
 const texte = Atkinson_Hyperlegible({ subsets: ["latin"], weight: ["400", "700"], style: ["normal", "italic"], variable: "--font-texte" });
@@ -45,11 +46,19 @@ export default function SiteLayout({ children }: LayoutProps<"/">) {
           <div className="flex flex-[1_1_170px] flex-col gap-2.5">
             <strong className="text-white">Contact</strong>
             <span>[EMAIL DE CONTACT]</span>
-            <span>[ADRESSE DU SIÈGE]</span>
+            <address className="leading-relaxed not-italic">
+              Siège social
+              <br />
+              {ASSOCIATION.siege.rue}
+              <br />
+              {ASSOCIATION.siege.codePostal} {ASSOCIATION.siege.ville}
+            </address>
           </div>
         </div>
         <div className="mx-auto flex max-w-[1240px] flex-wrap justify-between gap-3 border-t border-[#3A2466] px-5 pt-5 pb-8 sm:px-7 text-[15px]">
-          <span>© 2026 RE2T, re2t.fr</span>
+          <span>
+            © 2026 {ASSOCIATION.nom}, fondée en {ASSOCIATION.creation} · RNA {ASSOCIATION.rna} · SIREN {ASSOCIATION.siren}
+          </span>
           <span>Mentions légales, accessibilité, confidentialité</span>
         </div>
       </footer>
